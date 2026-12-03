@@ -7,7 +7,7 @@
 
 .pack-screen { display: none; }
 .js .pack-screen {
-  background: radial-gradient(circle at 50% 40%, #2a2a2a, var(--ink) 70%);
+  background: var(--obsidian);
   display: grid;
   inset: 0;
   justify-items: center;
@@ -16,7 +16,7 @@
   overflow: hidden;
   perspective: 1200px;
   position: fixed;
-  transition: opacity .5s ease, transform .5s ease, visibility .5s;
+  transition: opacity .8s var(--ease-glide), transform 1.25s var(--ease-glide), visibility .8s;
   z-index: 100;
 }
 .js .pack-screen:not(.opened) { cursor: pointer; }
@@ -24,7 +24,7 @@
 .js body:has(.pack-screen:not(.done)) { overflow: hidden; }
 
 /* the site eases in from a soft blur as the overlay leaves */
-.js main { transition: opacity .6s ease, filter .6s ease; }
+.js main { transition: opacity 1.25s var(--ease-glide), filter 1.25s var(--ease-glide); }
 .js main[inert] { filter: blur(8px); opacity: 0; }
 
 /* pack, card and sparkles share one grid cell so they stack */
@@ -39,44 +39,42 @@
 .opened::after { animation: flash .7s .7s ease-out; }
 
 .pack-skip {
-  background: none; border: 0; color: rgba(255,255,255,.6); cursor: pointer;
-  font: 500 11px "DM Mono", monospace; letter-spacing: .08em; padding: 8px;
+  background: none; border: 0; color: var(--ash-mist); cursor: pointer;
+  font: 400 11px var(--font); padding: 8px; text-transform: uppercase;
   position: absolute; right: clamp(12px, 4vw, 40px); top: clamp(12px, 3vw, 28px); z-index: 1;
 }
-.pack-skip:hover { color: white; }
+.pack-skip:hover { color: var(--paper); }
 
 /* --- pack --- */
 .pack {
   background:
     linear-gradient(115deg, transparent 30%, rgba(255,255,255,.55) 45%, transparent 60%) 0 0 / 250% 100%,
-    linear-gradient(160deg, var(--pink), #b57bff 45%, var(--blue));
-  border: 0;
-  border-radius: 14px;
-  box-shadow: 0 30px 60px rgba(0,0,0,.5), inset 0 0 0 3px rgba(255,255,255,.35);
-  color: white;
+    linear-gradient(160deg, var(--iridescent-sage), var(--iridescent-amber) 50%, var(--iridescent-oxblood));
+  border: 1px solid var(--hairline);
+  border-radius: 0;
+  color: var(--obsidian);
   cursor: pointer;
-  font: 800 1.6rem/1 Outfit, sans-serif;
-  letter-spacing: -.04em;
+  font: 400 1.8rem/1 var(--font);
   position: relative;
   animation: shine 3s linear infinite, bob 2.4s ease-in-out infinite;
 }
-.pack small { font: 500 .7rem "DM Mono", monospace; letter-spacing: .05em; opacity: .85; }
-.pack-label { display: block; text-align: center; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.pack small { font: 400 11px var(--font); text-transform: uppercase; }
+.pack-label { display: block; text-align: center; }
 .pack-hint {
-  bottom: -38px; color: var(--lime); font: 500 11px "DM Mono", monospace;
-  left: 0; letter-spacing: .1em; position: absolute; right: 0; text-transform: uppercase;
+  bottom: -38px; color: var(--ash-mist); font: 400 11px var(--font);
+  left: 0; position: absolute; right: 0; text-transform: uppercase;
   animation: pulse 1.6s infinite;
 }
 /* zigzag tear strip */
 .pack-top {
   background: inherit;
-  border-radius: 14px 14px 0 0;
+  border-radius: 0;
   clip-path: polygon(0 0, 100% 0, 100% 80%, 95% 100%, 90% 80%, 85% 100%, 80% 80%, 75% 100%, 70% 80%, 65% 100%, 60% 80%, 55% 100%, 50% 80%, 45% 100%, 40% 80%, 35% 100%, 30% 80%, 25% 100%, 20% 80%, 15% 100%, 10% 80%, 5% 100%, 0 80%);
   filter: brightness(1.15);
   height: 16%;
   left: 0; position: absolute; right: 0; top: 0;
 }
-.pack:focus-visible, .pack-flip:focus-visible, .pack-skip:focus-visible, .pack-screen .cta:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+.pack:focus-visible, .pack-flip:focus-visible, .pack-skip:focus-visible, .pack-screen .cta:focus-visible { outline: 1px solid var(--paper); outline-offset: 4px; }
 
 .opened .pack { animation: shake .3s ease-in-out, drop .6s .6s ease-in forwards; pointer-events: none; }
 .opened .pack-top { animation: tear .45s .3s ease-in forwards; }
@@ -99,11 +97,9 @@
 .card.flipped .card-inner { transform: rotateY(180deg); }
 
 .card-face {
-  --shadow: 0 30px 70px rgba(0,0,0,.55);
   backface-visibility: hidden;
   border: 4px solid transparent;
-  border-radius: 14px;
-  box-shadow: var(--shadow), 0 0 40px rgba(214,255,80,.25);
+  border-radius: 0;
   display: flex;
   flex-direction: column;
   inset: 0;
@@ -112,13 +108,13 @@
   position: absolute;
   animation: holo-spin 6s linear infinite;
 }
-.card.landed .card-face { animation: holo-spin 6s linear infinite, land-glow 1.2s ease-out; }
 
 /* holo frame: rotating conic gradient in the border, card surface inside it */
 .card-front {
   background:
-    linear-gradient(170deg, #fffbe8, var(--paper)) padding-box,
-    conic-gradient(from var(--holo-angle), var(--pink), var(--lime), var(--blue), var(--pink)) border-box;
+    linear-gradient(var(--paper), var(--paper)) padding-box,
+    conic-gradient(from var(--holo-angle), var(--iridescent-sage), var(--iridescent-amber), var(--iridescent-oxblood), var(--iridescent-sage)) border-box;
+  color: var(--obsidian);
 }
 .card-front::after { /* sweeping shine + glare that follows the pointer (vars set by js/pack.js) */
   background:
@@ -130,43 +126,41 @@
 }
 
 .card-head { align-items: center; display: flex; justify-content: space-between; padding: 0 2px 7px; }
-.card-head b { font: 800 1.15rem Outfit, sans-serif; letter-spacing: -.04em; }
-.card-type { background: var(--ink); border-radius: 99px; color: var(--lime); font: 500 10px "DM Mono", monospace; padding: 3px 8px; }
-.card-front img { border: 3px solid var(--ink); border-radius: 8px; flex: 1; min-height: 0; object-fit: cover; object-position: 50% 30%; width: 100%; }
-.card-stats { display: flex; font: 500 10px "DM Mono", monospace; justify-content: space-between; padding: 6px 2px 0; }
-.card-stats b { color: var(--pink); }
-.card-foot { border-top: 1px solid rgba(21,21,21,.2); display: flex; flex-direction: column; gap: 3px; margin-top: 6px; padding: 6px 2px 0; }
-.card-foot span { color: var(--pink); font: 500 10px "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
-.card-foot i { font-size: 11px; line-height: 1.3; opacity: .75; }
+.card-head b { font: 600 1.1rem var(--font); }
+.card-type { border: 1px solid var(--obsidian); border-radius: var(--radius-pill); font: 400 11px var(--font); padding: 2px 10px; } /* tag: pill */
+.card-front img { border: 0; border-radius: 0; flex: 1; min-height: 0; object-fit: cover; object-position: 50% 30%; width: 100%; }
+.card-stats { color: var(--felt-gray); display: flex; font: 400 11px var(--font); justify-content: space-between; padding: 6px 2px 0; }
+.card-stats b { color: var(--obsidian); font-weight: 600; }
+.card-foot { border-top: 1px solid var(--obsidian); display: flex; flex-direction: column; gap: 3px; margin-top: 6px; padding: 6px 2px 0; }
+.card-foot span { color: var(--felt-gray); font: 400 11px var(--font); text-transform: uppercase; }
+.card-foot i { font-size: 12px; line-height: 1.3; opacity: .75; }
 
 .card-back {
   align-items: center;
   background:
-    radial-gradient(rgba(214,255,80,.14) 1.2px, transparent 1.6px) 0 0 / 14px 14px padding-box,
-    linear-gradient(var(--ink), var(--ink)) padding-box,
-    conic-gradient(from var(--holo-angle), var(--pink), var(--lime), var(--blue), var(--pink)) border-box;
-  color: white;
+    radial-gradient(rgba(255,255,255,.12) 1.2px, transparent 1.6px) 0 0 / 14px 14px padding-box,
+    linear-gradient(var(--obsidian), var(--obsidian)) padding-box,
+    conic-gradient(from var(--holo-angle), var(--iridescent-sage), var(--iridescent-amber), var(--iridescent-oxblood), var(--iridescent-sage)) border-box;
+  color: var(--paper);
   gap: 12px;
   justify-content: center;
   transform: rotateY(180deg);
 }
-.card-back p { font-size: 1.5rem; font-weight: 800; letter-spacing: -.04em; margin: 4px 0 8px; }
-.card-back .brand-mark { height: 44px; width: 44px; font-size: 22px; background: var(--lime); color: var(--ink); }
+.card-back p { font-size: 1.8rem; font-weight: 300; margin: 4px 0 8px; }
+.card-back .brand-mark { align-items: center; border: 1px solid var(--hairline); border-radius: 50%; display: inline-flex; font-size: 18px; height: 44px; justify-content: center; width: 44px; }
 
 /* --- buttons under the card --- */
-.pack-actions { align-items: center; display: flex; gap: 14px; opacity: 0; pointer-events: none; transition: opacity .4s; }
+.pack-actions { align-items: center; display: flex; gap: 14px; opacity: 0; pointer-events: none; transition: opacity .8s var(--ease-glide); }
 .pack-screen.revealed .pack-actions { opacity: 1; pointer-events: auto; }
 .pack-flip {
-  background: none; border: 0; color: white; cursor: pointer;
-  font: 500 12px "DM Mono", monospace; letter-spacing: .05em; padding: 8px;
+  background: none; border: 0; color: var(--paper); cursor: pointer;
+  font: 400 12px var(--font); padding: 8px;
 }
-button.cta { cursor: pointer; font-family: inherit; }
-.pack-screen .cta { border-color: white; }
-.pack-screen .cta:hover { color: white; }
+button.cta { cursor: pointer; }
 
 /* --- 4-point stars, placed by js/pack.js via --x / --y / --r --- */
 .sparkles i {
-  background: var(--c, var(--lime));
+  background: var(--c, var(--paper));
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
   height: 16px; left: -8px; top: -8px; width: 16px;
   opacity: 0;
@@ -194,13 +188,10 @@ button.cta { cursor: pointer; font-family: inherit; }
   100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(.3); }
 }
 @keyframes holo-spin { to { --holo-angle: 360deg; } }
-@keyframes land-glow {
-  0% { box-shadow: var(--shadow), 0 0 0 0 rgba(214,255,80,.9); }
-  100% { box-shadow: var(--shadow), 0 0 60px 24px rgba(214,255,80,0); }
-}
+@keyframes pulse { 50% { opacity: .35; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .pack, .card-front::after, .pack-hint, .card-face, .card.landed .card-face { animation: none; }
+  .pack, .card-front::after, .pack-hint, .card-face { animation: none; }
   .opened .pack-top, .opened .pack { animation: none; opacity: 0; }
   .opened .card { animation: none; opacity: 1; }
   .opened::after, .sparkles { display: none; }

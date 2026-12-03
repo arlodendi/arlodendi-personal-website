@@ -9,7 +9,7 @@
   const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const REVEAL_MS = REDUCED_MOTION ? 0 : 1800; // matches the card's reveal animation end in pack.css
   const MAX_TILT_DEG = 12;
-  const SPARKLE_COLORS = ['#d6ff50', '#ff5b88', '#93d6ff', '#ffffff'];
+  const SPARKLE_COLORS = ['#a0e0ab', '#ffac2e', '#a52d25', '#ffffff']; // DESIGN.md iridescent stops + paper
   const SPARKLE_COUNT = 28;
 
   site.inert = true; // the site behind the overlay is off-limits until "Masuk"
@@ -49,6 +49,7 @@
     overlay.inert = true;
     site.inert = false;
     document.removeEventListener('keydown', onKeydown);
+    import('./portrait-field.js').catch(() => {}); // background is decoration; never block the site on it
   }
 
   function onKeydown(event) {
