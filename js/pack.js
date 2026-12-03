@@ -6,7 +6,9 @@
   const enterButton = document.getElementById('pack-enter');
   const site = document.querySelector('main');
 
-  const REVEAL_MS = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1500;
+  const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const REVEAL_MS = REDUCED_MOTION ? 0 : 1800; // matches the card's reveal animation end in pack.css
+  const MAX_TILT_DEG = 12;
   const SPARKLE_COLORS = ['#d6ff50', '#ff5b88', '#93d6ff', '#ffffff'];
   const SPARKLE_COUNT = 28;
 
@@ -20,8 +22,9 @@
       const sparkle = document.createElement('i');
       sparkle.style.setProperty('--x', `${Math.cos(angle) * distance}px`);
       sparkle.style.setProperty('--y', `${Math.sin(angle) * distance}px`);
+      sparkle.style.setProperty('--r', `${Math.random() * 360}deg`);
       sparkle.style.setProperty('--c', SPARKLE_COLORS[i % SPARKLE_COLORS.length]);
-      sparkle.style.setProperty('--d', `${0.5 + Math.random() * 0.3}s`);
+      sparkle.style.setProperty('--d', `${0.7 + Math.random() * 0.3}s`);
       container.append(sparkle);
     }
   }
@@ -30,6 +33,7 @@
     overlay.classList.add('opened');
     burstSparkles();
     setTimeout(() => {
+      card.classList.add('landed');
       overlay.classList.add('revealed');
       enterButton.focus({ preventScroll: true });
     }, REVEAL_MS);
@@ -44,12 +48,43 @@
     overlay.classList.add('done');
     overlay.inert = true;
     site.inert = false;
+    document.removeEventListener('keydown', onKeydown);
   }
 
-  document.getElementById('pack').addEventListener('click', openPack, { once: true });
-  document.getElementById('pack-flip').addEventListener('click', flipCard);
+  function onKeydown(event) {
+    if (event.key === 'Escape') enterSite();
+  }
+
+  function tiltCard(event) {
+    if (!card.classList.contains('landed')) return;
+    const rect = card.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width; // 0..1
+    const y = (event.clientY - rect.top) / rect.height;
+    card.style.setProperty('--tilt-x', `${(x - 0.5) * 2 * MAX_TILT_DEG}deg`);
+    card.style.setProperty('--tilt-y', `${(0.5 - y) * 2 * MAX_TILT_DEG}deg`);
+    card.style.setProperty('--glare-x', `${x * 100}%`);
+    card.style.setProperty('--glare-y', `${y * 100}%`);
+  }
+
+  function resetTilt() {
+    ['--tilt-x', '--tilt-y', '--glare-x', '--glare-y'].forEach((name) => card.style.removeProperty(name));
+  }
+
+  // A tap anywhere on the overlay opens the pack (the #pack button's own click bubbles here too).
+  overlay.addEventListener('click', (event) => {
+    if (overlay.classList.contains('opened') || event.target.closest('#pack-skip')) return;
+    openPack();
+  });
   card.addEventListener('click', (event) => {
     if (!event.target.closest('a')) flipCard();
   });
+  document.getElementById('pack-flip').addEventListener('click', flipCard);
+  document.getElementById('pack-skip').addEventListener('click', enterSite);
   enterButton.addEventListener('click', enterSite);
+  document.addEventListener('keydown', onKeydown);
+
+  if (!REDUCED_MOTION) {
+    card.addEventListener('pointermove', tiltCard);
+    card.addEventListener('pointerleave', resetTilt);
+  }
 }

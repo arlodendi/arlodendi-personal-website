@@ -56,6 +56,7 @@
 
     <!-- only shown when JS runs (html.js), so the site still works without it -->
     <div class="pack-screen" id="pack-screen">
+      <button class="pack-skip" id="pack-skip" type="button">Lewati ✕</button>
       <button class="pack" id="pack" type="button" aria-label="Buka pack kartu">
         <span class="pack-top" aria-hidden="true"></span>
         <span class="pack-label">✦ ARLO DENDI<br /><small>Booster Pack · Vol. 1</small></span>
@@ -65,9 +66,13 @@
       <div class="card" id="card">
         <div class="card-inner">
           <div class="card-face card-front">
-            <div class="card-head"><b>ARLO DENDI</b><span>HP 69</span></div>
+            <div class="card-head"><b>ARLO DENDI</b><span class="card-type">⚡ Vibe</span></div>
             <img src="assets/img/card.webp" width="800" height="800" alt="Ilustrasi Arlo Dendi di pantai saat senja" />
-            <div class="card-foot"><span>✦ Ultra Rare</span><small>Tukang vibecode · Nggak bisa ngoding</small></div>
+            <div class="card-stats"><span>HP <b>69</b></span><span>Prompting <b>99</b></span><span>Ngoding <b>3</b></span></div>
+            <div class="card-foot">
+              <span><span aria-hidden="true">★★★★★</span> Ultra Rare</span>
+              <i>"Lebih jago nyuruh AI daripada ngoding sendiri."</i>
+            </div>
           </div>
           <div class="card-face card-back" inert>
             <span class="brand-mark">✦</span>
