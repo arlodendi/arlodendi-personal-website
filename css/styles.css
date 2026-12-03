@@ -91,7 +91,6 @@ h1 span { color: var(--ink); display: inline-block; }
 
 footer { border-top: 1px solid rgba(21, 21, 21, .24); display: flex; justify-content: center; padding-top: 17px; position: relative; z-index: 1; }
 footer p { margin: 0; }
-.dot { color: var(--pink); padding: 0 4px; }
 @keyframes pulse { 50% { opacity: .35; transform: scale(.7); } }
 
 @media (max-width: 650px) {

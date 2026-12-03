@@ -8,7 +8,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="preload" href="assets/img/card.webp" as="image" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/pack.css" />
+    <script>document.documentElement.classList.add("js")</script>
+    <script src="js/pack.js" defer></script>
   </head>
   <body>
     <main class="hero">
@@ -17,7 +21,7 @@
       <div class="orb orb-two" aria-hidden="true"></div>
 
       <nav class="nav" aria-label="Navigasi utama">
-        <a class="brand" aria-label="Beranda">
+        <a class="brand" href="/" aria-label="Beranda">
           <span class="brand-mark">✦</span>
           <span>ARLO DENDI</span>
         </a>
@@ -49,8 +53,36 @@
         <p>Made In China</p>
       </footer>
     </main>
-    <script>
-      document.getElementById('year').textContent = new Date().getFullYear();
-    </script>
+
+    <!-- only shown when JS runs (html.js), so the site still works without it -->
+    <div class="pack-screen" id="pack-screen">
+      <button class="pack" id="pack" type="button" aria-label="Buka pack kartu">
+        <span class="pack-top" aria-hidden="true"></span>
+        <span class="pack-label">✦ ARLO DENDI<br /><small>Booster Pack · Vol. 1</small></span>
+        <span class="pack-hint">tap untuk buka</span>
+      </button>
+
+      <div class="card" id="card">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-head"><b>ARLO DENDI</b><span>HP 69</span></div>
+            <img src="assets/img/card.webp" width="800" height="800" alt="Ilustrasi Arlo Dendi di pantai saat senja" />
+            <div class="card-foot"><span>✦ Ultra Rare</span><small>Tukang vibecode · Nggak bisa ngoding</small></div>
+          </div>
+          <div class="card-face card-back" inert>
+            <span class="brand-mark">✦</span>
+            <p>Mau kenalan?</p>
+            <a class="cta" href="https://instagram.com/arlodendi"><span>Follow IG</span><b>↗</b></a>
+            <a class="cta" href="https://wa.me/arlodendi"><span>Chat WA</span><b>↗</b></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pack-actions">
+        <button class="pack-flip" id="pack-flip" type="button">Balik kartu ↻</button>
+        <button class="cta" id="pack-enter" type="button"><span>Masuk</span><b>→</b></button>
+      </div>
+      <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+    </div>
   </body>
 </html>
