@@ -108,9 +108,14 @@ h1 { font-size: clamp(3.25rem, 7.4vw, 94px); font-weight: 400; letter-spacing: 0
 .cta b { font-weight: 400; }
 .cta:hover { border-color: var(--paper); letter-spacing: .02em; }
 .cta:focus-visible { outline: 1px solid var(--paper); outline-offset: 4px; }
+/* "Claim your gift!": the one red call to action */
+.cta.gift { background: #e5322d; border-color: #e5322d; }
+.cta.gift:hover { background: #ff4a3d; border-color: #ff4a3d; }
 
 .side-note { bottom: 76px; color: var(--ash-mist); position: absolute; right: clamp(24px, 5vw, 68px); text-align: right; z-index: 1; }
-.side-note span { color: var(--paper); }
+.side-note-left { left: clamp(24px, 5vw, 68px); right: auto; text-align: left; }
+#version, #build { text-transform: none; } /* keep the lowercase v and commit hash as written */
+.side-note span { color: var(--paper); font-variant-numeric: tabular-nums; }
 .side-note p { margin: 8px 0 0; }
 
 footer { border-top: 1px solid var(--hairline); color: var(--ash-mist); display: flex; justify-content: center; padding-top: 16px; position: relative; z-index: 1; }

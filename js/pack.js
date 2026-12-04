@@ -19,6 +19,16 @@
   const MAX_TILT_DEG = 12;
   const SPARKLE_COLORS = ['#d6ff50', '#ff5b88', '#93d6ff', '#ffffff']; // intro palette (DESIGN.md, "Intro pack")
   const SPARKLE_COUNT = 28;
+  // Gacha rarity, 1 to 6 stars; weight = relative odds, so the top tiers are rare pulls.
+  const RARITIES = [
+    { name: 'Entry Level', weight: 30 },
+    { name: 'Reguler', weight: 25 },
+    { name: 'Pro Max', weight: 20 },
+    { name: 'Super Unique', weight: 13 },
+    { name: 'Ultra Rare', weight: 8 },
+    { name: 'Irredeemable Special', weight: 4 },
+  ];
+  const QUOTE_API = 'https://dummyjson.com/quotes/random'; // free, no key, allows any site to read it
 
   let revealTimer;
 
@@ -44,6 +54,7 @@
     card = swap(card, PRISTINE_CARD);
     cardBack = card.querySelector('.card-back');
     bindCard();
+    rollCard();
     sparkles.replaceChildren();
 
     overlay.classList.add('is-open');
@@ -57,6 +68,33 @@
     const fresh = pristine.cloneNode(true);
     current.replaceWith(fresh);
     return fresh;
+  }
+
+  const randomInt = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+
+  function pickRarity() {
+    let roll = Math.random() * RARITIES.reduce((sum, rarity) => sum + rarity.weight, 0);
+    const index = RARITIES.findIndex((rarity) => (roll -= rarity.weight) < 0);
+    return { stars: index + 1, name: RARITIES[index].name };
+  }
+
+  // New stats, Earth number, rarity and quote on every pull.
+  function rollCard() {
+    const slot = (name) => card.querySelector(`[data-roll="${name}"]`);
+    card.querySelectorAll('[data-roll="stat"]').forEach((stat) => { stat.textContent = randomInt(1, 99); });
+    slot('earth').textContent = randomInt(100, 9999);
+    const rarity = pickRarity();
+    slot('stars').textContent = '★'.repeat(rarity.stars);
+    slot('rarity').textContent = rarity.name;
+
+    const quote = slot('quote'); // stays hidden if the service is down or slow; the card works without it
+    fetch(QUOTE_API)
+      .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
+      .then(({ quote: text, author }) => {
+        quote.textContent = `"${text}" — ${author}`;
+        quote.hidden = false;
+      })
+      .catch(() => {});
   }
 
   function bindCard() {
