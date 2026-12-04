@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Sebuah halaman kecil sedang dibuat dengan penuh semangat." />
     <title>Arlo Dendi nih Bos!</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+    <link rel="preload" href="assets/fonts/ObelMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/img/card.webp" as="image" />
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/pack.css" />
     <script>document.documentElement.classList.add("js")</script>
+    <script src="js/loader.js" defer></script>
     <script src="js/pack.js" defer></script>
+    <script src="js/greeting.js" defer></script>
   </head>
   <body>
     <main class="hero">
@@ -20,27 +20,24 @@
 
       <nav class="nav" aria-label="Navigasi utama">
         <a class="brand" href="/">Arlo Dendi</a>
-        <span class="status"><i></i> NGGAK BISA NGODING</span>
+        <span class="status"><i></i> SEDANG DIBANGUN</span>
       </nav>
 
       <section class="content" aria-labelledby="headline">
-        <p class="eyebrow">Thank you ya udah berkunjung</p>
-        <h1 id="headline">Websitenya lagi<br />di <em>vibecode</em> nih,<br /><span>hehe.</span></h1>
-        <p class="intro">Tokennya lagi abis, hehe</p>
+        <p class="eyebrow">Selamat datang di arlodendi.id</p>
+        <h1 id="headline" aria-label="Hello"><span class="greeting">Hello</span><span class="cursor" aria-hidden="true"></span></h1>
+        <p class="intro">Websitenya lagi dibangun. Sambil nunggu, ada hadiah kecil buat kamu.</p>
         <div class="cta-actions">
-          <a class="cta" href="https://instagram.com/arlodendi">
-            <span>Follow IG saya dulu</span>
-            <b>↗</b>
-          </a>
-          <a class="cta" href="https://wa.me/arlodendi">
-            <span>Chat WA Saya</span>
-            <b>↗</b>
-          </a>
+          <button class="cta gift" id="gift-open" type="button"><span>Gift For You</span><b>✦</b></button>
+          <noscript>
+            <a class="cta" href="https://instagram.com/arlodendi"><span>Follow IG</span><b>↗</b></a>
+            <a class="cta" href="https://wa.me/arlodendi"><span>Chat WA</span><b>↗</b></a>
+          </noscript>
         </div>
       </section>
 
       <aside class="side-note" aria-label="Catatan status">
-        <span>69 - 69</span>
+        <span>Vol. 01</span>
         <p>Original<br />Stupidity.</p>
       </aside>
 
@@ -49,9 +46,14 @@
       </footer>
     </main>
 
-    <!-- only shown when JS runs (html.js), so the site still works without it -->
-    <div class="pack-screen" id="pack-screen">
-      <button class="pack-skip" id="pack-skip" type="button">Lewati ✕</button>
+    <!-- loading bar on every visit (js/loader.js); only shown when JS runs (html.js) -->
+    <div class="loader" id="loader" role="progressbar" aria-label="Memuat arlodendi.id" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="loader-bar">[ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ]    0%</span>
+    </div>
+
+    <!-- gift: card pack opened by the "Gift For You" button (js/pack.js); only exists with JS -->
+    <div class="pack-screen" id="pack-screen" role="dialog" aria-modal="true" aria-label="Gift For You" inert>
+      <button class="pack-skip" id="pack-close" type="button">Tutup ✕</button>
       <button class="pack" id="pack" type="button" aria-label="Buka pack kartu">
         <span class="pack-top" aria-hidden="true"></span>
         <span class="pack-label">✦ ARLO DENDI<br /><small>Booster Pack · Vol. 1</small></span>
@@ -80,7 +82,7 @@
 
       <div class="pack-actions">
         <button class="pack-flip" id="pack-flip" type="button">Balik kartu ↻</button>
-        <button class="cta" id="pack-enter" type="button"><span>Masuk</span><b>→</b></button>
+        <button class="cta" id="pack-done" type="button"><span>Tutup</span><b>✕</b></button>
       </div>
       <div class="sparkles" id="sparkles" aria-hidden="true"></div>
     </div>
