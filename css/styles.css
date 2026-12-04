@@ -53,7 +53,7 @@ body {
 }
 .portrait-field.is-ready { opacity: 1; }
 
-/* loading screen (js/loader.js): "ARLO DENDI" fills a text bar, then fades */
+/* loading screen (js/loader.js): "ARLO/DENDI" fills a text bar, then fades */
 .loader { display: none; }
 .js .loader {
   align-items: center;

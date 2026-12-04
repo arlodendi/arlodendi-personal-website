@@ -1,7 +1,7 @@
-// Loading screen on every visit: "ARLO DENDI" fills a text bar left to right while the page loads,
+// Loading screen on every visit: "ARLO/DENDI" fills a text bar left to right while the page loads,
 // then fades and lets the site (and its ASCII portrait) in.
 {
-  const NAME = [...'ARLO DENDI'];
+  const NAME = [...'ARLO/DENDI'];
   const MIN_MS = 1500; // never just a flash
   const MAX_MS = 4000; // shortcut: a slow connection gets the site after 4s even if images still load; raise if that shows half-loaded
   const HOLD_MS = 250; // a beat on the full bar before it fades
