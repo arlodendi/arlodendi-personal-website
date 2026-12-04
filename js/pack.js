@@ -2,9 +2,13 @@
 // Every open starts from a fresh, sealed pack.
 {
   const overlay = document.getElementById('pack-screen');
-  const pack = document.getElementById('pack');
-  const card = document.getElementById('card');
-  const cardBack = card.querySelector('.card-back');
+  let pack = document.getElementById('pack');
+  let card = document.getElementById('card');
+  let cardBack = card.querySelector('.card-back');
+  // Untouched copies, swapped in on every open. Resetting classes alone is not enough in Safari:
+  // its GPU layers can keep the last reveal on screen, so the second gift showed the card already out.
+  const PRISTINE_PACK = pack.cloneNode(true);
+  const PRISTINE_CARD = card.cloneNode(true);
   const sparkles = document.getElementById('sparkles');
   const giftButton = document.getElementById('gift-open');
   const doneButton = document.getElementById('pack-done');
@@ -33,19 +37,36 @@
   }
 
   function openGift() {
-    // reset to a sealed pack; the CSS animations replay when these classes come back
+    // fresh, sealed pack and card: new elements carry no animation state from the last open
     clearTimeout(revealTimer);
     overlay.classList.remove('opened', 'revealed');
-    card.classList.remove('landed', 'flipped');
-    cardBack.inert = true;
+    pack = swap(pack, PRISTINE_PACK);
+    card = swap(card, PRISTINE_CARD);
+    cardBack = card.querySelector('.card-back');
+    bindCard();
     sparkles.replaceChildren();
-    resetTilt();
 
     overlay.classList.add('is-open');
     overlay.inert = false;
     site.inert = true;
     document.addEventListener('keydown', onKeydown);
     pack.focus({ preventScroll: true });
+  }
+
+  function swap(current, pristine) {
+    const fresh = pristine.cloneNode(true);
+    current.replaceWith(fresh);
+    return fresh;
+  }
+
+  function bindCard() {
+    card.addEventListener('click', (event) => {
+      if (!event.target.closest('a')) flipCard();
+    });
+    if (!REDUCED_MOTION) {
+      card.addEventListener('pointermove', tiltCard);
+      card.addEventListener('pointerleave', resetTilt);
+    }
   }
 
   function closeGift() {
@@ -97,15 +118,7 @@
     if (overlay.classList.contains('opened') || event.target.closest('#pack-close')) return;
     openPack();
   });
-  card.addEventListener('click', (event) => {
-    if (!event.target.closest('a')) flipCard();
-  });
   document.getElementById('pack-flip').addEventListener('click', flipCard);
   document.getElementById('pack-close').addEventListener('click', closeGift);
   doneButton.addEventListener('click', closeGift);
-
-  if (!REDUCED_MOTION) {
-    card.addEventListener('pointermove', tiltCard);
-    card.addEventListener('pointerleave', resetTilt);
-  }
 }
