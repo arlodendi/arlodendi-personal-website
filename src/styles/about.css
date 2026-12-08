@@ -2,6 +2,7 @@
 .about {
   --sky: #38a3f0; /* accent: labels, numbers, highlights */
   --card-radius: 20px;
+  --sky-gradient: linear-gradient(90deg, var(--sky), #a8dcff); /* name and bio statement */
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -29,9 +30,11 @@ html:has(.about) {
   letter-spacing: -0.04em;
   line-height: 0.9;
   margin: 0;
-}
-.about-accent {
-  color: var(--sky);
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-image: var(--sky-gradient);
+  color: transparent;
+  width: fit-content; /* so the gradient spans the name, not the whole row */
 }
 .about-hero p {
   font-size: clamp(1rem, 1.6vw, 1.25rem);
@@ -65,7 +68,7 @@ html:has(.about) {
 .about-bio p:first-child {
   -webkit-background-clip: text;
   background-clip: text;
-  background-image: linear-gradient(90deg, var(--sky), #a8dcff);
+  background-image: var(--sky-gradient);
   color: transparent;
   font-size: clamp(1.75rem, 3.4vw, 3rem);
   line-height: 1.1;

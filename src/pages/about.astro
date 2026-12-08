@@ -24,7 +24,7 @@ const {
   links,
 } = profile.data;
 const { Content: Bio } = await render(profile);
-const [firstName, ...rest] = name.split(' '); // first name on its own line, in the accent colour
+const [firstName, ...rest] = name.split(' '); // first name on its own line
 const restOfName = rest.join(' ');
 const period = (start?: string, end?: string) =>
   start === end ? start : [start, end].filter(Boolean).join(' – '); // "2021", not "2021 – 2021"
@@ -50,7 +50,7 @@ const counters = [
     <main class="about">
       <header class="about-hero">
         <h1>
-          <span class="about-accent">{firstName}</span>
+          {firstName}
           <br />
           {restOfName}
         </h1>
