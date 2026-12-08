@@ -1,0 +1,17 @@
+# third-party and generated files keep their own formatting
+src/vendor/
+dist/
+.astro/
+node_modules/
+package-lock.json
+test-results/
+playwright-report/
+design/
+# local tooling, not part of the site
+.agents/
+.claude/
+.impeccable/
+skills-lock.json
+DESIGN.md
+CLAUDE.md
+README.md

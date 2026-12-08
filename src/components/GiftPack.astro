@@ -2,37 +2,93 @@
 // Gift: card pack opened by the "Claim your gift!" button; only exists with JS.
 // Stats, Earth number, rarity and quote are rolled on every open (src/scripts/pack.js).
 ---
-<div class="pack-screen" id="pack-screen" role="dialog" aria-modal="true" aria-label="Claim your gift!" inert>
-  <button class="pack-skip" id="pack-close" type="button">Close ✕</button>
+
+<div
+  class="pack-screen"
+  id="pack-screen"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Claim your gift!"
+  inert
+>
+  <button class="pack-skip" id="pack-close" type="button">
+    Close ✕
+  </button>
   <button class="pack" id="pack" type="button" aria-label="Buka pack kartu">
     <span class="pack-top" aria-hidden="true"></span>
-    <span class="pack-label"><span class="pack-star" aria-hidden="true">✦</span>AUTHENTIC CARD<br /><small>Good Luck!</small></span>
+    <span class="pack-label">
+      <span class="pack-star" aria-hidden="true">
+        ✦
+      </span>
+      AUTHENTIC CARD
+      <br />
+      <small>Good Luck!</small>
+    </span>
     <span class="pack-hint">tap to open</span>
   </button>
 
   <div class="card" id="card">
     <div class="card-inner">
       <div class="card-face card-front">
-        <div class="card-head"><b>ARLO DENDI</b><span class="card-type">🌍 Earth-<span data-roll="earth">616</span></span></div>
-        <img src="/assets/img/card.webp" width="800" height="800" alt="Ilustrasi Arlo Dendi di pantai saat senja" />
-        <div class="card-stats"><span>Aura <b data-roll="stat">99</b></span><span>Rizz <b data-roll="stat">99</b></span><span>Whimsy <b data-roll="stat">99</b></span><span>Delulu <b data-roll="stat">99</b></span></div>
+        <div class="card-head">
+          <b>ARLO DENDI</b>
+          <span class="card-type">
+            🌍 Earth-<span data-roll="earth">616</span>
+          </span>
+        </div>
+        <img
+          src="/assets/img/card.webp"
+          width="800"
+          height="800"
+          alt="Ilustrasi Arlo Dendi di pantai saat senja"
+        />
+        <div class="card-stats">
+          <span>
+            Aura <b data-roll="stat">99</b>
+          </span>
+          <span>
+            Rizz <b data-roll="stat">99</b>
+          </span>
+          <span>
+            Whimsy <b data-roll="stat">99</b>
+          </span>
+          <span>
+            Delulu <b data-roll="stat">99</b>
+          </span>
+        </div>
         <div class="card-foot">
-          <span><span aria-hidden="true" data-roll="stars">★★★★★</span> <span data-roll="rarity">Ultra Rare</span></span>
+          <span>
+            <span aria-hidden="true" data-roll="stars">
+              ★★★★★
+            </span>{' '}
+            <span data-roll="rarity">Ultra Rare</span>
+          </span>
           <i data-roll="quote" hidden></i>
         </div>
       </div>
       <div class="card-face card-back" inert>
         <span class="brand-mark">✦</span>
         <p>Let's connect?</p>
-        <a class="cta" href="https://instagram.com/arlodendi"><span>Instagram</span><b>↗</b></a>
-        <a class="cta" href="https://wa.me/arlodendi"><span>WhatsApp</span><b>↗</b></a>
+        <a class="cta" href="https://instagram.com/arlodendi">
+          <span>Instagram</span>
+          <b>↗</b>
+        </a>
+        <a class="cta" href="https://wa.me/arlodendi">
+          <span>WhatsApp</span>
+          <b>↗</b>
+        </a>
       </div>
     </div>
   </div>
 
   <div class="pack-actions">
-    <button class="pack-flip" id="pack-flip" type="button">Tap to flip ↻</button>
-    <button class="cta" id="pack-done" type="button"><span>Close</span><b>✕</b></button>
+    <button class="pack-flip" id="pack-flip" type="button">
+      Tap to flip ↻
+    </button>
+    <button class="cta" id="pack-done" type="button">
+      <span>Close</span>
+      <b>✕</b>
+    </button>
   </div>
   <div class="sparkles" id="sparkles" aria-hidden="true"></div>
 </div>

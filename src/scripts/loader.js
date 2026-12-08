@@ -13,9 +13,14 @@
 
   let ready = false;
   const loaded = new Promise((resolve) =>
-    document.readyState === 'complete' ? resolve() : addEventListener('load', resolve, { once: true }));
+    document.readyState === 'complete'
+      ? resolve()
+      : addEventListener('load', resolve, { once: true }),
+  );
   const timeout = new Promise((resolve) => setTimeout(resolve, MAX_MS));
-  Promise.race([Promise.all([loaded, document.fonts.ready]), timeout]).then(() => { ready = true; });
+  Promise.race([Promise.all([loaded, document.fonts.ready]), timeout]).then(() => {
+    ready = true;
+  });
 
   // p 0..1 -> "[ A R L O   D E ░ ░ ░ ░ ]   60%"
   function render(p) {

@@ -4,9 +4,13 @@ import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ page }) => {
   // Outside services are stubbed so the test never depends on them or their rate limits.
   await page.route('https://dummyjson.com/**', (route) =>
-    route.fulfill({ json: { quote: 'Test quote.', author: 'Tester' } }));
+    route.fulfill({ json: { quote: 'Test quote.', author: 'Tester' } }),
+  );
   await page.route('https://api.github.com/**', (route) =>
-    route.fulfill({ json: { sha: 'abcdef1234567', commit: { committer: { date: '2026-01-02T03:04:05Z' } } } }));
+    route.fulfill({
+      json: { sha: 'abcdef1234567', commit: { committer: { date: '2026-01-02T03:04:05Z' } } },
+    }),
+  );
 });
 
 test('home page loads and the gift reopens sealed', async ({ page }) => {

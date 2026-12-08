@@ -81,7 +81,9 @@
   // New stats, Earth number, rarity and quote on every pull.
   function rollCard() {
     const slot = (name) => card.querySelector(`[data-roll="${name}"]`);
-    card.querySelectorAll('[data-roll="stat"]').forEach((stat) => { stat.textContent = randomInt(1, 99); });
+    card.querySelectorAll('[data-roll="stat"]').forEach((stat) => {
+      stat.textContent = randomInt(1, 99);
+    });
     slot('earth').textContent = randomInt(100, 9999);
     const rarity = pickRarity();
     slot('stars').textContent = '★'.repeat(rarity.stars);
@@ -147,7 +149,9 @@
   }
 
   function resetTilt() {
-    ['--tilt-x', '--tilt-y', '--glare-x', '--glare-y'].forEach((name) => card.style.removeProperty(name));
+    ['--tilt-x', '--tilt-y', '--glare-x', '--glare-y'].forEach((name) =>
+      card.style.removeProperty(name),
+    );
   }
 
   giftButton.addEventListener('click', openGift);

@@ -1,8 +1,24 @@
 // Types "Hello" in many languages into the hero headline: English, Indonesian, then the rest, on a loop.
 {
   const GREETINGS = [
-    'Hello', 'Halo', 'Hola', 'Bonjour', 'Ciao', 'Hallo', 'Olá', 'Merhaba', 'Привет', 'Γεια σου',
-    'こんにちは', '안녕하세요', '你好', 'Xin chào', 'สวัสดี', 'नमस्ते', 'مرحبا', 'Salamat',
+    'Hello',
+    'Halo',
+    'Hola',
+    'Bonjour',
+    'Ciao',
+    'Hallo',
+    'Olá',
+    'Merhaba',
+    'Привет',
+    'Γεια σου',
+    'こんにちは',
+    '안녕하세요',
+    '你好',
+    'Xin chào',
+    'สวัสดี',
+    'नमस्ते',
+    'مرحبا',
+    'Salamat',
   ];
   const TYPE_MS = 110;
   const DELETE_MS = 55;
@@ -14,7 +30,8 @@
 
   // Split by user-perceived character so Thai, Devanagari and Korean type cleanly.
   const segmenter = 'Segmenter' in Intl ? new Intl.Segmenter() : null;
-  const chars = (word) => (segmenter ? [...segmenter.segment(word)].map((s) => s.segment) : [...word]);
+  const chars = (word) =>
+    segmenter ? [...segmenter.segment(word)].map((s) => s.segment) : [...word];
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   async function run() {

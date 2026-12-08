@@ -44,6 +44,7 @@ npm run dev        # live-reloading dev server at http://localhost:4321
 npm run build      # static site in dist/
 npm run preview    # serve dist/ to check the build
 npm test           # smoke test against the build (first run: npx playwright install chromium webkit)
+npm run format     # tidy indentation and style with Prettier (2 spaces, see .prettierrc.json)
 ```
 
 ## Deployment
