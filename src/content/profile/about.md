@@ -58,11 +58,29 @@ training:
     start: '2022'
     end: '2022'
 certifications:
+  - name: FGA DTS Quality Assurance
+    issuer: Kementerian Komunikasi dan Informatika Republik Indonesia
+    year: '2022'
   - name: Google UX Design Certificate
     issuer: Coursera
     year: '2023'
-  - name: FGA DTS Quality Assurance
-    issuer: Kementerian Komunikasi dan Informatika Republik Indonesia
+  - name: Google UX Design Specialization
+    issuer: Google Career Certificates
+    year: '2023'
+  - name: Design a User Experience for Social Good & Prepare for Jobs
+    issuer: Coursera
+    year: '2023'
+  - name: Responsive Web Design in Adobe XD
+    issuer: Coursera
+    year: '2022'
+  - name: Create High-Fidelity Designs and Prototypes in Figma
+    issuer: Coursera
+    year: '2022'
+  - name: Conduct UX Research and Test Early Concepts
+    issuer: Coursera
+    year: '2022'
+  - name: Build Wireframes and Low-Fidelity Prototypes
+    issuer: Coursera
     year: '2022'
   - name: Pemrograman Berorientasi Objek - Object Oriented Programming
     issuer: Badan Nasional Sertifikasi Profesi (BNSP)
