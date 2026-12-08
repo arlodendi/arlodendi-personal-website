@@ -3,6 +3,7 @@
 name: Arlo Mario Dendi
 headline: Staff of Green and Digital Transformation
 location: IKN Nusantara, Indonesia
+photo: ./photo.webp
 experience:
   - role: Pranata Komputer Ahli Pertama
     org: Otorita Ibu Kota Nusantara (Nusantara Capital Authority)

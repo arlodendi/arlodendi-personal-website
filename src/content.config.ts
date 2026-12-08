@@ -10,6 +10,7 @@ const profile = defineCollection({
       name: z.string(),
       headline: z.string(),
       location: z.string(),
+      photo: image().optional(),
       skills: z.array(z.string()).default([]),
       experience: z
         .array(

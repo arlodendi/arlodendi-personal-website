@@ -16,6 +16,7 @@ const {
   name,
   headline,
   location,
+  photo,
   experience,
   education,
   training,
@@ -56,6 +57,7 @@ const counters = [
         </h1>
         <p>{headline}</p>
         <small>{location}</small>
+        {photo && <Image class="about-photo" src={photo} alt={name} width={720} loading="eager" />}
       </header>
 
       <section class="about-intro">

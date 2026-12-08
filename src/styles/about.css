@@ -44,6 +44,44 @@ html:has(.about) {
   text-transform: uppercase;
 }
 
+/* Portrait beside the name on wide screens, above it on phones */
+.about-photo {
+  height: auto;
+  margin-bottom: 24px;
+  max-height: 45svh;
+  object-fit: contain;
+  order: -1;
+  width: auto;
+}
+@media (min-width: 900px) {
+  .about-hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 1fr auto auto auto 1fr; /* text rows stay together, centred beside the photo */
+    column-gap: 48px;
+  }
+  .about-hero > :not(.about-photo) {
+    grid-column: 1;
+  }
+  .about-hero h1 {
+    grid-row: 2;
+  }
+  .about-hero p {
+    grid-row: 3;
+  }
+  .about-hero small {
+    grid-row: 4;
+  }
+  .about-photo {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    margin-bottom: 0;
+    max-height: 80svh;
+    max-width: 45vw;
+  }
+}
+
 /* Bio beside the count-up numbers on wide screens, stacked on narrow ones */
 .about-intro {
   align-content: center; /* a grid, so centre it in its screen this way */
