@@ -14,7 +14,7 @@ This repository holds the teaser page shown while the full site is being built.
 
 ## Stack
 
-[Astro](https://astro.build) building a static site in `dist/`, no server. The home page is plain HTML, CSS and vanilla JavaScript; only `/about` loads React, for the [Glisse](https://glisse.kelvinzhang.ca) Liquid Glass panels. Loading states use [Skullet](https://www.npmjs.com/package/skullet) (pre-1.0, pinned; upgrade on purpose).
+[Astro](https://astro.build) building a static site in `dist/`, no server. Every page is plain HTML, CSS and vanilla JavaScript. Loading states use [Skullet](https://www.npmjs.com/package/skullet) (pre-1.0, pinned; upgrade on purpose).
 
 Files are grouped by page area: `site/` holds what every page shares, `home/`, `about/` and `portfolio/` what only that page uses.
 
@@ -24,13 +24,14 @@ Files are grouped by page area: `site/` holds what every page shares, `home/`, `
 | `src/layouts/Base.astro` | `<head>`: meta, social tags, fonts, base styles |
 | `src/components/site/` | `SiteNav` and `SiteFooter`, on every page |
 | `src/components/home/` | `Hero`, `Loader` and `GiftPack` |
-| `src/components/about/` | `AboutSection` and the `GlassPanel` glass island |
+| `src/components/about/` | `AboutSection`, `PortfolioSpiral` (React Bits InfiniteSpiral with a project pop-up; edited so cards can open it), `refracted-*` (ReactDrops Refracted Text, the hero name), `Particles` (React Bits, the hero and bio background), `AnimatedContent` (React Bits, sections rising in on scroll), `GradualBlur` (React Bits, the window's top and bottom edges), `ChromaGrid` (React Bits, the Education logo cards), `BorderGlow` (React Bits, the Education frame and the Building My Capacity cards), `FlowingMenu` (React Bits, the Experience rows via `ExperienceMenu`, with a Skullet skeleton as the company-logo placeholder in the hover band; edited so rows without a link are not buttons), `GradientText` (React Bits, the bio statement and, via `CountUp`, the count-up numbers) and `chromatic-*` + `ChromaticLink` (ReactDrops Chromatic Button: the Ending's "Reveal It Now!", which opens the home page's card pack, and as a link in the portfolio pop-up; `chromatic-surface.tsx` edited to light up on link hover); React islands, About only, installed via `components.json` |
 | `src/components/portfolio/` | `ProjectCard` |
 | `src/content/` | Page content as Markdown: `profile/about.md` and `portfolio/<project>/` |
 | `src/content.config.ts` | Schemas for the content files; a missing or mistyped field fails the build |
 | `src/styles/base.css` | Colours, fonts, nav, footer and buttons shared by every page |
 | `src/styles/home.css`, `gift-pack.css`, `about.css`, `portfolio.css` | One stylesheet per page area |
 | `src/scripts/home/` | Loading bar, typed greeting, ASCII portrait, card pack, clock and version |
+| `src/scripts/about/` | The Building My Capacity scroll buttons |
 | `src/vendor/asciify-engine-4.34.1/` | Vendored ASCII rendering engine (see its `LICENSE`) |
 | `public/assets/fonts/` | Obel Mono, self-hosted (SIL Open Font License, see `OFL.txt`) |
 | `public/assets/img/` | Favicon, portrait, card illustration and social preview image |
@@ -39,8 +40,8 @@ Files are grouped by page area: `site/` holds what every page shares, `home/`, `
 
 ## Content
 
-- **About**: edit `src/content/profile/about.md`. The frontmatter holds the name, headline, location, experience, education, skills and links; the text below it is the bio. A section with nothing in it is left off the page.
-- **Portfolio** (hidden): add a folder `src/content/portfolio/<project>/` with an `index.md` and its cover image (see `example/`). Entries with `draft: true` are never shown.
+- **About**: edit `src/content/profile/about.md`. The frontmatter holds the name, headline, location, experience, education, training, certifications, skills and links (both not shown for now; the card pack carries the contacts), the closing line; the text below it is the bio. A section with nothing in it is left off the page. Its look is described in `ABOUT-DESIGN.md`.
+- **Portfolio** (hidden): add a folder `src/content/portfolio/<project>/` with an `index.md` and its cover image (see `example/`). Entries with `draft: true` are never shown on the live site; in `npm run dev` they fill the About page's portfolio spiral so it can be previewed. Published entries appear in that spiral automatically. An optional `link` (a full URL) adds a link to the project's pop-up.
 - **Publishing the portfolio**: rename `src/pages/_portfolio` to `src/pages/portfolio` (Astro skips folders starting with `_`), add a Portfolio link in `src/components/site/SiteNav.astro`, and remove the "Portfolio is not published" test.
 
 ## Run locally

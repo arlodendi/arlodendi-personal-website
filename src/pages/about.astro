@@ -1,124 +1,274 @@
 ---
-// About: everything shown comes from src/content/profile/about.md; a section with no data is left out.
-import { getEntry, render } from 'astro:content';
+// About: everything shown comes from src/content/; a section with no data is left out.
+// Layout follows ABOUT-DESIGN.md (patterns and tokens taken from antigravity.id).
+import { getCollection, getEntry, render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SiteNav from '../components/site/SiteNav.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import AboutSection from '../components/about/AboutSection.astro';
-import 'glisse/styles.css'; // in the HTML, so the glass is styled before React loads
+import { RefractedText } from '../components/about/refracted-text';
+import Particles from '../components/about/Particles';
+import GradientText from '../components/about/GradientText';
+import { CountUp } from '../components/about/CountUp';
+import BorderGlow from '../components/about/BorderGlow';
+import ChromaGrid from '../components/about/ChromaGrid';
+import AnimatedContent from '../components/about/AnimatedContent';
+import GradualBlur from '../components/about/GradualBlur';
+import { ExperienceMenu } from '../components/about/ExperienceMenu';
+import { ChromaticButton } from '../components/about/chromatic-button';
+import GiftPack from '../components/home/GiftPack.astro';
+import { PortfolioSpiral } from '../components/about/PortfolioSpiral';
 import '../styles/about.css';
 
 const profile = await getEntry('profile', 'about');
 if (!profile) throw new Error('Missing src/content/profile/about.md');
-const { name, headline, location, experience, education, training, certifications, skills, links } =
-  profile.data;
+const {
+  name,
+  headline,
+  photo,
+  experience,
+  education,
+  training,
+  certifications,
+  statement,
+  closing,
+} = profile.data;
 const { Content: Bio } = await render(profile);
+// React Bits GradientText colours, for the bio statement and the count-up numbers
+// React Bits AnimatedContent: sections rise, fade in and sharpen as they come on screen (AboutSection uses the same)
+const rise = { distance: 60, blur: 8, duration: 0.9 };
+// React Bits GradualBlur on the window's top and bottom edges; each fades in only once there is page beyond it
+const edgeBlur = { target: 'page', height: '5rem', strength: 2, autoHide: true, zIndex: 50 };
+const gradient = ['#ffffff', '#38a3f0', '#a8dcff', '#9aa2ac'];
+// one particle field per screen (hero, bio) with the same settings, so they read as one space
+const particles = {
+  className: 'about-particles',
+  particleColors: ['#ffffff', '#38a3f0', '#a8dcff'],
+};
+const [firstName] = name.split(' '); // the hero shows only the first name
 const period = (start?: string, end?: string) =>
   start === end ? start : [start, end].filter(Boolean).join(' – '); // "2021", not "2021 – 2021"
+
+// Drafts show only in `npm run dev`, so the spiral can be seen before real projects exist.
+const projects = (
+  await getCollection('portfolio', ({ data }) => import.meta.env.DEV || !data.draft)
+).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+// Education cards for React Bits ChromaGrid: the logo is the tile, greyscale until the spotlight finds it
+const schools = await Promise.all(
+  education.map(async ({ school, logo, programme, start, end }) => ({
+    image: logo && (await getImage({ src: logo, height: 256 })).src,
+    alt: '', // the school name is printed right under it
+    title: school,
+    subtitle: [programme, period(start, end)].filter(Boolean).join(' · '),
+    accent: '#38a3f0',
+  })),
+);
+
+// Spiral thumbnails and the bigger pop-up image, optimised at build time
+const spiral = await Promise.all(
+  projects.map(async ({ data: { title, cover, link } }) => ({
+    title,
+    link,
+    thumb: (await getImage({ src: cover, width: 480 })).src,
+    image: (await getImage({ src: cover, width: 1200 })).src,
+  })),
+);
+
+// Training and certifications in one list, newest first; a chip on each card tells them apart
+const capacity = [
+  ...certifications.map(({ name, issuer, year }) => ({
+    kind: 'Certification',
+    when: year,
+    last: year,
+    title: name,
+    by: issuer,
+  })),
+  ...training.map(({ org, programme, start, end }) => ({
+    kind: 'Training',
+    when: period(start, end),
+    last: end ?? start,
+    title: programme ?? org,
+    by: programme && org,
+  })),
+].sort((a, b) => Number(b.last ?? 0) - Number(a.last ?? 0));
+
+// The glow colour tells the two apart: sky like Education for certifications, silver for training
+const glow = {
+  Certification: { glowColor: '205 86 58', colors: ['#38a3f0', '#a8dcff', '#ffffff'] },
+  Training: { glowColor: '210 8 80', colors: ['#ffffff', '#9aa2ac', '#d9dde2'] },
+};
+
+// Experience rows: the big name drops any bracketed part ("Otorita Ibu Kota Nusantara")
+const jobs = experience.map(({ role, org, start, end }) => ({
+  company: org.replace(/\s*\(.*\)$/, ''),
+  role,
+  years: period(start, end),
+}));
+
+// shortcut: years are counted at build time, so "6+" only moves on the next deploy; fine while the site deploys often.
+const firstYear = Math.min(...experience.map(({ start }) => Number(start)));
+const counters = [
+  { value: new Date().getFullYear() - firstYear, suffix: '+', label: 'Years of experience' },
+  { value: new Set(experience.map(({ org }) => org)).size, label: 'Organisations' },
+  { value: training.length, label: 'Trainings' },
+  { value: certifications.length, label: 'Certifications' },
+];
 ---
 
 <Base title={`About · ${name}`} description={headline}>
-  <div class="glow" aria-hidden="true">
-    <i></i>
-    <i></i>
-    <i></i>
-    <i></i>
-  </div>
-  <div class="page" data-theme="dark">
+  <div class="page">
     <SiteNav />
     <main class="about">
-      <header class="about-header">
-        <h1>{name}</h1>
-        <p>
-          {headline} · {location}
-        </p>
+      <header class="about-hero">
+        <Particles client:only="react" {...particles} />
+        <h1>
+          <RefractedText client:only="react" text={firstName.toUpperCase()} fontSize="1em" />
+        </h1>
+        <p>{headline}</p>
+        {photo && (
+          <Image
+            class="about-photo"
+            src={photo}
+            alt={name}
+            widths={[720, photo.width]}
+            sizes="(min-width: 900px) 45vw, 100vw"
+            quality="max"
+            loading="eager"
+          />
+        )}
       </header>
 
-      {profile.body?.trim() && (
-        <AboutSection heading="About">
-          <Bio />
+      <section class="about-intro">
+        <Particles client:only="react" {...particles} />
+        {(statement || profile.body?.trim()) && (
+          <AnimatedContent client:visible {...rise} className="about-bio">
+            {statement && (
+              <p class="about-statement">
+                <GradientText client:visible colors={gradient}>
+                  {statement}
+                </GradientText>
+              </p>
+            )}
+            <Bio />
+          </AnimatedContent>
+        )}
+        <AnimatedContent client:visible {...rise}>
+          <dl class="about-counters">
+            {counters.map(({ value, suffix, label }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>
+                  <CountUp client:load value={value} suffix={suffix} colors={gradient} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </AnimatedContent>
+      </section>
+
+      {education.length > 0 && (
+        <AboutSection heading="Education" class="about-education">
+          <GradientText slot="title" client:visible colors={gradient}>
+            My foundations, forged in this place
+          </GradientText>
+          <BorderGlow
+            client:visible
+            backgroundColor="#000000"
+            borderRadius={20}
+            glowRadius={20}
+            glowColor="205 86 58"
+            colors={['#38a3f0', '#a8dcff', '#ffffff']}
+          >
+            <ChromaGrid
+              client:visible
+              items={schools}
+              columns={4}
+              minCardWidth={140}
+              aspectRatio="3 / 2"
+              cardRadius={14}
+            />
+          </BorderGlow>
         </AboutSection>
       )}
 
       {experience.length > 0 && (
-        <AboutSection heading="Experience">
-          <ul class="about-list">
-            {experience.map(({ role, org, start, end, summary }) => (
-              <li>
-                <strong>{role}</strong> · {org}
-                <small>{period(start, end)}</small>
-                {summary && <p>{summary}</p>}
-              </li>
-            ))}
-          </ul>
+        <AboutSection heading="Experience" class="about-experience">
+          <GradientText slot="title" client:visible colors={gradient}>
+            Turning ideas into applied solutions in these places
+          </GradientText>
+          <ExperienceMenu client:visible jobs={jobs} />
         </AboutSection>
       )}
 
-      {education.length > 0 && (
-        <AboutSection heading="Education">
-          <ul class="about-list">
-            {education.map(({ school, programme, start, end }) => (
-              <li>
-                <strong>{school}</strong>
-                {programme && <> · {programme}</>}
-                <small>{period(start, end)}</small>
-              </li>
-            ))}
-          </ul>
+      {projects.length > 0 && (
+        <AboutSection heading="Portfolio" class="about-portfolio">
+          <GradientText slot="title" client:visible colors={gradient}>
+            Another Side Of My Ego is Being Creative
+          </GradientText>
+          <PortfolioSpiral client:visible projects={spiral} />
         </AboutSection>
       )}
 
-      {training.length > 0 && (
-        <AboutSection heading="Training">
-          <ul class="about-list">
-            {training.map(({ org, programme, start, end }) => (
+      {capacity.length > 0 && (
+        <AboutSection heading="Training and certifications" class="about-capacity">
+          <GradientText slot="title" client:visible colors={gradient}>
+            Building My Capacity
+          </GradientText>
+          <ul class="about-caps">
+            {capacity.map(({ kind, when, title, by }) => (
               <li>
-                <strong>{org}</strong>
-                {programme && <> · {programme}</>}
-                <small>{period(start, end)}</small>
+                <BorderGlow
+                  client:visible
+                  className={`about-cap about-cap--${kind.toLowerCase()}`}
+                  backgroundColor="#000000"
+                  borderRadius={20}
+                  glowRadius={20}
+                  {...glow[kind]}
+                >
+                  <span class="about-chip">{kind}</span>
+                  <strong class="about-cap-box">{title}</strong>
+                  {by && <p>{by}</p>}
+                  <small>{when}</small>
+                </BorderGlow>
               </li>
             ))}
           </ul>
+          <div class="about-caps-nav">
+            <button type="button" data-step="-1" aria-label="Scroll left">
+              ←
+            </button>
+            <button type="button" data-step="1" aria-label="Scroll right">
+              →
+            </button>
+          </div>
         </AboutSection>
       )}
 
-      {certifications.length > 0 && (
-        <AboutSection heading="Certifications">
-          <ul class="about-list">
-            {certifications.map(({ name, issuer, year }) => (
-              <li>
-                <strong>{name}</strong> · {issuer}
-                <small>{year}</small>
-              </li>
-            ))}
-          </ul>
-        </AboutSection>
-      )}
-
-      {skills.length > 0 && (
-        <AboutSection heading="Skills">
-          <ul class="about-skills">
-            {skills.map((skill) => (
-              <li>{skill}</li>
-            ))}
-          </ul>
-        </AboutSection>
-      )}
-
-      {links.length > 0 && (
-        <AboutSection heading="Contact">
-          <ul class="about-skills">
-            {links.map(({ label, url }) => (
-              <li>
-                <a href={url} target={url.startsWith('http') ? '_blank' : undefined} rel="noopener">
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </AboutSection>
-      )}
+      <section class="about-ending">
+        <AnimatedContent client:visible {...rise}>
+          {closing && (
+            <p class="about-ending-line">
+              <GradientText client:visible colors={gradient}>
+                {closing}
+              </GradientText>
+            </p>
+          )}
+          {/* opens the home page's card pack (src/scripts/home/pack.js listens for #gift-open) */}
+          <ChromaticButton client:visible id="gift-open">
+            Reveal It Now!
+          </ChromaticButton>
+        </AnimatedContent>
+      </section>
     </main>
     <SiteFooter />
+    <GiftPack />
+    <GradualBlur client:load position="top" {...edgeBlur} />
+    <GradualBlur client:load position="bottom" {...edgeBlur} />
   </div>
 </Base>
+
+<script>
+  import '../scripts/about/caps-scroll.js';
+</script>

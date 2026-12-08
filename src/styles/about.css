@@ -1,128 +1,480 @@
-/* About page: a readable column of glass panels over slowly drifting white/grey glow. */
-[data-theme='dark'] {
-  color-scheme: dark; /* glass falls back to the system canvas under reduced transparency: keep it black */
-}
-
+/* About page. Layout patterns and tokens from antigravity.id (see ABOUT-DESIGN.md), on the site's black and Obel Mono. */
 .about {
+  --sky: #38a3f0; /* accent: labels, numbers, highlights */
+  --card-radius: 20px;
+  /* white chrome, to match the ARLO lettering: the count-up labels */
+  --chrome-white: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f4f6f8 40%,
+    #b9c0c8 52%,
+    #ffffff 70%,
+    #e3e7eb 100%
+  );
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 40px;
-  margin: 0 auto;
-  max-width: 60ch;
-  padding: 64px 0;
-  width: 100%;
 }
 
-.about-header h1 {
-  font-size: clamp(2rem, 6vw, 3rem);
-  font-weight: 400;
-  margin: 0;
-}
-.about-header p {
-  color: var(--ash-mist);
-  margin: 12px 0 0;
-}
-
-.about-section h2 {
-  color: var(--ash-mist);
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.36;
-  margin: 0 0 12px;
-  text-transform: uppercase;
-}
-
-.glass-panel {
-  border-radius: 24px;
-  color: var(--paper);
-  line-height: 1.6;
-  padding: 24px;
-}
-.glass-panel p:first-child {
-  margin-top: 0;
-} /* content sits inside Astro's <astro-slot>, so match the paragraphs themselves */
-.glass-panel p:last-child {
-  margin-bottom: 0;
-}
-.glass-panel a {
-  color: inherit;
-}
-
-.about-list {
+/* Every section fills at least one screen, content centred; longer ones (Experience) just grow */
+.about > * {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.about-list small {
-  color: var(--ash-mist);
-  display: block;
-  font-size: 12px;
-}
-.about-list p {
-  margin: 8px 0 0;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 64px 0;
 }
 
-.about-skills {
+/* Hero: the first name as refracted glass lettering, the headline centred under it */
+.about-hero h1 {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  list-style: none;
+  flex-direction: column;
+  align-items: center;
+  /* the lettering is sized in em from this, capped at the column width */
+  font-size: clamp(4rem, 12vw, 9rem);
   margin: 0;
-  padding: 0;
 }
-
-/* Glow behind the glass, so it has light to bend. Fixed, so it stays put while the panels scroll over it. */
-.glow {
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  position: fixed;
+.about-hero p {
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  margin: clamp(20px, 3vw, 32px) 0 8px;
+  text-align: center;
+}
+/* Particles behind the hero and the bio, bleeding to the screen edges */
+.about-hero,
+.about-intro {
+  isolation: isolate;
+  position: relative;
+}
+.about .about-particles {
+  /* two classes, so this beats the component's own .particles-container rules */
+  inset: 0 calc(-1 * var(--page-pad-x));
+  position: absolute;
+  width: auto;
   z-index: -1;
 }
-.glow i {
-  animation: drift 24s ease-in-out infinite alternate;
-  background: radial-gradient(circle, rgb(255 255 255 / 0.22), transparent 65%);
-  border-radius: 50%;
-  filter: blur(40px);
-  height: 50vmax;
-  position: absolute;
-  width: 50vmax;
+/* Portrait beside the name on wide screens, above it on phones */
+.about-photo {
+  height: auto;
+  margin-bottom: 24px;
+  /* fade the cut-off bottom and right edges into the black page */
+  mask-image:
+    linear-gradient(to bottom, #000 55%, transparent),
+    linear-gradient(to left, transparent, #000 25%);
+  mask-composite: intersect;
+  max-height: 45svh;
+  object-fit: contain;
+  order: -1;
+  width: auto;
 }
-.glow i:nth-child(1) {
-  left: -15vmax;
-  top: -10vmax;
-}
-.glow i:nth-child(2) {
-  animation-duration: 30s;
-  background: radial-gradient(circle, rgb(160 160 160 / 0.2), transparent 65%);
-  right: -20vmax;
-  top: 25vh;
-}
-.glow i:nth-child(3) {
-  animation-duration: 36s;
-  bottom: -20vmax;
-  left: 10vw;
-}
-.glow i:nth-child(4) {
-  animation-duration: 28s;
-  background: radial-gradient(circle, rgb(120 120 120 / 0.2), transparent 65%);
-  right: 5vw;
-  top: -20vmax;
-}
-
-@keyframes drift {
-  to {
-    transform: translate(8vmax, 6vmax) scale(1.15);
+@media (min-width: 900px) {
+  .about-hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 1fr auto auto 1fr; /* text rows stay together, centred beside the photo */
+    column-gap: 48px;
+  }
+  .about-hero > :not(.about-photo) {
+    grid-column: 1;
+  }
+  .about-hero h1 {
+    grid-row: 2;
+  }
+  .about-hero p {
+    grid-row: 3;
+  }
+  .about-photo {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    margin-bottom: 0;
+    max-height: 80svh;
+    max-width: 45vw;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .glow i {
-    animation: none;
+/* Bio beside the count-up numbers on wide screens, stacked on narrow ones */
+.about-intro {
+  align-content: center; /* a grid, so centre it in its screen this way */
+  align-items: start;
+  display: grid;
+  gap: 56px;
+}
+@media (min-width: 900px) {
+  .about-intro {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+.about-bio {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.about-bio p {
+  margin: 0 0 0.6em;
+}
+/* The statement (React Bits GradientText paints it); the bio below reads like the hero headline, justified */
+.about-statement {
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  line-height: 1.1;
+}
+.about-bio p:not(.about-statement) {
+  color: var(--paper);
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-align: justify;
+}
+.about-counters {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: repeat(2, 1fr); /* 2 × 2 on every width */
+  margin: 0;
+}
+.about-counters div {
+  display: flex;
+  flex-direction: column-reverse; /* number above its label, label read first */
+  gap: 8px;
+}
+.about-counters dt {
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-image: var(--chrome-white);
+  color: transparent;
+  width: fit-content; /* so the chrome spans the label, not the whole column */
+  font-size: 12px;
+  text-transform: uppercase;
+}
+/* GradientText clips its gradient to the text box: room below so descenders (g, y) aren't cut */
+.about .gradient-text__content {
+  margin-bottom: -0.2em;
+  padding-bottom: 0.2em;
+}
+/* the number itself is painted by React Bits GradientText (CountUp.tsx) */
+.about-counters dd {
+  font-size: clamp(4rem, 10vw, 8rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 0;
+}
+
+/* Section label */
+/* Big section title (Education), sized like antigravity.id's logo-strip title */
+.about-title {
+  font-size: clamp(2.25rem, 1rem + 3.6vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  margin: 0 0 clamp(40px, 5vw, 72px);
+  text-align: center;
+  text-wrap: balance;
+}
+.about-label {
+  color: var(--sky);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  margin: 0 0 32px;
+  text-transform: uppercase;
+}
+
+/* Shared list reset */
+.about-caps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.about strong {
+  font-weight: 400;
+}
+.about small {
+  color: var(--ash-mist);
+  font-size: 12px;
+}
+
+/* Education: React Bits ChromaGrid inside a React Bits BorderGlow frame. Logos sit whole on dark
+   tiles, greyscale until the pointer's spotlight reaches them. */
+.about-education {
+  background: radial-gradient(ellipse 60% 45% at 50% 80%, rgb(56 163 240 / 0.16), transparent 75%);
+}
+.about-education .chroma-grid {
+  padding: 12px;
+}
+.about-education .chroma-card {
+  /* ChromaGrid sets its theme on the grid; redefined per card to match the black page */
+  --chroma-tile: linear-gradient(180deg, #141414 0%, #0a0a0a 100%);
+  --chroma-well: #000;
+}
+.about-education .chroma-media img {
+  object-fit: contain; /* logos whole, never cropped */
+  padding: 14%;
+}
+.about-education .chroma-title,
+.about-education .chroma-subtitle {
+  white-space: normal; /* long school and programme names wrap instead of being cut */
+}
+
+/* Experience: React Bits FlowingMenu. It sizes its text from the row height, so give it rows. */
+.about-jobs {
+  height: calc(var(--rows) * clamp(64px, 9vw, 120px));
+}
+/* Room between the number and the company */
+.about-jobs .flowing-menu__link {
+  column-gap: clamp(24px, 4vw, 56px);
+}
+/* Between repeats of the role in the hover band: a round company-logo slot (Skullet skeleton for now) */
+.about-jobs .flowing-menu__part-text {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.8em;
+  padding: 0 0.4em;
+}
+.about-jobs .flowing-menu__band {
+  --skullet-base: rgb(0 0 0 / 0.18); /* dark bones on the light gradient band */
+  --skullet-highlight: rgb(255 255 255 / 0.45);
+}
+/* Glowing sky lines between rows, like the Education grid */
+.about-jobs .flowing-menu__divider {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--sky) 15%,
+    #a8dcff 50%,
+    var(--sky) 85%,
+    transparent
+  );
+  box-shadow: 0 0 10px rgb(56 163 240 / 0.55);
+}
+/* The hover band flows through the GradientText colours, the way GradientText moves (8s, back and forth) */
+.about-jobs .flowing-menu__band {
+  background-image: linear-gradient(90deg, #ffffff, #38a3f0, #a8dcff, #9aa2ac, #ffffff);
+  background-size: 300% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .about-jobs .flowing-menu__band {
+    animation: jobs-band-flow 8s ease-in-out infinite alternate;
+  }
+}
+@keyframes jobs-band-flow {
+  to {
+    background-position: 100% 0;
+  }
+}
+/* Phones: company on its own line, number and years in a small line under it */
+@media (max-width: 650px) {
+  .about-jobs {
+    height: calc(var(--rows) * 84px);
+  }
+  .about-jobs .flowing-menu__link {
+    align-content: center;
+    grid-template-areas: 'label label' 'index end';
+    grid-template-columns: 1fr auto;
+    row-gap: 6px;
+  }
+  .about-jobs .flowing-menu__label {
+    font-size: min(32cqh, 5.6cqw); /* the longest name still fits the width */
+    grid-area: label;
+    justify-self: start;
+  }
+  .about-jobs .flowing-menu__index {
+    grid-area: index;
+  }
+  .about-jobs .flowing-menu__end {
+    grid-area: end;
+  }
+}
+
+/* Training and certifications: BorderGlow cards, the border colour says which is which */
+/* 2 rows of 4 (8 cards) in view; the rest scroll sideways and snap. Phones: one card and a peek. */
+.about-caps {
+  --cap-gap: 20px;
+  display: grid;
+  gap: var(--cap-gap);
+  grid-auto-columns: calc((100% - 3 * var(--cap-gap)) / 4);
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, auto);
+  /* room for the cards' glow, which the scroller would otherwise clip; the margin keeps them aligned */
+  margin: -16px;
+  overflow-x: auto;
+  overflow-y: hidden; /* sideways only; otherwise a few px of glow room make it scroll up and down */
+  overscroll-behavior-x: contain;
+  padding: 16px;
+  scroll-padding-inline: 16px;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: rgb(56 163 240 / 0.5) transparent;
+  scrollbar-width: thin;
+}
+@media (max-width: 900px) {
+  .about-caps {
+    grid-auto-columns: 80%;
+  }
+}
+.about-caps-nav {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 32px;
+}
+.about-caps-nav button {
+  background: none;
+  border: 1px solid rgb(56 163 240 / 0.6);
+  border-radius: 50%;
+  box-shadow: 0 0 16px -4px rgb(56 163 240 / 0.6);
+  color: #fff;
+  cursor: pointer;
+  font-size: 1.25rem;
+  height: 48px;
+  width: 48px;
+}
+.about-caps-nav button:disabled {
+  border-color: rgb(255 255 255 / 0.16);
+  box-shadow: none;
+  cursor: default;
+  opacity: 0.4;
+}
+.about-caps li {
+  display: grid;
+  scroll-snap-align: start;
+}
+.about-capacity .about-cap {
+  --cap-tint: rgb(255 255 255 / 0.45);
+  border-color: var(--cap-tint);
+  box-shadow: 0 0 24px -6px var(--cap-tint); /* steady glow; BorderGlow adds the pointer glow */
+}
+.about-capacity .about-cap--certification {
+  --cap-tint: rgb(56 163 240 / 0.7);
+}
+.about-cap .border-glow-inner {
+  gap: 12px;
+  height: 100%;
+  padding: 24px;
+}
+.about-cap-box {
+  background: rgb(255 255 255 / 0.05);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 12px;
+  flex: 1;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  padding: 18px;
+}
+.about-cap p {
+  color: var(--ash-mist);
+  margin: 0;
+}
+.about-chip {
+  align-self: flex-start;
+  background: rgb(56 163 240 / 0.18);
+  border-radius: 999px;
+  box-shadow:
+    0 0 16px rgb(56 163 240 / 0.35),
+    inset 0 0 0 1px rgb(56 163 240 / 0.6);
+  color: #fff;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  padding: 6px 12px;
+}
+.about-cap--training .about-chip {
+  background: none;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5);
+}
+
+/* Portfolio: React Bits InfiniteSpiral; a card click opens the project pop-up */
+.about-spiral {
+  height: clamp(480px, 70vh, 720px);
+}
+.about-spiral .infinite-spiral__item {
+  cursor: pointer;
+  padding: 0;
+}
+.about-spiral .infinite-spiral__item:focus-visible {
+  outline: 2px solid #38a3f0;
+  outline-offset: 3px;
+}
+.about-project {
+  background: #000;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: var(--card-radius);
+  box-shadow: 0 0 60px rgb(56 163 240 / 0.25);
+  color: #fff;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 24px;
+}
+.about-project::backdrop {
+  backdrop-filter: blur(6px);
+  background: rgb(0 0 0 / 0.7);
+}
+.about-project img {
+  aspect-ratio: 1;
+  border-radius: calc(var(--card-radius) - 8px);
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+.about-project h3 {
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+  letter-spacing: -0.02em;
+  margin: 20px 0 16px;
+}
+.about-project .chromatic-button {
+  font: inherit;
+  text-decoration: none;
+}
+.about-project-close {
+  background: rgb(0 0 0 / 0.6);
+  border: 1px solid rgb(255 255 255 / 0.24);
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1.5rem;
+  height: 44px;
+  line-height: 1;
+  position: absolute;
+  right: 32px;
+  top: 32px;
+  width: 44px;
+  z-index: 1;
+}
+
+/* Ending: the closing line as a big centred GradientText title, the Reveal button under it (opens
+   the card pack), the same sky glow as Education behind */
+.about-ending {
+  background: radial-gradient(ellipse 60% 45% at 50% 80%, rgb(56 163 240 / 0.16), transparent 75%);
+  text-align: center;
+}
+.about-ending-line {
+  font-size: clamp(2.25rem, 1rem + 3.6vw, 5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0 auto 48px;
+  text-wrap: balance;
+}
+.about-ending .chromatic-button {
+  font: inherit; /* the site's typeface, not the component's Inter */
+  font-size: 1.125rem;
+  margin-inline: auto;
+  width: fit-content; /* a block in this section; sized to its label, not the page */
+}
+
+/* Sections rise in with React Bits AnimatedContent (about.astro, AboutSection). The hero is on screen
+   at load, so its headline and portrait rise like ARLO's letters (1.75s, power4.out), just after them. */
+@media (prefers-reduced-motion: no-preference) {
+  .about-hero > p,
+  .about-photo {
+    animation: hero-rise 1.75s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  }
+  .about-hero > p {
+    animation-delay: 0.45s;
+  }
+  .about-photo {
+    animation-delay: 0.7s;
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(32px);
+    }
   }
 }
