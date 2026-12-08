@@ -31,7 +31,7 @@ Files are grouped by page area: `site/` holds what every page shares, `home/`, `
 | `src/styles/base.css` | Colours, fonts, nav, footer and buttons shared by every page |
 | `src/styles/home.css`, `gift-pack.css`, `about.css`, `portfolio.css` | One stylesheet per page area |
 | `src/scripts/home/` | Loading bar, typed greeting, ASCII portrait, card pack, clock and version |
-| `src/scripts/about/` | Section reveal on scroll |
+| `src/scripts/about/` | Section reveal on scroll and the Building My Capacity scroll buttons |
 | `src/vendor/asciify-engine-4.34.1/` | Vendored ASCII rendering engine (see its `LICENSE`) |
 | `public/assets/fonts/` | Obel Mono, self-hosted (SIL Open Font License, see `OFL.txt`) |
 | `public/assets/img/` | Favicon, portrait, card illustration and social preview image |

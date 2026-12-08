@@ -292,13 +292,55 @@ html:has(.about) {
 }
 
 /* Training and certifications: BorderGlow cards, the border colour says which is which */
+/* 2 rows of 4 (8 cards) in view; the rest scroll sideways and snap. Phones: one card and a peek. */
 .about-caps {
+  --cap-gap: 20px;
   display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--cap-gap);
+  grid-auto-columns: calc((100% - 3 * var(--cap-gap)) / 4);
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, auto);
+  /* room for the cards' glow, which the scroller would otherwise clip; the margin keeps them aligned */
+  margin: -16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 16px;
+  scroll-padding-inline: 16px;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: rgb(56 163 240 / 0.5) transparent;
+  scrollbar-width: thin;
+}
+@media (max-width: 900px) {
+  .about-caps {
+    grid-auto-columns: 80%;
+  }
+}
+.about-caps-nav {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 32px;
+}
+.about-caps-nav button {
+  background: none;
+  border: 1px solid rgb(56 163 240 / 0.6);
+  border-radius: 50%;
+  box-shadow: 0 0 16px -4px rgb(56 163 240 / 0.6);
+  color: #fff;
+  cursor: pointer;
+  font-size: 1.25rem;
+  height: 48px;
+  width: 48px;
+}
+.about-caps-nav button:disabled {
+  border-color: rgb(255 255 255 / 0.16);
+  box-shadow: none;
+  cursor: default;
+  opacity: 0.4;
 }
 .about-caps li {
   display: grid;
+  scroll-snap-align: start;
 }
 .about-capacity .about-cap {
   --cap-tint: rgb(255 255 255 / 0.45);
