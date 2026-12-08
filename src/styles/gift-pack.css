@@ -1,6 +1,5 @@
-/* Card-pack gift overlay, opened by the hero's "Claim your gift!" button. Exists only when JS is on (html.js).
-   Timeline after tap: shake 0–.3s → tear .3s → pack drops .6s → card + flash + stars .7s → card lands 1.8s
-   (src/scripts/home/pack.js REVEAL_MS must match the landing time). */
+/* Card-pack gift overlay (src/components/home/Gift.jsx), opened by any #gift-open button. Exists only when JS is on
+   (html.js). The pack itself is @react-cards-opening's; this styles the overlay and the card up close. */
 
 /* animatable angle for the holo frames */
 @property --holo-angle {
@@ -29,16 +28,12 @@
   align-content: center;
   gap: 22px;
   overflow: hidden;
-  perspective: 1200px;
   position: fixed;
   transition:
     opacity 0.5s ease,
     transform 0.5s ease,
     visibility 0.5s;
   z-index: 100;
-}
-.js .pack-screen:not(.opened) {
-  cursor: pointer;
 }
 .js .pack-screen:not(.is-open) {
   opacity: 0;
@@ -60,32 +55,6 @@
   opacity: 0;
 }
 
-/* pack, card and sparkles share one grid cell so they stack */
-.pack,
-.card {
-  grid-area: 1 / 1;
-  width: min(72vw, 300px);
-  aspect-ratio: 63 / 88;
-}
-.sparkles {
-  grid-area: 1 / 1;
-  place-self: center;
-  position: relative;
-} /* stars burst from the card centre */
-
-/* white flash as the card comes out */
-.pack-screen::after {
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.95), transparent 60%);
-  content: '';
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  position: absolute;
-}
-.opened::after {
-  animation: flash 0.7s 0.7s ease-out;
-}
-
 .pack-skip {
   background: none;
   border: 0;
@@ -103,90 +72,6 @@
   color: white;
 }
 
-/* --- pack --- */
-.pack {
-  background:
-    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.55) 45%, transparent 60%) 0 0 /
-      250% 100%,
-    linear-gradient(160deg, var(--pink), #b57bff 45%, var(--blue));
-  border: 0;
-  border-radius: 14px;
-  box-shadow:
-    0 30px 60px rgba(0, 0, 0, 0.5),
-    inset 0 0 0 3px rgba(255, 255, 255, 0.35);
-  color: white;
-  cursor: pointer;
-  font: 800 1.6rem/1 var(--font);
-  letter-spacing: -0.04em;
-  position: relative;
-  animation:
-    shine 3s linear infinite,
-    bob 2.4s ease-in-out infinite;
-}
-.pack-star {
-  display: block;
-  font-size: 2.4em;
-  line-height: 1;
-  margin-bottom: 10px;
-}
-.pack small {
-  font: 500 0.7rem var(--font);
-  letter-spacing: 0.05em;
-  opacity: 0.85;
-}
-.pack-label {
-  display: block;
-  text-align: center;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
-}
-.pack-hint {
-  bottom: -38px;
-  color: var(--lime);
-  font: 500 11px var(--font);
-  left: 0;
-  letter-spacing: 0.1em;
-  position: absolute;
-  right: 0;
-  text-transform: uppercase;
-  animation: pulse 1.6s infinite;
-}
-/* zigzag tear strip */
-.pack-top {
-  background: inherit;
-  border-radius: 14px 14px 0 0;
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% 80%,
-    95% 100%,
-    90% 80%,
-    85% 100%,
-    80% 80%,
-    75% 100%,
-    70% 80%,
-    65% 100%,
-    60% 80%,
-    55% 100%,
-    50% 80%,
-    45% 100%,
-    40% 80%,
-    35% 100%,
-    30% 80%,
-    25% 100%,
-    20% 80%,
-    15% 100%,
-    10% 80%,
-    5% 100%,
-    0 80%
-  );
-  filter: brightness(1.15);
-  height: 16%;
-  left: 0;
-  position: absolute;
-  right: 0;
-  top: 0;
-}
-.pack:focus-visible,
 .pack-flip:focus-visible,
 .pack-skip:focus-visible,
 .pack-screen .cta:focus-visible {
@@ -194,51 +79,8 @@
   outline-offset: 4px;
 }
 
-.opened .pack {
-  animation:
-    shake 0.3s ease-in-out,
-    drop 0.6s 0.6s ease-in forwards;
-  pointer-events: none;
-}
-.opened .pack-top {
-  animation: tear 0.45s 0.3s ease-in forwards;
-}
-.opened .pack-hint {
-  display: none;
-}
-
-/* --- card --- */
-/* tilt lives on .card; the flip lives on .card-inner, so the two never fight */
-.card {
-  cursor: pointer;
-  opacity: 0;
-  pointer-events: none;
-  touch-action: none; /* a finger drag tilts the card instead of scrolling */
-  transform: rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg));
-  transform-style: preserve-3d;
-  transition: transform 0.3s ease-out;
-}
-.opened .card {
-  animation: reveal 1.1s 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  pointer-events: auto;
-}
-.card.landed {
-  animation: none;
-  opacity: 1;
-} /* frees transform for the tilt */
-.card-inner {
-  height: 100%;
-  position: relative;
-  transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.card.flipped .card-inner {
-  transform: rotateY(180deg);
-}
-
 .card-face {
   --shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
-  backface-visibility: hidden;
   border: 4px solid transparent;
   border-radius: 14px;
   box-shadow:
@@ -246,13 +88,9 @@
     0 0 40px rgba(214, 255, 80, 0.25);
   display: flex;
   flex-direction: column;
-  inset: 0;
+  height: 100%;
   overflow: hidden;
   padding: 8px;
-  position: absolute;
-  animation: holo-spin 6s linear infinite;
-}
-.card.landed .card-face {
   animation:
     holo-spin 6s linear infinite,
     land-glow 1.2s ease-out;
@@ -266,26 +104,6 @@
     conic-gradient(from var(--holo-angle), var(--pink), var(--lime), var(--blue), var(--pink))
       border-box;
 }
-.card-front::after {
-  /* sweeping shine + glare that follows the pointer (vars set by src/scripts/home/pack.js) */
-  background:
-    linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%),
-    radial-gradient(
-      circle at var(--glare-x, -100%) var(--glare-y, -100%),
-      rgba(255, 255, 255, 0.6),
-      transparent 45%
-    );
-  background-size:
-    250% 100%,
-    100% 100%;
-  content: '';
-  inset: 0;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-  position: absolute;
-  animation: shine 2.5s linear infinite;
-}
-
 .card-head {
   align-items: center;
   display: flex;
@@ -303,14 +121,16 @@
   font: 500 11px var(--font);
   padding: 3px 8px;
 }
-.card-front img {
+/* the HoloCard portrait fills what the rows leave, like the plain image did */
+.card-front .card-art {
+  aspect-ratio: auto;
   border: 3px solid var(--ink);
-  border-radius: 8px;
   flex: 1;
   min-height: 0;
-  object-fit: cover;
-  object-position: 50% 30%;
   width: 100%;
+}
+.card-front .card-art img {
+  object-position: 50% 30%;
 }
 .card-stats {
   display: flex;
@@ -360,7 +180,6 @@
   color: white;
   gap: 12px;
   justify-content: center;
-  transform: rotateY(180deg);
 }
 .card-back p {
   font-size: 1.5rem;
@@ -385,13 +204,7 @@
   align-items: center;
   display: flex;
   gap: 14px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s;
-}
-.pack-screen.revealed .pack-actions {
-  opacity: 1;
-  pointer-events: auto;
+  animation: fade-in 0.4s;
 }
 .pack-flip {
   background: none;
@@ -439,88 +252,9 @@ button.cta {
   transform: translateY(-3px);
 }
 
-/* --- 4-point stars, placed by src/scripts/home/pack.js via --x / --y / --r --- */
-.sparkles i {
-  background: var(--c, var(--lime));
-  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
-  height: 16px;
-  left: -8px;
-  top: -8px;
-  width: 16px;
-  opacity: 0;
-  position: absolute;
-  animation: burst 1.2s var(--d, 0.7s) ease-out forwards;
-}
-
-@keyframes pulse {
-  50% {
-    opacity: 0.35;
-    transform: scale(0.7);
-  }
-}
-@keyframes shine {
-  to {
-    background-position:
-      -166.6667% 0,
-      0 0;
-  }
-} /* exactly one 250%-wide tile, so the loop has no jump */
-@keyframes bob {
-  50% {
-    transform: translateY(-10px) rotate(-1deg);
-  }
-}
-@keyframes shake {
-  25% {
-    transform: rotate(-4deg) scale(1.03);
-  }
-  50% {
-    transform: rotate(4deg) scale(1.05);
-  }
-  75% {
-    transform: rotate(-3deg) scale(1.03);
-  }
-}
-@keyframes tear {
-  to {
-    transform: translate(80px, -140px) rotate(28deg);
+@keyframes fade-in {
+  from {
     opacity: 0;
-  }
-}
-@keyframes drop {
-  to {
-    transform: translateY(110vh) rotate(8deg);
-  }
-}
-@keyframes flash {
-  20% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes reveal {
-  0% {
-    opacity: 0;
-    transform: translateY(35%) scale(0.6) rotateY(-540deg);
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes burst {
-  0% {
-    opacity: 1;
-    transform: translate(0, 0) rotate(0) scale(1.2);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(0.3);
   }
 }
 @keyframes holo-spin {
@@ -542,30 +276,26 @@ button.cta {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pack,
-  .card-front::after,
-  .pack-hint,
   .card-face,
-  .card.landed .card-face {
+  .pack-actions {
     animation: none;
   }
-  .opened .pack-top,
-  .opened .pack {
-    animation: none;
-    opacity: 0;
-  }
-  .opened .card {
-    animation: none;
-    opacity: 1;
-  }
-  .opened::after,
-  .sparkles {
-    display: none;
-  }
-  .card,
-  .card-inner,
   .js main,
   .js .pack-screen {
     transition: none;
   }
+}
+
+/* The pack sizes itself from its own width (a size container), so it needs one in the overlay's grid. */
+.pack-screen .rco-pack {
+  background: transparent;
+  width: min(92vw, 640px);
+}
+
+/* A turned card comes up close in Gift.jsx itself, so the pack's own close-up is never opened. */
+.pack-screen .rco-pack-seat[data-up] .rco-pack-press {
+  pointer-events: none;
+}
+.pack-screen .rco-pack-foot .rco-button-main {
+  visibility: hidden; /* the pack's Done: the close-up follows on its own */
 }
