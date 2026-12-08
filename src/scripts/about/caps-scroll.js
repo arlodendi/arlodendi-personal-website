@@ -2,7 +2,7 @@
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
 for (const list of document.querySelectorAll('.about-caps')) {
-  const [back, next] = list.nextElementSibling.querySelectorAll('button');
+  const [back, next] = list.closest('section').querySelectorAll('.about-caps-nav button');
   const step = () =>
     list.querySelector('li').offsetWidth + parseFloat(getComputedStyle(list).columnGap);
   const update = () => {
