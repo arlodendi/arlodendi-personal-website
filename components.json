@@ -15,5 +15,8 @@
     "lib": "@/components/about",
     "utils": "@/components/about/utils",
     "hooks": "@/components/about"
+  },
+  "registries": {
+    "@react-bits": "https://reactbits.dev/r/{name}.json"
   }
 }

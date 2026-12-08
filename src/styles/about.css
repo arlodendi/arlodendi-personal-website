@@ -37,6 +37,18 @@ html:has(.about) {
   margin: clamp(20px, 3vw, 32px) 0 8px;
   text-align: center;
 }
+/* Particles behind the hero, bleeding to the screen edges */
+.about-hero {
+  isolation: isolate;
+  position: relative;
+}
+.about-hero .about-hero-particles {
+  /* two classes, so this beats the component's own .particles-container rules */
+  inset: 0 calc(-1 * var(--page-pad-x));
+  position: absolute;
+  width: auto;
+  z-index: -1;
+}
 /* Portrait beside the name on wide screens, above it on phones */
 .about-photo {
   height: auto;

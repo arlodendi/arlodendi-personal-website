@@ -9,6 +9,7 @@ import SiteFooter from '../components/site/SiteFooter.astro';
 import AboutSection from '../components/about/AboutSection.astro';
 import PortfolioCarousel from '../components/about/PortfolioCarousel.astro';
 import { RefractedText } from '../components/about/refracted-text';
+import Particles from '../components/about/Particles';
 import '../styles/about.css';
 
 const profile = await getEntry('profile', 'about');
@@ -40,6 +41,11 @@ const counters = [
     <SiteNav />
     <main class="about">
       <header class="about-hero">
+        <Particles
+          client:only="react"
+          className="about-hero-particles"
+          particleColors={['#ffffff', '#38a3f0', '#a8dcff']}
+        />
         <h1>
           <RefractedText client:only="react" text={firstName.toUpperCase()} fontSize="1em" />
         </h1>
