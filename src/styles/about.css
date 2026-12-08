@@ -301,7 +301,34 @@ html:has(.about) {
 .about-jobs {
   height: calc(var(--rows) * clamp(64px, 9vw, 120px));
 }
-/* Phones: company on its own line, years and role in a small line under it */
+/* Glowing sky lines between rows, like the Education grid */
+.about-jobs .flowing-menu__divider {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--sky) 15%,
+    #a8dcff 50%,
+    var(--sky) 85%,
+    transparent
+  );
+  box-shadow: 0 0 10px rgb(56 163 240 / 0.55);
+}
+/* The hover band flows through the GradientText colours, the way GradientText moves (8s, back and forth) */
+.about-jobs .flowing-menu__band {
+  background-image: linear-gradient(90deg, #ffffff, #38a3f0, #a8dcff, #9aa2ac, #ffffff);
+  background-size: 300% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .about-jobs .flowing-menu__band {
+    animation: jobs-band-flow 8s ease-in-out infinite alternate;
+  }
+}
+@keyframes jobs-band-flow {
+  to {
+    background-position: 100% 0;
+  }
+}
+/* Phones: company on its own line, number and years in a small line under it */
 @media (max-width: 650px) {
   .about-jobs {
     height: calc(var(--rows) * 84px);

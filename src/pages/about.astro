@@ -13,7 +13,7 @@ import Particles from '../components/about/Particles';
 import GradientText from '../components/about/GradientText';
 import { CountUp } from '../components/about/CountUp';
 import BorderGlow from '../components/about/BorderGlow';
-import FlowingMenu from '../components/about/FlowingMenu';
+import { ExperienceMenu } from '../components/about/ExperienceMenu';
 import { ChromaticLink } from '../components/about/ChromaticLink';
 import '../styles/about.css';
 
@@ -48,13 +48,11 @@ const projects = (
   await getCollection('portfolio', ({ data }) => import.meta.env.DEV || !data.draft)
 ).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-// Experience rows (React Bits FlowingMenu): years, company, role. The big name drops any bracketed
-// part, which still shows in full in the band that sweeps the row on hover.
+// Experience rows: the big name drops any bracketed part ("Otorita Ibu Kota Nusantara")
 const jobs = experience.map(({ role, org, start, end }) => ({
-  lead: period(start, end),
-  text: org.replace(/\s*\(.*\)$/, ''),
-  meta: role,
-  marquee: org,
+  company: org.replace(/\s*\(.*\)$/, ''),
+  role,
+  years: period(start, end),
 }));
 
 // shortcut: years are counted at build time, so "6+" only moves on the next deploy; fine while the site deploys often.
@@ -148,17 +146,7 @@ const counters = [
           <GradientText slot="title" client:visible colors={gradient}>
             Turning ideas into applied solutions in these places
           </GradientText>
-          <FlowingMenu
-            client:visible
-            items={jobs}
-            ariaLabel="Experience"
-            className="about-jobs"
-            style={{ '--rows': jobs.length }}
-            bgColor="transparent"
-            textColor="#ffffff"
-            marqueeBgColor="#38a3f0"
-            marqueeTextColor="#000000"
-          />
+          <ExperienceMenu client:visible jobs={jobs} colors={gradient} />
         </AboutSection>
       )}
 

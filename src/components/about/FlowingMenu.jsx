@@ -587,8 +587,7 @@ function FlowingMenu({
           const content = (
             <>
               <span className={INDEX} data-intro-fade="" aria-hidden="true">
-                {/* Edited for arlodendi.id: item.lead (the years) takes the left slot */}
-                {item.lead ?? (showIndex ? String(index + 1).padStart(2, '0') : null)}
+                {showIndex ? String(index + 1).padStart(2, '0') : null}
               </span>
               <span className={LABEL}>
                 <span className={LABEL_TEXT} data-intro-line="">
