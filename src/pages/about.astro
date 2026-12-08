@@ -12,6 +12,7 @@ import Particles from '../components/about/Particles';
 import GradientText from '../components/about/GradientText';
 import { CountUp } from '../components/about/CountUp';
 import BorderGlow from '../components/about/BorderGlow';
+import ChromaGrid from '../components/about/ChromaGrid';
 import { ExperienceMenu } from '../components/about/ExperienceMenu';
 import { ChromaticLink } from '../components/about/ChromaticLink';
 import { PortfolioSpiral } from '../components/about/PortfolioSpiral';
@@ -47,6 +48,17 @@ const period = (start?: string, end?: string) =>
 const projects = (
   await getCollection('portfolio', ({ data }) => import.meta.env.DEV || !data.draft)
 ).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+// Education cards for React Bits ChromaGrid: the logo is the tile, greyscale until the spotlight finds it
+const schools = await Promise.all(
+  education.map(async ({ school, logo, programme, start, end }) => ({
+    image: logo && (await getImage({ src: logo, height: 256 })).src,
+    alt: '', // the school name is printed right under it
+    title: school,
+    subtitle: [programme, period(start, end)].filter(Boolean).join(' · '),
+    accent: '#38a3f0',
+  })),
+);
 
 // Spiral thumbnails and the bigger pop-up image, optimised at build time
 const spiral = await Promise.all(
@@ -161,16 +173,14 @@ const counters = [
             glowColor="205 86 58"
             colors={['#38a3f0', '#a8dcff', '#ffffff']}
           >
-            <ul class="about-cards">
-              {education.map(({ school, logo, programme, start, end }) => (
-                <li>
-                  {logo && <Image class="about-logo" src={logo} alt="" height={128} />}
-                  <strong>{school}</strong>
-                  {programme && <p>{programme}</p>}
-                  <small>{period(start, end)}</small>
-                </li>
-              ))}
-            </ul>
+            <ChromaGrid
+              client:visible
+              items={schools}
+              columns={4}
+              minCardWidth={140}
+              aspectRatio="3 / 2"
+              cardRadius={14}
+            />
           </BorderGlow>
         </AboutSection>
       )}
@@ -246,5 +256,4 @@ const counters = [
 
 <script>
   import '../scripts/about/reveal.js';
-  import '../scripts/about/spotlight.js';
 </script>

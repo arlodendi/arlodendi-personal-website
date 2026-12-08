@@ -185,7 +185,6 @@ html:has(.about) {
 }
 
 /* Shared list reset */
-.about-cards,
 .about-caps,
 .about-ending ul {
   list-style: none;
@@ -200,101 +199,26 @@ html:has(.about) {
   font-size: 12px;
 }
 
-/* Education: cards in a grid */
-/* Education: a logo strip (pattern from antigravity.id). Black cells on a faint lit sheet, so the
-   1px gaps read as glowing lines; a sky spotlight follows the pointer along them (spotlight.js).
-   Its outer edge is React Bits BorderGlow, which lights the border and corners nearest the pointer. */
-/* registered so the spotlight fades in and out instead of snapping */
-@property --spot {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 0;
-}
+/* Education: React Bits ChromaGrid inside a React Bits BorderGlow frame. Logos sit whole on dark
+   tiles, greyscale until the pointer's spotlight reaches them. */
 .about-education {
   background: radial-gradient(ellipse 60% 45% at 50% 80%, rgb(56 163 240 / 0.16), transparent 75%);
 }
-.about-cards {
-  --mx: 50%;
-  --my: 0%;
-  --spot: 0;
-  background:
-    radial-gradient(
-      22rem circle at var(--mx) var(--my),
-      rgb(56 163 240 / calc(var(--spot) * 0.9)),
-      transparent 70%
-    ),
-    linear-gradient(to bottom, #ffffff24, #ffffff0f);
-  border-radius: calc(
-    var(--card-radius) - 1px
-  ); /* inside BorderGlow's 1px border, so the corner cells follow its curve */
-  display: grid;
-  gap: 1px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  overflow: hidden;
-  transition: --spot 0.4s var(--ease-glide);
+.about-education .chroma-grid {
+  padding: 12px;
 }
-@media (min-width: 900px) {
-  .about-cards {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+.about-education .chroma-card {
+  /* ChromaGrid sets its theme on the grid; redefined per card to match the black page */
+  --chroma-tile: linear-gradient(180deg, #141414 0%, #0a0a0a 100%);
+  --chroma-well: #000;
 }
-.about-cards li {
-  align-content: start; /* logos line up across the row; names start at the same height */
-  background: var(--obsidian);
-  display: grid;
-  gap: 10px;
-  justify-items: center;
-  min-height: clamp(220px, 26vw, 300px);
-  padding: clamp(32px, 4vw, 48px) 16px 28px;
-  position: relative;
-  text-align: center;
+.about-education .chroma-media img {
+  object-fit: contain; /* logos whole, never cropped */
+  padding: 14%;
 }
-/* sky glow rising from the cell's bottom edge on hover */
-.about-cards li::before {
-  background: radial-gradient(90% 70% at 50% 110%, rgb(56 163 240 / 0.4), transparent 70%);
-  content: '';
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  position: absolute;
-  transition: opacity 0.5s var(--ease-glide);
-}
-.about-logo {
-  filter: grayscale(1);
-  height: clamp(44px, 5vw, 64px);
-  margin-bottom: 8px;
-  object-fit: contain;
-  opacity: 0.55;
-  transition:
-    filter 0.4s var(--ease-glide),
-    opacity 0.4s var(--ease-glide),
-    scale 0.6s var(--ease-glide);
-  width: auto;
-}
-@media (hover: hover) {
-  .about-cards li:hover::before {
-    opacity: 1;
-  }
-  .about-cards li:hover .about-logo {
-    filter: none;
-    opacity: 1;
-    scale: 1.08;
-  }
-}
-.about-cards strong {
-  font-size: clamp(1rem, 1.4vw, 1.25rem);
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  position: relative;
-}
-.about-cards p {
-  color: var(--ash-mist);
-  font-size: 13px;
-  margin: 0;
-  position: relative;
-}
-.about-cards small {
-  position: relative;
+.about-education .chroma-title,
+.about-education .chroma-subtitle {
+  white-space: normal; /* long school and programme names wrap instead of being cut */
 }
 
 /* Experience: React Bits FlowingMenu. It sizes its text from the row height, so give it rows. */
