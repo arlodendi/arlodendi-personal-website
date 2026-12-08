@@ -1,0 +1,27 @@
+---
+// Projects on a 3D ring that turns slowly and can be dragged (src/scripts/about/carousel.js).
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  projects: CollectionEntry<'portfolio'>[];
+}
+
+const { projects } = Astro.props;
+---
+
+<div class="carousel" style={`--count: ${projects.length}`}>
+  <ul class="carousel-ring">
+    {projects.map(({ data }, i) => (
+      <li class="carousel-card" style={`--i: ${i}`}>
+        <Image src={data.cover} alt="" width={480} draggable="false" />
+        <strong>{data.title}</strong>
+        <small>{data.tags.join(' · ')}</small>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  import '../../scripts/about/carousel.js';
+</script>

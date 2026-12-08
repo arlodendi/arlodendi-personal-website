@@ -1,17 +1,14 @@
 ---
-// One About section: an uppercase label over a glass panel.
-import GlassPanel from './GlassPanel';
-
+// One About section: a small accent label over its content.
 interface Props {
   heading: string;
+  class?: string;
 }
 
-const { heading } = Astro.props;
+const { heading, class: className } = Astro.props;
 ---
 
-<section class="about-section">
-  <h2>{heading}</h2>
-  <GlassPanel client:load>
-    <slot />
-  </GlassPanel>
+<section class:list={['about-section', className]}>
+  <h2 class="about-label">{heading}</h2>
+  <slot />
 </section>

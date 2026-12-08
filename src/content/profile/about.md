@@ -41,6 +41,12 @@ education:
     programme: Mathematics and Natural Science
     start: '2015'
     end: '2018'
+  - school: SMP Negeri 52 Surabaya
+    start: '2012'
+    end: '2015'
+  - school: SDN Medokan Semampir I/259 Surabaya
+    start: '2006'
+    end: '2012'
 training:
   - org: Binar Academy
     programme: Quality Assurance (Digital Talent Scholarship, FGA Batch 4)
@@ -70,6 +76,7 @@ skills:
   - Digital Audio Workstations
   - User Experience (UX)
   - Figma
+closing: Dont just staring, press the button!
 links:
   - label: LinkedIn
     url: https://www.linkedin.com/in/arlodendi

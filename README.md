@@ -14,7 +14,7 @@ This repository holds the teaser page shown while the full site is being built.
 
 ## Stack
 
-[Astro](https://astro.build) building a static site in `dist/`, no server. The home page is plain HTML, CSS and vanilla JavaScript; only `/about` loads React, for the [Glisse](https://glisse.kelvinzhang.ca) Liquid Glass panels. Loading states use [Skullet](https://www.npmjs.com/package/skullet) (pre-1.0, pinned; upgrade on purpose).
+[Astro](https://astro.build) building a static site in `dist/`, no server. Every page is plain HTML, CSS and vanilla JavaScript. Loading states use [Skullet](https://www.npmjs.com/package/skullet) (pre-1.0, pinned; upgrade on purpose).
 
 Files are grouped by page area: `site/` holds what every page shares, `home/`, `about/` and `portfolio/` what only that page uses.
 
@@ -24,13 +24,14 @@ Files are grouped by page area: `site/` holds what every page shares, `home/`, `
 | `src/layouts/Base.astro` | `<head>`: meta, social tags, fonts, base styles |
 | `src/components/site/` | `SiteNav` and `SiteFooter`, on every page |
 | `src/components/home/` | `Hero`, `Loader` and `GiftPack` |
-| `src/components/about/` | `AboutSection` and the `GlassPanel` glass island |
+| `src/components/about/` | `AboutSection` and the `PortfolioCarousel` 3D ring |
 | `src/components/portfolio/` | `ProjectCard` |
 | `src/content/` | Page content as Markdown: `profile/about.md` and `portfolio/<project>/` |
 | `src/content.config.ts` | Schemas for the content files; a missing or mistyped field fails the build |
 | `src/styles/base.css` | Colours, fonts, nav, footer and buttons shared by every page |
 | `src/styles/home.css`, `gift-pack.css`, `about.css`, `portfolio.css` | One stylesheet per page area |
 | `src/scripts/home/` | Loading bar, typed greeting, ASCII portrait, card pack, clock and version |
+| `src/scripts/about/` | Count-up numbers and the portfolio carousel |
 | `src/vendor/asciify-engine-4.34.1/` | Vendored ASCII rendering engine (see its `LICENSE`) |
 | `public/assets/fonts/` | Obel Mono, self-hosted (SIL Open Font License, see `OFL.txt`) |
 | `public/assets/img/` | Favicon, portrait, card illustration and social preview image |
@@ -39,8 +40,8 @@ Files are grouped by page area: `site/` holds what every page shares, `home/`, `
 
 ## Content
 
-- **About**: edit `src/content/profile/about.md`. The frontmatter holds the name, headline, location, experience, education, skills and links; the text below it is the bio. A section with nothing in it is left off the page.
-- **Portfolio** (hidden): add a folder `src/content/portfolio/<project>/` with an `index.md` and its cover image (see `example/`). Entries with `draft: true` are never shown.
+- **About**: edit `src/content/profile/about.md`. The frontmatter holds the name, headline, location, experience, education, training, certifications, skills (not shown for now), the closing line and links; the text below it is the bio. A section with nothing in it is left off the page. Its look is described in `ABOUT-DESIGN.md`.
+- **Portfolio** (hidden): add a folder `src/content/portfolio/<project>/` with an `index.md` and its cover image (see `example/`). Entries with `draft: true` are never shown on the live site; in `npm run dev` they fill the About page's portfolio carousel so it can be previewed. Published entries appear in that carousel automatically.
 - **Publishing the portfolio**: rename `src/pages/_portfolio` to `src/pages/portfolio` (Astro skips folders starting with `_`), add a Portfolio link in `src/components/site/SiteNav.astro`, and remove the "Portfolio is not published" test.
 
 ## Run locally

@@ -1,128 +1,245 @@
-/* About page: a readable column of glass panels over slowly drifting white/grey glow. */
-[data-theme='dark'] {
-  color-scheme: dark; /* glass falls back to the system canvas under reduced transparency: keep it black */
-}
-
+/* About page. Layout patterns and tokens from antigravity.id (see ABOUT-DESIGN.md), on the site's black and Obel Mono. */
 .about {
+  --sky: #38a3f0; /* accent: labels, numbers, highlights */
+  --card-radius: 20px;
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 40px;
-  margin: 0 auto;
-  max-width: 60ch;
-  padding: 64px 0;
-  width: 100%;
+  gap: clamp(72px, 12vw, 160px);
+  padding: clamp(48px, 10vw, 120px) 0;
 }
 
-.about-header h1 {
-  font-size: clamp(2rem, 6vw, 3rem);
-  font-weight: 400;
+/* Hero: huge name, quiet subtitle */
+.about-hero h1 {
+  font-size: clamp(3rem, 11vw, 11rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.85;
   margin: 0;
 }
-.about-header p {
+.about-hero p {
   color: var(--ash-mist);
-  margin: 12px 0 0;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  margin: clamp(20px, 3vw, 40px) 0 0;
+  max-width: 48ch;
 }
 
-.about-section h2 {
+/* Bio and count-up numbers */
+.about-intro {
+  display: grid;
+  gap: 56px;
+}
+.about-bio {
+  font-size: clamp(1.25rem, 2.4vw, 2.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  max-width: 32ch;
+}
+.about-bio p {
+  margin: 0 0 0.6em;
+}
+.about-counters {
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  gap: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  margin: 0;
+  padding-top: 32px;
+}
+.about-counters div {
+  display: flex;
+  flex-direction: column-reverse; /* number above its label, label read first */
+  gap: 8px;
+}
+.about-counters dt {
   color: var(--ash-mist);
-  font-size: 11px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.about-counters dd {
+  color: var(--sky);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 0;
+}
+
+/* Section label */
+.about-label {
+  color: var(--sky);
+  font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.36;
-  margin: 0 0 12px;
+  letter-spacing: 0.08em;
+  margin: 0 0 32px;
   text-transform: uppercase;
 }
 
-.glass-panel {
-  border-radius: 24px;
-  color: var(--paper);
-  line-height: 1.6;
-  padding: 24px;
-}
-.glass-panel p:first-child {
-  margin-top: 0;
-} /* content sits inside Astro's <astro-slot>, so match the paragraphs themselves */
-.glass-panel p:last-child {
-  margin-bottom: 0;
-}
-.glass-panel a {
-  color: inherit;
-}
-
-.about-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+/* Shared list reset */
+.about-cards,
+.about-numbered,
+.about-stories,
+.about-ending ul {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.about-list small {
+.about strong {
+  font-weight: 400;
+}
+.about small {
   color: var(--ash-mist);
-  display: block;
   font-size: 12px;
 }
-.about-list p {
-  margin: 8px 0 0;
+
+/* Education: cards in a grid */
+.about-cards {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.about-cards li {
+  border: 1px solid var(--hairline);
+  border-radius: var(--card-radius);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 220px;
+  padding: 28px;
+}
+.about-cards strong {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.about-cards p {
+  color: var(--ash-mist);
+  margin: 0;
+}
+.about-cards small {
+  margin-top: auto;
 }
 
-.about-skills {
+/* Experience: numbered rows */
+.about-numbered li {
+  align-items: baseline;
+  border-top: 1px solid var(--hairline);
+  column-gap: 24px;
+  display: grid;
+  grid-template-columns: 3ch 1fr auto;
+  padding: 28px 0;
+}
+.about-numbered li:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+.about-index {
+  color: var(--sky);
+  font-size: 12px;
+}
+.about-numbered strong {
+  font-size: clamp(1.5rem, 3.5vw, 3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.about-numbered p {
+  color: var(--ash-mist);
+  margin: 0;
+}
+.about-numbered small {
+  grid-column: 2;
+  margin-top: 8px;
+}
+
+/* Training and certifications: date first, like article lists */
+.about-stories {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.about-stories li {
+  border-top: 1px solid var(--hairline);
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 20px;
+}
+.about-stories strong {
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.about-stories p {
+  color: var(--ash-mist);
+  margin: 0;
+}
+
+/* Portfolio: 3D ring (src/scripts/about/carousel.js sets --angle) */
+.carousel {
+  --card-width: clamp(180px, 22vw, 260px);
+  --radius: calc(var(--card-width) * 1.9);
+  cursor: grab;
+  height: calc(var(--card-width) * 1.6);
+  overflow-x: clip; /* the ring is wider than a phone; never scroll the page sideways */
+  perspective: 1400px;
+  touch-action: pan-y;
+  user-select: none;
+}
+.carousel:active {
+  cursor: grabbing;
+}
+.carousel-ring {
+  height: 100%;
   list-style: none;
   margin: 0;
   padding: 0;
+  position: relative;
+  transform: translateZ(calc(var(--radius) * -1)) rotateY(var(--angle, 0deg));
+  transform-style: preserve-3d;
 }
-
-/* Glow behind the glass, so it has light to bend. Fixed, so it stays put while the panels scroll over it. */
-.glow {
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  position: fixed;
-  z-index: -1;
-}
-.glow i {
-  animation: drift 24s ease-in-out infinite alternate;
-  background: radial-gradient(circle, rgb(255 255 255 / 0.22), transparent 65%);
-  border-radius: 50%;
-  filter: blur(40px);
-  height: 50vmax;
+.carousel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  left: calc(50% - var(--card-width) / 2);
   position: absolute;
-  width: 50vmax;
+  top: 0;
+  backface-visibility: hidden; /* cards turning away vanish instead of showing mirrored */
+  transform: rotateY(calc(360deg / var(--count) * var(--i))) translateZ(var(--radius));
+  width: var(--card-width);
 }
-.glow i:nth-child(1) {
-  left: -15vmax;
-  top: -10vmax;
-}
-.glow i:nth-child(2) {
-  animation-duration: 30s;
-  background: radial-gradient(circle, rgb(160 160 160 / 0.2), transparent 65%);
-  right: -20vmax;
-  top: 25vh;
-}
-.glow i:nth-child(3) {
-  animation-duration: 36s;
-  bottom: -20vmax;
-  left: 10vw;
-}
-.glow i:nth-child(4) {
-  animation-duration: 28s;
-  background: radial-gradient(circle, rgb(120 120 120 / 0.2), transparent 65%);
-  right: 5vw;
-  top: -20vmax;
+.carousel-card img {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--card-radius);
+  display: block;
+  height: auto;
+  object-fit: cover;
+  width: 100%;
 }
 
-@keyframes drift {
-  to {
-    transform: translate(8vmax, 6vmax) scale(1.15);
+/* Ending: big line, then the contact buttons */
+.about-ending-line {
+  font-size: clamp(2.5rem, 8vw, 7rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  margin: 0 0 40px;
+  max-width: 14ch;
+}
+.about-ending ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.about-ending .cta:hover {
+  border-color: var(--sky);
+}
+
+@media (max-width: 650px) {
+  .about-numbered li {
+    grid-template-columns: 3ch 1fr;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .glow i {
-    animation: none;
+  .about-numbered p {
+    grid-column: 2;
+    margin-top: 8px;
   }
 }

@@ -1,81 +1,119 @@
 ---
-// About: everything shown comes from src/content/profile/about.md; a section with no data is left out.
-import { getEntry, render } from 'astro:content';
+// About: everything shown comes from src/content/; a section with no data is left out.
+// Layout follows ABOUT-DESIGN.md (patterns and tokens taken from antigravity.id).
+import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SiteNav from '../components/site/SiteNav.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import AboutSection from '../components/about/AboutSection.astro';
-import 'glisse/styles.css'; // in the HTML, so the glass is styled before React loads
+import PortfolioCarousel from '../components/about/PortfolioCarousel.astro';
 import '../styles/about.css';
 
 const profile = await getEntry('profile', 'about');
 if (!profile) throw new Error('Missing src/content/profile/about.md');
-const { name, headline, location, experience, education, training, certifications, skills, links } =
-  profile.data;
+const {
+  name,
+  headline,
+  location,
+  experience,
+  education,
+  training,
+  certifications,
+  closing,
+  links,
+} = profile.data;
 const { Content: Bio } = await render(profile);
 const period = (start?: string, end?: string) =>
   start === end ? start : [start, end].filter(Boolean).join(' – '); // "2021", not "2021 – 2021"
+
+// Drafts show only in `npm run dev`, so the carousel can be seen before real projects exist.
+const projects = (
+  await getCollection('portfolio', ({ data }) => import.meta.env.DEV || !data.draft)
+).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+// shortcut: years are counted at build time, so "6+" only moves on the next deploy; fine while the site deploys often.
+const firstYear = Math.min(...experience.map(({ start }) => Number(start)));
+const counters = [
+  { value: new Date().getFullYear() - firstYear, suffix: '+', label: 'Years of experience' },
+  { value: new Set(experience.map(({ org }) => org)).size, label: 'Organisations' },
+  { value: training.length, label: 'Trainings' },
+  { value: certifications.length, label: 'Certifications' },
+];
 ---
 
 <Base title={`About · ${name}`} description={headline}>
-  <div class="glow" aria-hidden="true">
-    <i></i>
-    <i></i>
-    <i></i>
-    <i></i>
-  </div>
-  <div class="page" data-theme="dark">
+  <div class="page">
     <SiteNav />
     <main class="about">
-      <header class="about-header">
+      <header class="about-hero">
         <h1>{name}</h1>
         <p>
           {headline} · {location}
         </p>
       </header>
 
-      {profile.body?.trim() && (
-        <AboutSection heading="About">
-          <Bio />
+      <section class="about-intro">
+        {profile.body?.trim() && (
+          <div class="about-bio">
+            <Bio />
+          </div>
+        )}
+        <dl class="about-counters">
+          {counters.map(({ value, suffix, label }) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>
+                <span data-count={value}>{value}</span>
+                {suffix}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {education.length > 0 && (
+        <AboutSection heading="Education">
+          <ul class="about-cards">
+            {education.map(({ school, programme, start, end }) => (
+              <li>
+                <strong>{school}</strong>
+                {programme && <p>{programme}</p>}
+                <small>{period(start, end)}</small>
+              </li>
+            ))}
+          </ul>
         </AboutSection>
       )}
 
       {experience.length > 0 && (
         <AboutSection heading="Experience">
-          <ul class="about-list">
-            {experience.map(({ role, org, start, end, summary }) => (
+          <ol class="about-numbered">
+            {experience.map(({ role, org, start, end }, i) => (
               <li>
-                <strong>{role}</strong> · {org}
-                <small>{period(start, end)}</small>
-                {summary && <p>{summary}</p>}
+                <span class="about-index">{String(i + 1).padStart(2, '0')}</span>
+                <strong>{role}</strong>
+                <p>{period(start, end)}</p>
+                <small>at {org}</small>
               </li>
             ))}
-          </ul>
+          </ol>
         </AboutSection>
       )}
 
-      {education.length > 0 && (
-        <AboutSection heading="Education">
-          <ul class="about-list">
-            {education.map(({ school, programme, start, end }) => (
-              <li>
-                <strong>{school}</strong>
-                {programme && <> · {programme}</>}
-                <small>{period(start, end)}</small>
-              </li>
-            ))}
-          </ul>
+      {projects.length > 0 && (
+        <AboutSection heading="Portfolio">
+          <PortfolioCarousel projects={projects} />
         </AboutSection>
       )}
 
       {training.length > 0 && (
         <AboutSection heading="Training">
-          <ul class="about-list">
+          <ul class="about-stories">
             {training.map(({ org, programme, start, end }) => (
               <li>
-                <strong>{org}</strong>
-                {programme && <> · {programme}</>}
                 <small>{period(start, end)}</small>
+                <strong>{programme ?? org}</strong>
+                {programme && <p>{org}</p>}
               </li>
             ))}
           </ul>
@@ -84,41 +122,42 @@ const period = (start?: string, end?: string) =>
 
       {certifications.length > 0 && (
         <AboutSection heading="Certifications">
-          <ul class="about-list">
+          <ul class="about-stories">
             {certifications.map(({ name, issuer, year }) => (
               <li>
-                <strong>{name}</strong> · {issuer}
                 <small>{year}</small>
+                <strong>{name}</strong>
+                <p>{issuer}</p>
               </li>
-            ))}
-          </ul>
-        </AboutSection>
-      )}
-
-      {skills.length > 0 && (
-        <AboutSection heading="Skills">
-          <ul class="about-skills">
-            {skills.map((skill) => (
-              <li>{skill}</li>
             ))}
           </ul>
         </AboutSection>
       )}
 
       {links.length > 0 && (
-        <AboutSection heading="Contact">
-          <ul class="about-skills">
+        <section class="about-ending">
+          {closing && <p class="about-ending-line">{closing}</p>}
+          <ul>
             {links.map(({ label, url }) => (
               <li>
-                <a href={url} target={url.startsWith('http') ? '_blank' : undefined} rel="noopener">
+                <a
+                  class="cta"
+                  href={url}
+                  target={url.startsWith('http') ? '_blank' : undefined}
+                  rel="noopener"
+                >
                   {label}
                 </a>
               </li>
             ))}
           </ul>
-        </AboutSection>
+        </section>
       )}
     </main>
     <SiteFooter />
   </div>
 </Base>
+
+<script>
+  import '../scripts/about/count-up.js';
+</script>
