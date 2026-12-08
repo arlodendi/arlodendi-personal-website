@@ -23,18 +23,13 @@ html:has(.about) {
   padding: 64px 0;
 }
 
-/* Hero: first name in the accent on its own line, then the rest; headline, then location as a label */
+/* Hero: the name as refracted glass lettering, one line per part; headline, then location as a label */
 .about-hero h1 {
-  font-size: clamp(2.5rem, 6vw, 6rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: clamp(2.5rem, 6vw, 6rem); /* the lettering is sized in em from this */
   margin: 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  background-image: var(--sky-gradient);
-  color: transparent;
-  width: fit-content; /* so the gradient spans the name, not the whole row */
 }
 .about-hero p {
   font-size: clamp(1rem, 1.6vw, 1.25rem);
@@ -42,23 +37,6 @@ html:has(.about) {
 }
 .about-hero small {
   text-transform: uppercase;
-}
-
-/* Animated contour lines behind the hero, bleeding to the screen edges */
-.about-hero {
-  isolation: isolate;
-  position: relative;
-}
-.about-hero .about-hero-flow {
-  /* two classes, so this beats the component's own .topographic-flow rules */
-  inset: 0 calc(-1 * var(--page-pad-x));
-  position: absolute;
-  width: auto;
-  z-index: -1;
-}
-/* let the pointer through to the lines so hover rings work over the text and portrait */
-.about-hero > :not(astro-island) {
-  pointer-events: none;
 }
 
 /* Portrait beside the name on wide screens, above it on phones */

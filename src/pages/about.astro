@@ -8,7 +8,7 @@ import SiteNav from '../components/site/SiteNav.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import AboutSection from '../components/about/AboutSection.astro';
 import PortfolioCarousel from '../components/about/PortfolioCarousel.astro';
-import { TopographicFlow } from '../components/about/topographic-flow';
+import { RefractedText } from '../components/about/refracted-text';
 import '../styles/about.css';
 
 const profile = await getEntry('profile', 'about');
@@ -51,18 +51,9 @@ const counters = [
     <SiteNav />
     <main class="about">
       <header class="about-hero">
-        <TopographicFlow
-          client:only="react"
-          className="about-hero-flow"
-          backgroundColor="#000"
-          lineColor="#38a3f0"
-          accentColor="#a8dcff"
-          opacity={0.5}
-        />
         <h1>
-          {firstName}
-          <br />
-          {restOfName}
+          <RefractedText client:only="react" text={firstName} fontSize="1em" />
+          <RefractedText client:only="react" text={restOfName} fontSize="1em" />
         </h1>
         <p>{headline}</p>
         <small>{location}</small>
