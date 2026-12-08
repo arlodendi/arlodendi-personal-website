@@ -58,7 +58,9 @@ test('About is linked from the top bar and footer, and its Reveal button opens t
   await expect(page.locator('nav [aria-current="page"]')).toHaveText('About');
   await expect(page.locator('#loader, .portrait-field')).toHaveCount(0);
 
-  // the Ending's "Reveal It Now!" opens the home page's card pack
+  // the Ending's "Reveal It Now!" opens the home page's card pack. Sections stay hidden until they
+  // scroll into view (AnimatedContent), so scroll there first, as a visitor would.
+  await page.locator('.about-ending').scrollIntoViewIfNeeded();
   await page.locator('#gift-open').click();
   await expect(page.locator('#pack-screen')).toHaveClass(/is-open/);
   await page.locator('#pack-close').click();

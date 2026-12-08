@@ -463,38 +463,18 @@ html:has(.about) {
   width: fit-content; /* a block in this section; sized to its label, not the page */
 }
 
-/* Section content fades and rises in, item by item (src/scripts/about/reveal.js adds .reveal and --delay) */
+/* Sections rise in with React Bits AnimatedContent (about.astro, AboutSection). The hero is on screen
+   at load, so its headline and portrait rise like ARLO's letters (1.75s, power4.out), just after them. */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    opacity: 0;
-    transform: translateY(32px);
-    transition:
-      opacity 0.7s var(--ease-glide) var(--delay, 0ms),
-      transform 0.7s var(--ease-glide) var(--delay, 0ms);
-  }
-  .is-in .reveal {
-    opacity: 1;
-    transform: none;
-  }
-  /* Hero headline and portrait rise like ARLO's letters (1.75s, power4.out), just after them.
-     A keyframe plays on first paint (the hero is on screen before reveal.js runs); the transition covers returns. */
   .about-hero > p,
   .about-photo {
     animation: hero-rise 1.75s cubic-bezier(0.23, 1, 0.32, 1) backwards;
   }
-  .about-hero > .reveal:not(h1) {
-    transition-duration: 1.75s;
-    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  .about-hero > p,
-  .about-hero > p.reveal {
+  .about-hero > p {
     animation-delay: 0.45s;
-    transition-delay: 0.45s;
   }
-  .about-photo,
-  .about-photo.reveal {
+  .about-photo {
     animation-delay: 0.7s;
-    transition-delay: 0.7s;
   }
   @keyframes hero-rise {
     from {

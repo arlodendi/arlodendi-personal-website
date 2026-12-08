@@ -1,5 +1,7 @@
 ---
 // One About section: a small accent label over its content, or a big title passed in the "title" slot.
+// Its content rises in with React Bits AnimatedContent (same motion as `rise` in about.astro).
+import AnimatedContent from './AnimatedContent';
 interface Props {
   heading: string;
   class?: string;
@@ -10,8 +12,10 @@ const hasTitle = Astro.slots.has('title');
 ---
 
 <section class:list={['about-section', className]}>
-  <h2 class:list={[hasTitle ? 'about-title' : 'about-label']}>
-    <slot name="title">{heading}</slot>
-  </h2>
-  <slot />
+  <AnimatedContent client:visible distance={60} blur={8} duration={0.9}>
+    <h2 class:list={[hasTitle ? 'about-title' : 'about-label']}>
+      <slot name="title">{heading}</slot>
+    </h2>
+    <slot />
+  </AnimatedContent>
 </section>
