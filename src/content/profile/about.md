@@ -34,17 +34,21 @@ experience:
     end: '2021'
 education:
   - school: Politeknik Elektronika Negeri Surabaya
+    logo: ./logos/pens.png
     programme: Bachelor of Applied Science (BASc), Game and Interactive Media Design
     start: '2018'
     end: '2022'
   - school: SMA Negeri 16 Surabaya
+    logo: ./logos/sma-negeri-16.png
     programme: Mathematics and Natural Science
     start: '2015'
     end: '2018'
   - school: SMP Negeri 52 Surabaya
+    logo: ./logos/smp-negeri-52.png
     start: '2012'
     end: '2015'
   - school: SDN Medokan Semampir I/259 Surabaya
+    logo: ./logos/sdn-medokan-semampir.png
     start: '2006'
     end: '2012'
 training:

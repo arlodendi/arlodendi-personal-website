@@ -2,6 +2,7 @@
 // About: everything shown comes from src/content/; a section with no data is left out.
 // Layout follows ABOUT-DESIGN.md (patterns and tokens taken from antigravity.id).
 import { getCollection, getEntry, render } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SiteNav from '../components/site/SiteNav.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
@@ -23,6 +24,8 @@ const {
   links,
 } = profile.data;
 const { Content: Bio } = await render(profile);
+const [firstName, ...rest] = name.split(' '); // first name on its own line, in the accent colour
+const restOfName = rest.join(' ');
 const period = (start?: string, end?: string) =>
   start === end ? start : [start, end].filter(Boolean).join(' – '); // "2021", not "2021 – 2021"
 
@@ -46,10 +49,13 @@ const counters = [
     <SiteNav />
     <main class="about">
       <header class="about-hero">
-        <h1>{name}</h1>
-        <p>
-          {headline} · {location}
-        </p>
+        <h1>
+          <span class="about-accent">{firstName}</span>
+          <br />
+          {restOfName}
+        </h1>
+        <p>{headline}</p>
+        <small>{location}</small>
       </header>
 
       <section class="about-intro">
@@ -74,8 +80,9 @@ const counters = [
       {education.length > 0 && (
         <AboutSection heading="Education">
           <ul class="about-cards">
-            {education.map(({ school, programme, start, end }) => (
+            {education.map(({ school, logo, programme, start, end }) => (
               <li>
+                {logo && <Image class="about-logo" src={logo} alt="" height={160} />}
                 <strong>{school}</strong>
                 {programme && <p>{programme}</p>}
                 <small>{period(start, end)}</small>

@@ -9,47 +9,56 @@
   padding: clamp(48px, 10vw, 120px) 0;
 }
 
-/* Hero: huge name, quiet subtitle */
+/* Hero: first name in the accent on its own line, then the rest; headline, then location as a label */
 .about-hero h1 {
-  font-size: clamp(3rem, 11vw, 11rem);
+  font-size: clamp(2.5rem, 6vw, 6rem);
   font-weight: 700;
   letter-spacing: -0.04em;
-  line-height: 0.85;
+  line-height: 0.9;
   margin: 0;
 }
+.about-accent {
+  color: var(--sky);
+}
 .about-hero p {
-  color: var(--ash-mist);
   font-size: clamp(1rem, 1.6vw, 1.25rem);
-  margin: clamp(20px, 3vw, 40px) 0 0;
-  max-width: 48ch;
+  margin: clamp(20px, 3vw, 32px) 0 8px;
+}
+.about-hero small {
+  text-transform: uppercase;
 }
 
-/* Bio and count-up numbers */
+/* Bio beside the count-up numbers on wide screens, stacked on narrow ones */
 .about-intro {
+  align-items: start;
   display: grid;
   gap: 56px;
 }
+@media (min-width: 900px) {
+  .about-intro {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
 .about-bio {
-  font-size: clamp(1.25rem, 2.4vw, 2.5rem);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
   letter-spacing: -0.02em;
-  line-height: 1.15;
-  max-width: 32ch;
+  line-height: 1.25;
 }
 .about-bio p {
   margin: 0 0 0.6em;
 }
 .about-counters {
-  border-top: 1px solid var(--hairline);
   display: grid;
   gap: 32px;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(2, 1fr); /* 2 × 2 on every width */
   margin: 0;
-  padding-top: 32px;
 }
 .about-counters div {
+  border-top: 1px solid var(--hairline);
   display: flex;
   flex-direction: column-reverse; /* number above its label, label read first */
   gap: 8px;
+  padding-top: 20px;
 }
 .about-counters dt {
   color: var(--ash-mist);
@@ -58,7 +67,7 @@
 }
 .about-counters dd {
   color: var(--sky);
-  font-size: clamp(3rem, 7vw, 6rem);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -99,13 +108,15 @@
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }
 .about-cards li {
-  border: 1px solid var(--hairline);
-  border-radius: var(--card-radius);
   display: flex;
   flex-direction: column;
   gap: 12px;
-  min-height: 220px;
-  padding: 28px;
+}
+.about-logo {
+  height: 80px;
+  object-fit: contain;
+  object-position: left center;
+  width: 80px;
 }
 .about-cards strong {
   font-size: 1.5rem;
@@ -118,6 +129,7 @@
 }
 .about-cards small {
   margin-top: auto;
+  padding-top: 12px;
 }
 
 /* Experience: numbered rows */

@@ -5,48 +5,50 @@ import { z } from 'astro/zod';
 
 const profile = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/profile' }),
-  schema: z.object({
-    name: z.string(),
-    headline: z.string(),
-    location: z.string(),
-    skills: z.array(z.string()).default([]),
-    experience: z
-      .array(
-        z.object({
-          role: z.string(),
-          org: z.string(),
-          start: z.string(),
-          end: z.string().optional(),
-          summary: z.string().optional(),
-        }),
-      )
-      .default([]),
-    education: z
-      .array(
-        z.object({
-          school: z.string(),
-          programme: z.string().optional(),
-          start: z.string().optional(),
-          end: z.string().optional(),
-        }),
-      )
-      .default([]),
-    training: z
-      .array(
-        z.object({
-          org: z.string(),
-          programme: z.string().optional(),
-          start: z.string().optional(),
-          end: z.string().optional(),
-        }),
-      )
-      .default([]),
-    certifications: z
-      .array(z.object({ name: z.string(), issuer: z.string(), year: z.string().optional() }))
-      .default([]),
-    closing: z.string().optional(), // big line above the contact buttons
-    links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      headline: z.string(),
+      location: z.string(),
+      skills: z.array(z.string()).default([]),
+      experience: z
+        .array(
+          z.object({
+            role: z.string(),
+            org: z.string(),
+            start: z.string(),
+            end: z.string().optional(),
+            summary: z.string().optional(),
+          }),
+        )
+        .default([]),
+      education: z
+        .array(
+          z.object({
+            school: z.string(),
+            logo: image().optional(),
+            programme: z.string().optional(),
+            start: z.string().optional(),
+            end: z.string().optional(),
+          }),
+        )
+        .default([]),
+      training: z
+        .array(
+          z.object({
+            org: z.string(),
+            programme: z.string().optional(),
+            start: z.string().optional(),
+            end: z.string().optional(),
+          }),
+        )
+        .default([]),
+      certifications: z
+        .array(z.object({ name: z.string(), issuer: z.string(), year: z.string().optional() }))
+        .default([]),
+      closing: z.string().optional(), // big line above the contact buttons
+      links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+    }),
 });
 
 const portfolio = defineCollection({
