@@ -7,8 +7,14 @@
   flex-direction: column;
 }
 
+/* Scrolling settles gently onto the nearest section; tall ones (Experience) can still be read mid-way */
+html:has(.about) {
+  scroll-snap-type: y proximity;
+}
+
 /* Every section fills at least one screen, content centred; longer ones (Experience) just grow */
 .about > * {
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -267,6 +273,21 @@
 }
 .about-ending .cta:hover {
   border-color: var(--sky);
+}
+
+/* Section content fades and rises in, item by item (src/scripts/about/reveal.js adds .reveal and --delay) */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity 0.7s var(--ease-glide) var(--delay, 0ms),
+      transform 0.7s var(--ease-glide) var(--delay, 0ms);
+  }
+  .is-in .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (max-width: 650px) {
