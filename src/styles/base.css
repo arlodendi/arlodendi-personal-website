@@ -1,0 +1,145 @@
+/* Shared by every page: tokens, font, page frame, top bar, footer and the ghost pill button.
+   Tokens from DESIGN.md: monochrome interface; colour lives only in media. */
+:root {
+  --obsidian: #000000;
+  --paper: #ffffff;
+  --felt-gray: #6d6d6d;
+  --ash-mist: #9a9a9a;
+  --hairline: rgba(255, 255, 255, 0.3); /* border on dark surfaces */
+  --iridescent-sage: #a0e0ab; /* media only, never UI */
+  --iridescent-amber: #ffac2e;
+  --iridescent-oxblood: #a52d25;
+  --font: 'Obel Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-glide: cubic-bezier(0.19, 1, 0.22, 1);
+  --radius-pill: 75px;
+  --page-pad-x: clamp(24px, 5vw, 68px); /* left/right page margin */
+}
+
+/* Obel Mono (SIL OFL, public/assets/fonts/OFL.txt), self-hosted and subset to Latin, Greek, Cyrillic and symbols */
+@font-face {
+  font-family: 'Obel Mono';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/ObelMono-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Obel Mono';
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/ObelMono-Bold.woff2') format('woff2');
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--obsidian);
+  color: var(--paper);
+  font-family: var(--font);
+  font-weight: 400;
+  margin: 0;
+}
+
+/* 11–12px uppercase labels */
+.nav,
+footer {
+  font-size: 11px;
+  line-height: 1.36;
+  text-transform: uppercase;
+}
+
+.nav {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+.brand {
+  color: inherit;
+  font-size: 16px;
+  text-decoration: none;
+  text-transform: none;
+}
+.status {
+  align-items: center;
+  color: var(--ash-mist);
+  display: flex;
+  gap: 8px;
+}
+.status i {
+  background: var(--paper);
+  border-radius: 50%;
+  display: inline-block;
+  height: 6px;
+  width: 6px;
+}
+.nav-links {
+  align-items: center;
+  display: flex;
+  gap: 24px;
+}
+/* nav and footer links: quiet grey, white on hover or on the current page */
+.nav-links a,
+footer a {
+  color: var(--ash-mist);
+  text-decoration: none;
+}
+.nav-links a:hover,
+.nav-links a[aria-current='page'],
+footer a:hover {
+  color: var(--paper);
+}
+
+/* Ghost pill (dark surface) */
+.cta {
+  align-items: center;
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  color: var(--paper);
+  display: inline-flex;
+  font: 400 16px/1.15 var(--font);
+  gap: 12px;
+  padding: 11px 33px;
+  text-decoration: none;
+  transition:
+    border-color 0.8s var(--ease-glide),
+    letter-spacing 0.8s var(--ease-glide);
+}
+.cta b {
+  font-weight: 400;
+}
+.cta:hover {
+  border-color: var(--paper);
+  letter-spacing: 0.02em;
+}
+.cta:focus-visible {
+  outline: 1px solid var(--paper);
+  outline-offset: 4px;
+}
+
+footer {
+  border-top: 1px solid var(--hairline);
+  color: var(--ash-mist);
+  display: flex;
+  justify-content: center;
+  padding-top: 16px;
+  position: relative;
+  z-index: 1;
+}
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 650px) {
+  :root {
+    --page-pad-x: 20px;
+  }
+}

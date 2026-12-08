@@ -1,13 +1,14 @@
 ---
-// Page shell: head, fonts, global styles. Pages pass their title and description.
-import '../styles/styles.css';
-import '../styles/pack.css';
+// Page shell: <head> (meta, share tags, font) and the shared base styles. Pages pass title and description,
+// and can add page-only head tags (e.g. preloads) through the "head" slot.
+import '../styles/base.css';
 
 interface Props {
   title: string;
   description: string;
 }
 const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -16,13 +17,13 @@ const { title, description } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <link rel="canonical" href="https://arlodendi.id/" />
+    <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#000000" />
 
     <!-- Open Graph: WhatsApp, Facebook, LinkedIn, Telegram, Discord -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Arlo Dendi" />
-    <meta property="og:url" content="https://arlodendi.id/" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content="https://arlodendi.id/assets/img/og-image.jpg" />
@@ -53,7 +54,7 @@ const { title, description } = Astro.props;
       type="font/woff2"
       crossorigin
     />
-    <link rel="preload" href="/assets/img/card.webp" as="image" />
+    <slot name="head" />
     <!-- before first paint, so JS-only screens (loader, gift) show without a flash -->
     <script is:inline>
       document.documentElement.classList.add('js');
