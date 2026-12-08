@@ -76,6 +76,12 @@ const capacity = [
   })),
 ].sort((a, b) => Number(b.last ?? 0) - Number(a.last ?? 0));
 
+// The glow colour tells the two apart: sky like Education for certifications, silver for training
+const glow = {
+  Certification: { glowColor: '205 86 58', colors: ['#38a3f0', '#a8dcff', '#ffffff'] },
+  Training: { glowColor: '210 8 80', colors: ['#ffffff', '#9aa2ac', '#d9dde2'] },
+};
+
 // Experience rows: the big name drops any bracketed part ("Otorita Ibu Kota Nusantara")
 const jobs = experience.map(({ role, org, start, end }) => ({
   company: org.replace(/\s*\(.*\)$/, ''),
@@ -192,17 +198,22 @@ const counters = [
           <GradientText slot="title" client:visible colors={gradient}>
             Building My Capacity
           </GradientText>
-          <ul class="about-stories">
+          <ul class="about-caps">
             {capacity.map(({ kind, when, title, by }) => (
               <li>
-                <div class="about-meta">
+                <BorderGlow
+                  client:visible
+                  className={`about-cap about-cap--${kind.toLowerCase()}`}
+                  backgroundColor="#000000"
+                  borderRadius={20}
+                  glowRadius={20}
+                  {...glow[kind]}
+                >
+                  <span class="about-chip">{kind}</span>
+                  <strong class="about-cap-box">{title}</strong>
+                  {by && <p>{by}</p>}
                   <small>{when}</small>
-                  <span class:list={['about-chip', kind === 'Training' && 'about-chip--training']}>
-                    {kind}
-                  </span>
-                </div>
-                <strong>{title}</strong>
-                {by && <p>{by}</p>}
+                </BorderGlow>
               </li>
             ))}
           </ul>

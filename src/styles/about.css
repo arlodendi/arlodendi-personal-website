@@ -186,7 +186,7 @@ html:has(.about) {
 
 /* Shared list reset */
 .about-cards,
-.about-stories,
+.about-caps,
 .about-ending ul {
   list-style: none;
   margin: 0;
@@ -367,36 +367,44 @@ html:has(.about) {
   }
 }
 
-/* Training and certifications: date first, like article lists */
-.about-stories {
+/* Training and certifications: BorderGlow cards, the border colour says which is which */
+.about-caps {
   display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
 }
-.about-stories li {
-  border-top: 1px solid var(--hairline);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-top: 20px;
+.about-caps li {
+  display: grid;
 }
-.about-stories strong {
-  font-size: 1.25rem;
+.about-capacity .about-cap {
+  --cap-tint: rgb(255 255 255 / 0.45);
+  border-color: var(--cap-tint);
+  box-shadow: 0 0 24px -6px var(--cap-tint); /* steady glow; BorderGlow adds the pointer glow */
+}
+.about-capacity .about-cap--certification {
+  --cap-tint: rgb(56 163 240 / 0.7);
+}
+.about-cap .border-glow-inner {
+  gap: 12px;
+  height: 100%;
+  padding: 24px;
+}
+.about-cap-box {
+  background: rgb(255 255 255 / 0.05);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 12px;
+  flex: 1;
+  font-size: 1.125rem;
   letter-spacing: -0.01em;
-  line-height: 1.25;
+  line-height: 1.3;
+  padding: 18px;
 }
-.about-stories p {
+.about-cap p {
   color: var(--ash-mist);
   margin: 0;
 }
-
-/* Training and certifications: one list, a chip on each card says which it is */
-.about-meta {
-  align-items: center;
-  display: flex;
-  gap: 12px;
-}
 .about-chip {
+  align-self: flex-start;
   background: rgb(56 163 240 / 0.18);
   border-radius: 999px;
   box-shadow:
@@ -408,7 +416,7 @@ html:has(.about) {
   line-height: 1;
   padding: 6px 12px;
 }
-.about-chip--training {
+.about-cap--training .about-chip {
   background: none;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5);
 }
