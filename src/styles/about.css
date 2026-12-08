@@ -48,6 +48,11 @@ html:has(.about) {
 .about-photo {
   height: auto;
   margin-bottom: 24px;
+  /* fade the cut-off bottom and right edges into the black page */
+  mask-image:
+    linear-gradient(to bottom, #000 55%, transparent),
+    linear-gradient(to left, transparent, #000 25%);
+  mask-composite: intersect;
   max-height: 45svh;
   object-fit: contain;
   order: -1;
