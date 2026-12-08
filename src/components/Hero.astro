@@ -1,0 +1,45 @@
+---
+// The home screen: ASCII portrait, typed greeting, gift button, clock, version, footer.
+---
+<main class="hero">
+  <canvas class="portrait-field" aria-hidden="true"></canvas>
+
+  <nav class="nav" aria-label="Navigasi utama">
+    <a class="brand" href="/">ARLO/DENDI</a>
+    <span class="status"><i></i> ONLINE</span>
+  </nav>
+
+  <section class="content" aria-labelledby="headline">
+    <p class="eyebrow">WELCOME</p>
+    <h1 id="headline" aria-label="Hello"><span class="greeting">Hello</span><span class="cursor" aria-hidden="true"></span></h1>
+    <p class="intro">More is coming!</p>
+    <div class="cta-actions">
+      <button class="cta gift" id="gift-open" type="button"><span>Claim your gift!</span><b>✦</b></button>
+      <noscript>
+        <a class="cta" href="https://instagram.com/arlodendi"><span>Instagram</span><b>↗</b></a>
+        <a class="cta" href="https://wa.me/arlodendi"><span>WhatsApp</span><b>↗</b></a>
+      </noscript>
+    </div>
+  </section>
+
+  <!-- live local clock and date (src/scripts/status.js) -->
+  <aside class="side-note side-note-left" aria-label="Local time">
+    <span id="clock-time">--:--:--</span>
+    <p id="clock-date"></p>
+  </aside>
+
+  <!-- build version from the latest commit on GitHub (src/scripts/status.js); the HTML holds the last known one -->
+  <aside class="side-note" aria-label="Site version">
+    <span id="version">v2026.12.04</span>
+    <p id="build">BUILD c687b71</p>
+  </aside>
+
+  <footer>
+    <p>© 2026 Arlo Dendi · 42low</p>
+  </footer>
+</main>
+
+<script>
+  import '../scripts/greeting.js';
+  import '../scripts/status.js';
+</script>
