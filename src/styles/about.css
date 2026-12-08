@@ -390,61 +390,27 @@ html:has(.about) {
   margin: 0;
 }
 
-/* Training and certifications: one section, a pill switch (two radios) picks the list */
-.about-switch {
-  border: 1px solid rgb(255 255 255 / 0.16);
-  border-radius: 999px;
-  display: grid;
-  grid-template-columns: 1fr 1fr; /* equal halves, so the glow slides exactly one half */
-  margin: 0 auto 48px;
-  padding: 4px;
-  position: relative;
-  width: fit-content;
+/* Training and certifications: one list, a chip on each card says which it is */
+.about-meta {
+  align-items: center;
+  display: flex;
+  gap: 12px;
 }
-.about-switch::before {
+.about-chip {
   background: rgb(56 163 240 / 0.18);
   border-radius: 999px;
   box-shadow:
-    0 0 24px rgb(56 163 240 / 0.45),
+    0 0 16px rgb(56 163 240 / 0.35),
     inset 0 0 0 1px rgb(56 163 240 / 0.6);
-  content: '';
-  inset: 4px auto 4px 4px;
-  position: absolute;
-  transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-  width: calc(50% - 4px);
-}
-.about-switch:has([value='training']:checked)::before {
-  translate: 100% 0;
-}
-.about-switch label {
-  border-radius: 999px;
-  color: var(--ash-mist);
-  cursor: pointer;
-  padding: 12px clamp(16px, 4vw, 32px);
-  position: relative;
-  text-align: center;
-  transition: color 0.2s;
-}
-.about-switch label:has(:checked) {
   color: #fff;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  padding: 6px 12px;
 }
-.about-switch label:has(:focus-visible) {
-  outline: 2px solid var(--sky);
-  outline-offset: 2px;
-}
-.about-switch input {
-  opacity: 0;
-  pointer-events: none;
-  position: absolute;
-}
-.about-capacity:has([value='training']:checked) .about-certifications,
-.about-capacity:has([value='certifications']:checked) .about-training {
-  display: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .about-switch::before {
-    transition: none;
-  }
+.about-chip--training {
+  background: none;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5);
 }
 
 /* Portfolio: React Bits InfiniteSpiral; a card click opens the project pop-up */

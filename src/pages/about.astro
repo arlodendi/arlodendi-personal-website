@@ -58,6 +58,24 @@ const spiral = await Promise.all(
   })),
 );
 
+// Training and certifications in one list, newest first; a chip on each card tells them apart
+const capacity = [
+  ...certifications.map(({ name, issuer, year }) => ({
+    kind: 'Certification',
+    when: year,
+    last: year,
+    title: name,
+    by: issuer,
+  })),
+  ...training.map(({ org, programme, start, end }) => ({
+    kind: 'Training',
+    when: period(start, end),
+    last: end ?? start,
+    title: programme ?? org,
+    by: programme && org,
+  })),
+].sort((a, b) => Number(b.last ?? 0) - Number(a.last ?? 0));
+
 // Experience rows: the big name drops any bracketed part ("Otorita Ibu Kota Nusantara")
 const jobs = experience.map(({ role, org, start, end }) => ({
   company: org.replace(/\s*\(.*\)$/, ''),
@@ -169,45 +187,25 @@ const counters = [
         </AboutSection>
       )}
 
-      {(training.length > 0 || certifications.length > 0) && (
+      {capacity.length > 0 && (
         <AboutSection heading="Training and certifications" class="about-capacity">
           <GradientText slot="title" client:visible colors={gradient}>
             Building My Capacity
           </GradientText>
-          {training.length > 0 && certifications.length > 0 && (
-            <div class="about-switch" role="radiogroup" aria-label="Training or certifications">
-              <label>
-                <input type="radio" name="capacity" value="certifications" checked />
-                Certifications
-              </label>
-              <label>
-                <input type="radio" name="capacity" value="training" />
-                Training
-              </label>
-            </div>
-          )}
-          {certifications.length > 0 && (
-            <ul class="about-stories about-certifications">
-              {certifications.map(({ name, issuer, year }) => (
-                <li>
-                  <small>{year}</small>
-                  <strong>{name}</strong>
-                  <p>{issuer}</p>
-                </li>
-              ))}
-            </ul>
-          )}
-          {training.length > 0 && (
-            <ul class="about-stories about-training">
-              {training.map(({ org, programme, start, end }) => (
-                <li>
-                  <small>{period(start, end)}</small>
-                  <strong>{programme ?? org}</strong>
-                  {programme && <p>{org}</p>}
-                </li>
-              ))}
-            </ul>
-          )}
+          <ul class="about-stories">
+            {capacity.map(({ kind, when, title, by }) => (
+              <li>
+                <div class="about-meta">
+                  <small>{when}</small>
+                  <span class:list={['about-chip', kind === 'Training' && 'about-chip--training']}>
+                    {kind}
+                  </span>
+                </div>
+                <strong>{title}</strong>
+                {by && <p>{by}</p>}
+              </li>
+            ))}
+          </ul>
         </AboutSection>
       )}
 
