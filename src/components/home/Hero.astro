@@ -1,18 +1,15 @@
 ---
-// The home screen: ASCII portrait, typed greeting, gift button, clock, version, footer.
+// The home screen: ASCII portrait, typed greeting, gift button, clock and version.
+import SiteNav from '../site/SiteNav.astro';
+import SiteFooter from '../site/SiteFooter.astro';
+import 'skullet/styles.css';
+import '../../styles/home.css';
 ---
 
 <main class="hero">
   <canvas class="portrait-field" aria-hidden="true"></canvas>
 
-  <nav class="nav" aria-label="Navigasi utama">
-    <a class="brand" href="/">
-      ARLO/DENDI
-    </a>
-    <span class="status">
-      <i></i>LARPING
-    </span>
-  </nav>
+  <SiteNav />
 
   <section class="content" aria-labelledby="headline">
     <p class="eyebrow">WELCOME</p>
@@ -39,24 +36,24 @@
     </div>
   </section>
 
-  <!-- live local clock and date (src/scripts/status.js) -->
+  <!-- live local clock and date (src/scripts/home/status.js) -->
   <aside class="side-note side-note-left" aria-label="Local time">
     <span id="clock-time">--:--:--</span>
     <p id="clock-date"></p>
   </aside>
 
-  <!-- build version from the latest commit on GitHub (src/scripts/status.js); the HTML holds the last known one -->
+  <!-- build version from the latest commit on GitHub (src/scripts/home/status.js); the HTML holds the last known one -->
   <aside class="side-note" aria-label="Site version">
-    <span id="version">v2026.12.04</span>
-    <p id="build">BUILD c687b71</p>
+    <skullet-reveal id="version-corner" loading label="Loading version">
+      <span id="version">v2026.12.04</span>
+      <p id="build">BUILD c687b71</p>
+    </skullet-reveal>
   </aside>
 
-  <footer>
-    <p>© 2026 Arlo Dendi · 42low</p>
-  </footer>
+  <SiteFooter />
 </main>
 
 <script>
-  import '../scripts/greeting.js';
-  import '../scripts/status.js';
+  import '../../scripts/home/greeting.js';
+  import '../../scripts/home/status.js';
 </script>

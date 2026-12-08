@@ -1,4 +1,4 @@
-// The page loads, and the gift opens, reveals a card, closes, and reopens sealed (the old Safari bug).
+// Home loads and the gift reopens sealed (the old Safari bug); About is linked and loads; Portfolio stays hidden.
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
@@ -40,4 +40,27 @@ test('home page loads and the gift reopens sealed', async ({ page }) => {
   }
 
   expect(errors).toEqual([]);
+});
+
+test('About is linked from the top bar and footer, and loads without the home page parts', async ({
+  page,
+}) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+
+  for (const area of ['nav', 'footer']) {
+    await page.goto('/');
+    await page.locator(area).getByRole('link', { name: 'About' }).click();
+    await expect(page).toHaveURL(/\/about\/?$/);
+  }
+  await expect(page.locator('.glass-panel').first()).toBeVisible();
+  await expect(page.locator('nav [aria-current="page"]')).toHaveText('About');
+  await expect(page.locator('#loader, #pack-screen, .portrait-field')).toHaveCount(0);
+
+  expect(errors).toEqual([]);
+});
+
+test('Portfolio is not published', async ({ page }) => {
+  const response = await page.goto('/portfolio');
+  expect(response.status()).toBe(404);
 });

@@ -1,0 +1,21 @@
+---
+// Top bar on every page: name (home link), page links and the status label.
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [{ href: '/about', label: 'About' }];
+---
+
+<nav class="nav" aria-label="Navigasi utama">
+  <a class="brand" href="/">
+    ARLO/DENDI
+  </a>
+  <div class="nav-links">
+    {links.map(({ href, label }) => (
+      <a href={href} aria-current={path === href ? 'page' : undefined}>
+        {label}
+      </a>
+    ))}
+    <span class="status">
+      <i></i>LARPING
+    </span>
+  </div>
+</nav>

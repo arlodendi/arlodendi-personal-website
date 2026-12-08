@@ -14,25 +14,34 @@ This repository holds the teaser page shown while the full site is being built.
 
 ## Stack
 
-[Astro](https://astro.build) building a static site: plain HTML, CSS and vanilla JavaScript in `dist/`, no server.
+[Astro](https://astro.build) building a static site in `dist/`, no server. The home page is plain HTML, CSS and vanilla JavaScript; only `/about` loads React, for the [Glisse](https://glisse.kelvinzhang.ca) Liquid Glass panels. Loading states use [Skullet](https://www.npmjs.com/package/skullet) (pre-1.0, pinned; upgrade on purpose).
+
+Files are grouped by page area: `site/` holds what every page shares, `home/`, `about/` and `portfolio/` what only that page uses.
 
 | Path | Contents |
 | --- | --- |
-| `src/pages/index.astro` | The single page |
-| `src/layouts/Base.astro` | `<head>`: meta, social tags, fonts, global styles |
-| `src/components/` | `Hero`, `Loader` and `GiftPack` sections |
-| `src/styles/styles.css` | Layout, colours and typography |
-| `src/styles/pack.css` | Card pack and card animation |
-| `src/scripts/loader.js` | Loading bar |
-| `src/scripts/greeting.js` | Multilingual typed greeting |
-| `src/scripts/portrait-field.js` | ASCII portrait on canvas |
-| `src/scripts/pack.js` | Card pack, rolls and flip |
-| `src/scripts/status.js` | Clock, date, version and build |
+| `src/pages/` | `index.astro` (home), `about.astro`; `_portfolio/` is hidden (see below) |
+| `src/layouts/Base.astro` | `<head>`: meta, social tags, fonts, base styles |
+| `src/components/site/` | `SiteNav` and `SiteFooter`, on every page |
+| `src/components/home/` | `Hero`, `Loader` and `GiftPack` |
+| `src/components/about/` | `AboutSection` and the `GlassPanel` glass island |
+| `src/components/portfolio/` | `ProjectCard` |
+| `src/content/` | Page content as Markdown: `profile/about.md` and `portfolio/<project>/` |
+| `src/content.config.ts` | Schemas for the content files; a missing or mistyped field fails the build |
+| `src/styles/base.css` | Colours, fonts, nav, footer and buttons shared by every page |
+| `src/styles/home.css`, `gift-pack.css`, `about.css`, `portfolio.css` | One stylesheet per page area |
+| `src/scripts/home/` | Loading bar, typed greeting, ASCII portrait, card pack, clock and version |
 | `src/vendor/asciify-engine-4.34.1/` | Vendored ASCII rendering engine (see its `LICENSE`) |
 | `public/assets/fonts/` | Obel Mono, self-hosted (SIL Open Font License, see `OFL.txt`) |
 | `public/assets/img/` | Favicon, portrait, card illustration and social preview image |
 | `public/CNAME` | Custom domain for GitHub Pages |
 | `tests/` | Playwright smoke test (Chromium and WebKit) |
+
+## Content
+
+- **About**: edit `src/content/profile/about.md`. The frontmatter holds the name, headline, location, experience, education, skills and links; the text below it is the bio. A section with nothing in it is left off the page.
+- **Portfolio** (hidden): add a folder `src/content/portfolio/<project>/` with an `index.md` and its cover image (see `example/`). Entries with `draft: true` are never shown.
+- **Publishing the portfolio**: rename `src/pages/_portfolio` to `src/pages/portfolio` (Astro skips folders starting with `_`), add a Portfolio link in `src/components/site/SiteNav.astro`, and remove the "Portfolio is not published" test.
 
 ## Run locally
 

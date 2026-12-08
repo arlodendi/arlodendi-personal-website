@@ -1,9 +1,9 @@
-// Interactive ASCII portrait behind the hero. Loaded by src/scripts/loader.js once the loading screen finishes.
+// Interactive ASCII portrait behind the hero. Loaded by src/scripts/home/loader.js once the loading screen finishes.
 import {
   mountGlyphField,
   isGlyphFieldSupported,
   FIELD_PHOTO_CHARSET,
-} from '../vendor/asciify-engine-4.34.1/field.js';
+} from '../../vendor/asciify-engine-4.34.1/field.js';
 
 const canvas = document.querySelector('.portrait-field');
 

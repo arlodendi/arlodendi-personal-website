@@ -1,4 +1,5 @@
 // Bottom corners: a live local clock and date (left) and the site's build version (right).
+import 'skullet/element';
 {
   const REPO_COMMITS =
     'https://api.github.com/repos/arlodendi/website-teaser-landing-page/commits/main';
@@ -23,13 +24,22 @@
 
   // Right: version = date of the latest push, build = its commit. Keeps the HTML's values if GitHub is unreachable.
   // shortcut: GitHub allows 60 unauthenticated requests an hour per visitor IP; fine for a personal site.
+  // The corner is a skeleton until GitHub answers; on failure it reveals the HTML's values.
+  const corner = document.getElementById('version-corner');
+  const version = document.getElementById('version').cloneNode(true);
+  const build = document.getElementById('build').cloneNode(true);
+  const showCorner = () => {
+    const content = document.createDocumentFragment();
+    content.append(version, build);
+    corner.show(content);
+  };
   fetch(REPO_COMMITS)
     .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
     .then(({ sha, commit }) => {
       const date = new Date(commit.committer.date);
-      document.getElementById('version').textContent =
-        `v${date.getFullYear()}.${pad(date.getMonth() + 1)}.${pad(date.getDate())}`;
-      document.getElementById('build').textContent = `BUILD ${sha.slice(0, 7)}`;
+      version.textContent = `v${date.getFullYear()}.${pad(date.getMonth() + 1)}.${pad(date.getDate())}`;
+      build.textContent = `BUILD ${sha.slice(0, 7)}`;
     })
-    .catch(() => {});
+    .catch(() => {})
+    .finally(showCorner);
 }

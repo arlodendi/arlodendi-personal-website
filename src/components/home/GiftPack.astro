@@ -1,6 +1,8 @@
 ---
 // Gift: card pack opened by the "Claim your gift!" button; only exists with JS.
-// Stats, Earth number, rarity and quote are rolled on every open (src/scripts/pack.js).
+// Stats, Earth number, rarity and quote are rolled on every open (src/scripts/home/pack.js).
+import 'skullet/styles.css';
+import '../../styles/gift-pack.css';
 ---
 
 <div
@@ -63,7 +65,7 @@
             </span>{' '}
             <span data-roll="rarity">Ultra Rare</span>
           </span>
-          <i data-roll="quote" hidden></i>
+          <div data-roll="quote"></div>
         </div>
       </div>
       <div class="card-face card-back" inert>
@@ -94,5 +96,5 @@
 </div>
 
 <script>
-  import '../scripts/pack.js';
+  import '../../scripts/home/pack.js';
 </script>
