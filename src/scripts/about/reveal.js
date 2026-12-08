@@ -1,7 +1,6 @@
 // About sections: their content fades and rises in, item by item, each time the section comes on screen.
 const STAGGER_MS = 70;
-const ITEMS =
-  ':scope > :not(ul, ol, dl, .carousel), li:not(.carousel-card, .flowing-menu__item), dl > div, .carousel';
+const ITEMS = ':scope > :not(ul, ol, dl), li:not(.flowing-menu__item), dl > div';
 
 const observer = new IntersectionObserver(
   (entries) => {

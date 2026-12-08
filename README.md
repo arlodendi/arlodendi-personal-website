@@ -24,14 +24,14 @@ Files are grouped by page area: `site/` holds what every page shares, `home/`, `
 | `src/layouts/Base.astro` | `<head>`: meta, social tags, fonts, base styles |
 | `src/components/site/` | `SiteNav` and `SiteFooter`, on every page |
 | `src/components/home/` | `Hero`, `Loader` and `GiftPack` |
-| `src/components/about/` | `AboutSection`, the `PortfolioCarousel` 3D ring, `refracted-*` (ReactDrops Refracted Text, the hero name), `Particles` (React Bits, the hero and bio background), `BorderGlow` (React Bits, the Education grid edge), `FlowingMenu` (React Bits, the Experience rows via `ExperienceMenu`, with a Skullet skeleton as the company-logo placeholder in the hover band; edited so rows without a link are not buttons), `GradientText` (React Bits, the bio statement and, via `CountUp`, the count-up numbers) and `chromatic-*` + `ChromaticLink` (ReactDrops Chromatic Button as links, the contact buttons; `chromatic-surface.tsx` edited to light up on link hover); React islands, About only, installed via `components.json` |
+| `src/components/about/` | `AboutSection`, `PortfolioSpiral` (React Bits InfiniteSpiral with a project pop-up; edited so cards can open it), `refracted-*` (ReactDrops Refracted Text, the hero name), `Particles` (React Bits, the hero and bio background), `BorderGlow` (React Bits, the Education grid edge), `FlowingMenu` (React Bits, the Experience rows via `ExperienceMenu`, with a Skullet skeleton as the company-logo placeholder in the hover band; edited so rows without a link are not buttons), `GradientText` (React Bits, the bio statement and, via `CountUp`, the count-up numbers) and `chromatic-*` + `ChromaticLink` (ReactDrops Chromatic Button as links, the contact buttons; `chromatic-surface.tsx` edited to light up on link hover); React islands, About only, installed via `components.json` |
 | `src/components/portfolio/` | `ProjectCard` |
 | `src/content/` | Page content as Markdown: `profile/about.md` and `portfolio/<project>/` |
 | `src/content.config.ts` | Schemas for the content files; a missing or mistyped field fails the build |
 | `src/styles/base.css` | Colours, fonts, nav, footer and buttons shared by every page |
 | `src/styles/home.css`, `gift-pack.css`, `about.css`, `portfolio.css` | One stylesheet per page area |
 | `src/scripts/home/` | Loading bar, typed greeting, ASCII portrait, card pack, clock and version |
-| `src/scripts/about/` | Section reveal on scroll, the Education spotlight and the portfolio carousel |
+| `src/scripts/about/` | Section reveal on scroll and the Education spotlight |
 | `src/vendor/asciify-engine-4.34.1/` | Vendored ASCII rendering engine (see its `LICENSE`) |
 | `public/assets/fonts/` | Obel Mono, self-hosted (SIL Open Font License, see `OFL.txt`) |
 | `public/assets/img/` | Favicon, portrait, card illustration and social preview image |
@@ -41,7 +41,7 @@ Files are grouped by page area: `site/` holds what every page shares, `home/`, `
 ## Content
 
 - **About**: edit `src/content/profile/about.md`. The frontmatter holds the name, headline, location, experience, education, training, certifications, skills (not shown for now), the closing line and links; the text below it is the bio. A section with nothing in it is left off the page. Its look is described in `ABOUT-DESIGN.md`.
-- **Portfolio** (hidden): add a folder `src/content/portfolio/<project>/` with an `index.md` and its cover image (see `example/`). Entries with `draft: true` are never shown on the live site; in `npm run dev` they fill the About page's portfolio carousel so it can be previewed. Published entries appear in that carousel automatically.
+- **Portfolio** (hidden): add a folder `src/content/portfolio/<project>/` with an `index.md` and its cover image (see `example/`). Entries with `draft: true` are never shown on the live site; in `npm run dev` they fill the About page's portfolio spiral so it can be previewed. Published entries appear in that spiral automatically. An optional `link` (a full URL) adds a link to the project's pop-up.
 - **Publishing the portfolio**: rename `src/pages/_portfolio` to `src/pages/portfolio` (Astro skips folders starting with `_`), add a Portfolio link in `src/components/site/SiteNav.astro`, and remove the "Portfolio is not published" test.
 
 ## Run locally

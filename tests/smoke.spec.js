@@ -54,7 +54,7 @@ test('About is linked from the top bar and footer, and loads without the home pa
     await expect(page).toHaveURL(/\/about\/?$/);
   }
   await expect(page.locator('.about-hero h1')).toBeVisible();
-  await expect(page.locator('.carousel')).toHaveCount(0); // draft projects never reach the live site
+  await expect(page.locator('.about-portfolio')).toHaveCount(0); // draft projects never reach the live site
   await expect(page.locator('nav [aria-current="page"]')).toHaveText('About');
   await expect(page.locator('#loader, #pack-screen, .portrait-field')).toHaveCount(0);
 

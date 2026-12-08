@@ -2,12 +2,11 @@
 // About: everything shown comes from src/content/; a section with no data is left out.
 // Layout follows ABOUT-DESIGN.md (patterns and tokens taken from antigravity.id).
 import { getCollection, getEntry, render } from 'astro:content';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SiteNav from '../components/site/SiteNav.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import AboutSection from '../components/about/AboutSection.astro';
-import PortfolioCarousel from '../components/about/PortfolioCarousel.astro';
 import { RefractedText } from '../components/about/refracted-text';
 import Particles from '../components/about/Particles';
 import GradientText from '../components/about/GradientText';
@@ -15,6 +14,7 @@ import { CountUp } from '../components/about/CountUp';
 import BorderGlow from '../components/about/BorderGlow';
 import { ExperienceMenu } from '../components/about/ExperienceMenu';
 import { ChromaticLink } from '../components/about/ChromaticLink';
+import { PortfolioSpiral } from '../components/about/PortfolioSpiral';
 import '../styles/about.css';
 
 const profile = await getEntry('profile', 'about');
@@ -43,10 +43,20 @@ const [firstName] = name.split(' '); // the hero shows only the first name
 const period = (start?: string, end?: string) =>
   start === end ? start : [start, end].filter(Boolean).join(' – '); // "2021", not "2021 – 2021"
 
-// Drafts show only in `npm run dev`, so the carousel can be seen before real projects exist.
+// Drafts show only in `npm run dev`, so the spiral can be seen before real projects exist.
 const projects = (
   await getCollection('portfolio', ({ data }) => import.meta.env.DEV || !data.draft)
 ).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+// Spiral thumbnails and the bigger pop-up image, optimised at build time
+const spiral = await Promise.all(
+  projects.map(async ({ data: { title, cover, link } }) => ({
+    title,
+    link,
+    thumb: (await getImage({ src: cover, width: 480 })).src,
+    image: (await getImage({ src: cover, width: 1200 })).src,
+  })),
+);
 
 // Experience rows: the big name drops any bracketed part ("Otorita Ibu Kota Nusantara")
 const jobs = experience.map(({ role, org, start, end }) => ({
@@ -151,8 +161,11 @@ const counters = [
       )}
 
       {projects.length > 0 && (
-        <AboutSection heading="Portfolio">
-          <PortfolioCarousel projects={projects} />
+        <AboutSection heading="Portfolio" class="about-portfolio">
+          <GradientText slot="title" client:visible colors={gradient}>
+            Another Side Of My Ego is Being Creative
+          </GradientText>
+          <PortfolioSpiral client:visible projects={spiral} />
         </AboutSection>
       )}
 
