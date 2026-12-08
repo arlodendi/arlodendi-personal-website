@@ -24,14 +24,14 @@ Files are grouped by page area: `site/` holds what every page shares, `home/`, `
 | `src/layouts/Base.astro` | `<head>`: meta, social tags, fonts, base styles |
 | `src/components/site/` | `SiteNav` and `SiteFooter`, on every page |
 | `src/components/home/` | `Hero`, `Loader` and `GiftPack` |
-| `src/components/about/` | `AboutSection`, the `PortfolioCarousel` 3D ring, `refracted-*` (ReactDrops Refracted Text, the hero name), `Particles` (React Bits, the hero and bio background), `GradientText` (React Bits, the bio statement) and `chromatic-*` + `ChromaticLink` (ReactDrops Chromatic Button as links, the contact buttons; `chromatic-surface.tsx` edited to light up on link hover); React islands, About only, installed via `components.json` |
+| `src/components/about/` | `AboutSection`, the `PortfolioCarousel` 3D ring, `refracted-*` (ReactDrops Refracted Text, the hero name), `Particles` (React Bits, the hero and bio background), `GradientText` (React Bits, the bio statement and, via `CountUp`, the count-up numbers) and `chromatic-*` + `ChromaticLink` (ReactDrops Chromatic Button as links, the contact buttons; `chromatic-surface.tsx` edited to light up on link hover); React islands, About only, installed via `components.json` |
 | `src/components/portfolio/` | `ProjectCard` |
 | `src/content/` | Page content as Markdown: `profile/about.md` and `portfolio/<project>/` |
 | `src/content.config.ts` | Schemas for the content files; a missing or mistyped field fails the build |
 | `src/styles/base.css` | Colours, fonts, nav, footer and buttons shared by every page |
 | `src/styles/home.css`, `gift-pack.css`, `about.css`, `portfolio.css` | One stylesheet per page area |
 | `src/scripts/home/` | Loading bar, typed greeting, ASCII portrait, card pack, clock and version |
-| `src/scripts/about/` | Count-up numbers and the portfolio carousel |
+| `src/scripts/about/` | Section reveal on scroll and the portfolio carousel |
 | `src/vendor/asciify-engine-4.34.1/` | Vendored ASCII rendering engine (see its `LICENSE`) |
 | `public/assets/fonts/` | Obel Mono, self-hosted (SIL Open Font License, see `OFL.txt`) |
 | `public/assets/img/` | Favicon, portrait, card illustration and social preview image |

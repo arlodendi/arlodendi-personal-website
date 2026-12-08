@@ -2,15 +2,7 @@
 .about {
   --sky: #38a3f0; /* accent: labels, numbers, highlights */
   --card-radius: 20px;
-  /* silver chrome, to match the ARLO lettering: count-up numbers; the white one for their labels */
-  --chrome: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #d4d8de 38%,
-    #6e7681 52%,
-    #eef1f4 66%,
-    #9aa2ac 100%
-  );
+  /* white chrome, to match the ARLO lettering: the count-up labels */
   --chrome-white: linear-gradient(
     180deg,
     #ffffff 0%,
@@ -158,12 +150,14 @@ html:has(.about) {
   font-size: 12px;
   text-transform: uppercase;
 }
+/* GradientText clips its gradient to the text box: room below so descenders (g, y) aren't cut */
+.about .gradient-text__content {
+  margin-bottom: -0.2em;
+  padding-bottom: 0.2em;
+}
+/* the number itself is painted by React Bits GradientText (CountUp.tsx) */
 .about-counters dd {
-  -webkit-background-clip: text;
-  background-clip: text;
-  background-image: var(--chrome);
-  color: transparent;
-  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-size: clamp(4rem, 10vw, 8rem);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.04em;
   line-height: 1;

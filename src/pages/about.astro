@@ -11,6 +11,7 @@ import PortfolioCarousel from '../components/about/PortfolioCarousel.astro';
 import { RefractedText } from '../components/about/refracted-text';
 import Particles from '../components/about/Particles';
 import GradientText from '../components/about/GradientText';
+import { CountUp } from '../components/about/CountUp';
 import { ChromaticLink } from '../components/about/ChromaticLink';
 import '../styles/about.css';
 
@@ -29,6 +30,8 @@ const {
   links,
 } = profile.data;
 const { Content: Bio } = await render(profile);
+// React Bits GradientText colours, for the bio statement and the count-up numbers
+const gradient = ['#ffffff', '#38a3f0', '#a8dcff', '#9aa2ac'];
 // one particle field per screen (hero, bio) with the same settings, so they read as one space
 const particles = {
   className: 'about-particles',
@@ -82,7 +85,7 @@ const counters = [
           <div class="about-bio">
             {statement && (
               <p class="about-statement">
-                <GradientText client:visible colors={['#ffffff', '#38a3f0', '#a8dcff', '#9aa2ac']}>
+                <GradientText client:visible colors={gradient}>
                   {statement}
                 </GradientText>
               </p>
@@ -95,8 +98,7 @@ const counters = [
             <div>
               <dt>{label}</dt>
               <dd>
-                <span data-count={value}>{value}</span>
-                {suffix}
+                <CountUp client:load value={value} suffix={suffix} colors={gradient} />
               </dd>
             </div>
           ))}
@@ -192,6 +194,5 @@ const counters = [
 </Base>
 
 <script>
-  import '../scripts/about/count-up.js';
   import '../scripts/about/reveal.js';
 </script>
