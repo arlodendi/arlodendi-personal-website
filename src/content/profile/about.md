@@ -92,6 +92,6 @@ links:
     url: https://wa.me/arlodendi
 ---
 
-Staff at the Directorate of Digital Ecosystem Development, Deputy for Green and Digital Transformation, Nusantara Capital Authority (OIKN).
+Six years involved in the digital and creative technology.
 
-Graduated in Game Technology from Politeknik Elektronika Negeri Surabaya (PENS), with a strong interest in digital ecosystems, smart city development, and technology-driven solutions.
+Rooted in Creative Multimedia Tech, I learned how to blend design, code, and human behavior. Since then, I’ve evolved from crafting interactive experience to innovative digital ecosystem bridging creative solution and smart technology to make real world impact.

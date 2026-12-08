@@ -47,6 +47,19 @@
 .about-bio p {
   margin: 0 0 0.6em;
 }
+/* First paragraph is the statement, in a blue gradient; the rest reads like the hero headline */
+.about-bio p:first-child {
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-image: linear-gradient(90deg, var(--sky), #a8dcff);
+  color: transparent;
+}
+.about-bio p + p {
+  color: var(--paper);
+  font-size: clamp(1rem, 1.6vw, 1.25rem); /* same as .about-hero p */
+  letter-spacing: 0;
+  line-height: 1.5;
+}
 .about-counters {
   display: grid;
   gap: 32px;
