@@ -24,7 +24,7 @@ Files are grouped by page area: `site/` holds what every page shares, `home/`, `
 | `src/layouts/Base.astro` | `<head>`: meta, social tags, fonts, base styles |
 | `src/components/site/` | `SiteNav` and `SiteFooter`, on every page |
 | `src/components/home/` | `Hero`, `Loader` and `GiftPack` |
-| `src/components/about/` | `AboutSection`, the `PortfolioCarousel` 3D ring, `refracted-*` (ReactDrops Refracted Text, the hero name) and `Particles` (React Bits, the hero background); React islands, About only, installed via `components.json` |
+| `src/components/about/` | `AboutSection`, the `PortfolioCarousel` 3D ring, `refracted-*` (ReactDrops Refracted Text, the hero name), `Particles` (React Bits, the hero background) and `chromatic-*` + `ChromaticLink` (ReactDrops Chromatic Button as links, the contact buttons; `chromatic-surface.tsx` edited to light up on link hover); React islands, About only, installed via `components.json` |
 | `src/components/portfolio/` | `ProjectCard` |
 | `src/content/` | Page content as Markdown: `profile/about.md` and `portfolio/<project>/` |
 | `src/content.config.ts` | Schemas for the content files; a missing or mistyped field fails the build |

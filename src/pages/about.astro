@@ -10,6 +10,7 @@ import AboutSection from '../components/about/AboutSection.astro';
 import PortfolioCarousel from '../components/about/PortfolioCarousel.astro';
 import { RefractedText } from '../components/about/refracted-text';
 import Particles from '../components/about/Particles';
+import { ChromaticLink } from '../components/about/ChromaticLink';
 import '../styles/about.css';
 
 const profile = await getEntry('profile', 'about');
@@ -152,14 +153,14 @@ const counters = [
           <ul>
             {links.map(({ label, url }) => (
               <li>
-                <a
-                  class="cta"
+                <ChromaticLink
+                  client:visible
                   href={url}
                   target={url.startsWith('http') ? '_blank' : undefined}
                   rel="noopener"
                 >
                   {label}
-                </a>
+                </ChromaticLink>
               </li>
             ))}
           </ul>

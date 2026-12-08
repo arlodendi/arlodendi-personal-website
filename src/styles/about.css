@@ -319,8 +319,9 @@ html:has(.about) {
   flex-wrap: wrap;
   gap: 12px;
 }
-.about-ending .cta:hover {
-  border-color: var(--sky);
+.about-ending .chromatic-button {
+  font: inherit; /* the site's typeface, not the component's Inter */
+  text-decoration: none;
 }
 
 /* Section content fades and rises in, item by item (src/scripts/about/reveal.js adds .reveal and --delay) */
