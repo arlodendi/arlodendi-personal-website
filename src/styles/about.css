@@ -203,7 +203,8 @@ html:has(.about) {
 
 /* Education: cards in a grid */
 /* Education: a logo strip (pattern from antigravity.id). Black cells on a faint lit sheet, so the
-   1px gaps read as glowing lines; a sky spotlight follows the pointer along them (spotlight.js). */
+   1px gaps read as glowing lines; a sky spotlight follows the pointer along them (spotlight.js).
+   Its outer edge is React Bits BorderGlow, which lights the border and corners nearest the pointer. */
 /* registered so the spotlight fades in and out instead of snapping */
 @property --spot {
   syntax: '<number>';
@@ -224,12 +225,13 @@ html:has(.about) {
       transparent 70%
     ),
     linear-gradient(to bottom, #ffffff24, #ffffff0f);
-  border-radius: var(--card-radius);
+  border-radius: calc(
+    var(--card-radius) - 1px
+  ); /* inside BorderGlow's 1px border, so the corner cells follow its curve */
   display: grid;
   gap: 1px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   overflow: hidden;
-  padding: 1px;
   transition: --spot 0.4s var(--ease-glide);
 }
 @media (min-width: 900px) {

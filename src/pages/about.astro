@@ -12,6 +12,7 @@ import { RefractedText } from '../components/about/refracted-text';
 import Particles from '../components/about/Particles';
 import GradientText from '../components/about/GradientText';
 import { CountUp } from '../components/about/CountUp';
+import BorderGlow from '../components/about/BorderGlow';
 import { ChromaticLink } from '../components/about/ChromaticLink';
 import '../styles/about.css';
 
@@ -110,16 +111,25 @@ const counters = [
           <GradientText slot="title" client:visible colors={gradient}>
             My foundations, forged in this place
           </GradientText>
-          <ul class="about-cards">
-            {education.map(({ school, logo, programme, start, end }) => (
-              <li>
-                {logo && <Image class="about-logo" src={logo} alt="" height={128} />}
-                <strong>{school}</strong>
-                {programme && <p>{programme}</p>}
-                <small>{period(start, end)}</small>
-              </li>
-            ))}
-          </ul>
+          <BorderGlow
+            client:visible
+            backgroundColor="#000000"
+            borderRadius={20}
+            glowRadius={20}
+            glowColor="205 86 58"
+            colors={['#38a3f0', '#a8dcff', '#ffffff']}
+          >
+            <ul class="about-cards">
+              {education.map(({ school, logo, programme, start, end }) => (
+                <li>
+                  {logo && <Image class="about-logo" src={logo} alt="" height={128} />}
+                  <strong>{school}</strong>
+                  {programme && <p>{programme}</p>}
+                  <small>{period(start, end)}</small>
+                </li>
+              ))}
+            </ul>
+          </BorderGlow>
         </AboutSection>
       )}
 
