@@ -81,7 +81,7 @@ const period = (start?: string, end?: string) => [start, end].filter(Boolean).jo
           <ul class="about-skills">
             {links.map(({ label, url }) => (
               <li>
-                <a href={url} target="_blank" rel="noopener">
+                <a href={url} target={url.startsWith('http') ? '_blank' : undefined} rel="noopener">
                   {label}
                 </a>
               </li>
