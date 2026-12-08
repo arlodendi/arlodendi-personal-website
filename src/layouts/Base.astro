@@ -15,6 +15,28 @@ const { title, description } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <link rel="canonical" href="https://arlodendi.id/" />
+    <meta name="theme-color" content="#000000" />
+
+    <!-- Open Graph: WhatsApp, Facebook, LinkedIn, Telegram, Discord -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Arlo Dendi" />
+    <meta property="og:url" content="https://arlodendi.id/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://arlodendi.id/assets/img/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Arlo Dendi illustrated on a beach at sunset, beside the word Hello" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://arlodendi.id/assets/img/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Arlo Dendi illustrated on a beach at sunset, beside the word Hello" />
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
     <link rel="preload" href="/assets/fonts/ObelMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
