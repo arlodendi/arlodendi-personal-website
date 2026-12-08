@@ -1,17 +1,24 @@
-// Experience rows: React Bits FlowingMenu with the number, the company in React Bits GradientText,
-// and the years; the band that sweeps a row on hover scrolls the role.
+// Experience rows: React Bits FlowingMenu with the number, the company and the years. The band that
+// sweeps a row on hover scrolls the role, with a company-logo slot between repeats: a Skullet
+// skeleton for now, looping its shimmer, until the logos arrive.
+import { SkeletonBox } from 'skullet/react';
+import 'skullet/styles.css';
 import FlowingMenu from './FlowingMenu';
-import GradientText from './GradientText';
 
 type Job = { company: string; role: string; years: string };
 
-export function ExperienceMenu({ jobs, colors }: { jobs: Job[]; colors: string[] }) {
+export function ExperienceMenu({ jobs }: { jobs: Job[] }) {
   return (
     <FlowingMenu
       items={jobs.map(({ company, role, years }) => ({
-        text: <GradientText colors={colors}>{company}</GradientText>,
+        text: company,
         meta: years,
-        marquee: role,
+        marquee: (
+          <>
+            {role}
+            <SkeletonBox className="about-jobs-logo" width="1.6em" height="1.6em" radius="50%" />
+          </>
+        ),
       }))}
       showIndex
       align="left"

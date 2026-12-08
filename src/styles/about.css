@@ -301,6 +301,21 @@ html:has(.about) {
 .about-jobs {
   height: calc(var(--rows) * clamp(64px, 9vw, 120px));
 }
+/* Room between the number and the company */
+.about-jobs .flowing-menu__link {
+  column-gap: clamp(24px, 4vw, 56px);
+}
+/* Between repeats of the role in the hover band: a round company-logo slot (Skullet skeleton for now) */
+.about-jobs .flowing-menu__part-text {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.8em;
+  padding: 0 0.4em;
+}
+.about-jobs .flowing-menu__band {
+  --skullet-base: rgb(0 0 0 / 0.18); /* dark bones on the light gradient band */
+  --skullet-highlight: rgb(255 255 255 / 0.45);
+}
 /* Glowing sky lines between rows, like the Education grid */
 .about-jobs .flowing-menu__divider {
   background: linear-gradient(
