@@ -296,6 +296,7 @@
   /* room for the cards' glow, which the scroller would otherwise clip; the margin keeps them aligned */
   margin: -16px;
   overflow-x: auto;
+  overflow-y: hidden; /* sideways only; otherwise a few px of glow room make it scroll up and down */
   overscroll-behavior-x: contain;
   padding: 16px;
   scroll-padding-inline: 16px;
