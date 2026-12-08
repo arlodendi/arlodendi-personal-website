@@ -165,6 +165,15 @@ html:has(.about) {
 }
 
 /* Section label */
+/* Big section title (Education), sized like antigravity.id's logo-strip title */
+.about-title {
+  font-size: clamp(2.25rem, 1rem + 3.6vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  margin: 0 0 clamp(40px, 5vw, 72px);
+  text-wrap: balance;
+}
 .about-label {
   color: var(--sky);
   font-size: 12px;

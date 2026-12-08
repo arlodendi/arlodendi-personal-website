@@ -107,6 +107,9 @@ const counters = [
 
       {education.length > 0 && (
         <AboutSection heading="Education" class="about-education">
+          <GradientText slot="title" client:visible colors={gradient}>
+            My foundations, forged in this place
+          </GradientText>
           <ul class="about-cards">
             {education.map(({ school, logo, programme, start, end }) => (
               <li>
