@@ -444,19 +444,24 @@ html:has(.about) {
   z-index: 1;
 }
 
-/* Ending: big line, then the contact buttons */
+/* Ending: the closing line as a big centred GradientText title, contact buttons under it, the
+   same sky glow as Education behind */
+.about-ending {
+  background: radial-gradient(ellipse 60% 45% at 50% 80%, rgb(56 163 240 / 0.16), transparent 75%);
+  text-align: center;
+}
 .about-ending-line {
-  font-size: clamp(2.5rem, 8vw, 7rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
-  margin: 0 0 40px;
-  max-width: 14ch;
+  font-size: clamp(2.25rem, 1rem + 3.6vw, 5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0 auto 48px;
+  text-wrap: balance;
 }
 .about-ending ul {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  justify-content: center;
 }
 .about-ending .chromatic-button {
   font: inherit; /* the site's typeface, not the component's Inter */

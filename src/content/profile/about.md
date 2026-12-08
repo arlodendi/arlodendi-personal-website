@@ -100,7 +100,7 @@ skills:
   - User Experience (UX)
   - Figma
 statement: Six years involved in the digital and creative technology.
-closing: Dont just staring, press the button!
+closing: Finally, you found the Easter Egg!
 links:
   - label: LinkedIn
     url: https://www.linkedin.com/in/arlodendi

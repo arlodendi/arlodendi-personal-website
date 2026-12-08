@@ -240,7 +240,13 @@ const counters = [
 
       {links.length > 0 && (
         <section class="about-ending">
-          {closing && <p class="about-ending-line">{closing}</p>}
+          {closing && (
+            <p class="about-ending-line">
+              <GradientText client:visible colors={gradient}>
+                {closing}
+              </GradientText>
+            </p>
+          )}
           <ul>
             {links.map(({ label, url }) => (
               <li>
