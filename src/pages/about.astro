@@ -26,8 +26,7 @@ const {
   links,
 } = profile.data;
 const { Content: Bio } = await render(profile);
-const [firstName, ...rest] = name.split(' '); // first name on its own line
-const restOfName = rest.join(' ');
+const [firstName] = name.split(' '); // the hero shows only the first name
 const period = (start?: string, end?: string) =>
   start === end ? start : [start, end].filter(Boolean).join(' – '); // "2021", not "2021 – 2021"
 
@@ -52,8 +51,7 @@ const counters = [
     <main class="about">
       <header class="about-hero">
         <h1>
-          <RefractedText client:only="react" text={firstName} fontSize="1em" />
-          <RefractedText client:only="react" text={restOfName} fontSize="1em" />
+          <RefractedText client:only="react" text={firstName.toUpperCase()} fontSize="1em" />
         </h1>
         <p>{headline}</p>
         <small>{location}</small>

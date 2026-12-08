@@ -23,7 +23,7 @@ html:has(.about) {
   padding: 64px 0;
 }
 
-/* Hero: the name as refracted glass lettering, one line per part; headline, then location as a label */
+/* Hero: the first name as refracted glass lettering; headline, then location as a label */
 .about-hero h1 {
   display: flex;
   flex-direction: column;
