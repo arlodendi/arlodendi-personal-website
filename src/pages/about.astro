@@ -1,0 +1,95 @@
+---
+// About: everything shown comes from src/content/profile/about.md; a section with no data is left out.
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import SiteNav from '../components/site/SiteNav.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import AboutSection from '../components/about/AboutSection.astro';
+import 'glisse/styles.css'; // in the HTML, so the glass is styled before React loads
+import '../styles/about.css';
+
+const profile = await getEntry('profile', 'about');
+if (!profile) throw new Error('Missing src/content/profile/about.md');
+const { name, headline, location, experience, education, skills, links } = profile.data;
+const { Content: Bio } = await render(profile);
+const period = (start?: string, end?: string) => [start, end].filter(Boolean).join(' – ');
+---
+
+<Base title={`About · ${name}`} description={headline}>
+  <div class="glow" aria-hidden="true">
+    <i></i>
+    <i></i>
+    <i></i>
+    <i></i>
+  </div>
+  <div class="page" data-theme="dark">
+    <SiteNav />
+    <main class="about">
+      <header class="about-header">
+        <h1>{name}</h1>
+        <p>
+          {headline} · {location}
+        </p>
+      </header>
+
+      {profile.body?.trim() && (
+        <AboutSection heading="About">
+          <Bio />
+        </AboutSection>
+      )}
+
+      {experience.length > 0 && (
+        <AboutSection heading="Experience">
+          <ul class="about-list">
+            {experience.map(({ role, org, start, end, summary }) => (
+              <li>
+                <strong>{role}</strong> · {org}
+                <small>{period(start, end)}</small>
+                {summary && <p>{summary}</p>}
+              </li>
+            ))}
+          </ul>
+        </AboutSection>
+      )}
+
+      {education.length > 0 && (
+        <AboutSection heading="Education">
+          <ul class="about-list">
+            {education.map(({ school, programme, start, end }) => (
+              <li>
+                <strong>{school}</strong>
+                {programme && <> · {programme}</>}
+                <small>{period(start, end)}</small>
+              </li>
+            ))}
+          </ul>
+        </AboutSection>
+      )}
+
+      {skills.length > 0 && (
+        <AboutSection heading="Skills">
+          <ul class="about-skills">
+            {skills.map((skill) => (
+              <li>{skill}</li>
+            ))}
+          </ul>
+        </AboutSection>
+      )}
+
+      {links.length > 0 && (
+        <AboutSection heading="Contact">
+          <ul class="about-skills">
+            {links.map(({ label, url }) => (
+              <li>
+                <a href={url} target="_blank" rel="noopener">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </AboutSection>
+      )}
+    </main>
+    <SiteFooter />
+  </div>
+</Base>
