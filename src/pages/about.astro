@@ -13,18 +13,8 @@ import '../styles/about.css';
 
 const profile = await getEntry('profile', 'about');
 if (!profile) throw new Error('Missing src/content/profile/about.md');
-const {
-  name,
-  headline,
-  location,
-  photo,
-  experience,
-  education,
-  training,
-  certifications,
-  closing,
-  links,
-} = profile.data;
+const { name, headline, photo, experience, education, training, certifications, closing, links } =
+  profile.data;
 const { Content: Bio } = await render(profile);
 const [firstName] = name.split(' '); // the hero shows only the first name
 const period = (start?: string, end?: string) =>
@@ -54,7 +44,6 @@ const counters = [
           <RefractedText client:only="react" text={firstName.toUpperCase()} fontSize="1em" />
         </h1>
         <p>{headline}</p>
-        <small>{location}</small>
         {photo && <Image class="about-photo" src={photo} alt={name} width={720} loading="eager" />}
       </header>
 

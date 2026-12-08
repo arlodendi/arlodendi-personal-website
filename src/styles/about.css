@@ -23,26 +23,20 @@ html:has(.about) {
   padding: 64px 0;
 }
 
-/* Hero: the first name as refracted glass lettering; headline, then location as a label */
+/* Hero: the first name as refracted glass lettering, the headline centred under it */
 .about-hero h1 {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  font-size: clamp(
-    4rem,
-    12vw,
-    9rem
-  ); /* the lettering is sized in em from this, capped at the column width */
+  align-items: center;
+  /* the lettering is sized in em from this, capped at the column width */
+  font-size: clamp(4rem, 12vw, 9rem);
   margin: 0;
 }
 .about-hero p {
   font-size: clamp(1rem, 1.6vw, 1.25rem);
   margin: clamp(20px, 3vw, 32px) 0 8px;
+  text-align: center;
 }
-.about-hero small {
-  text-transform: uppercase;
-}
-
 /* Portrait beside the name on wide screens, above it on phones */
 .about-photo {
   height: auto;
@@ -61,7 +55,7 @@ html:has(.about) {
   .about-hero {
     display: grid;
     grid-template-columns: 1fr auto;
-    grid-template-rows: 1fr auto auto auto 1fr; /* text rows stay together, centred beside the photo */
+    grid-template-rows: 1fr auto auto 1fr; /* text rows stay together, centred beside the photo */
     column-gap: 48px;
   }
   .about-hero > :not(.about-photo) {
@@ -72,9 +66,6 @@ html:has(.about) {
   }
   .about-hero p {
     grid-row: 3;
-  }
-  .about-hero small {
-    grid-row: 4;
   }
   .about-photo {
     grid-column: 2;
