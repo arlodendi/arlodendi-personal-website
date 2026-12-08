@@ -1,6 +1,6 @@
 /* Card-pack gift overlay, opened by the hero's "Gift For You" button. Exists only when JS is on (html.js).
    Timeline after tap: shake 0–.3s → tear .3s → pack drops .6s → card + flash + stars .7s → card lands 1.8s
-   (js/pack.js REVEAL_MS must match the landing time). */
+   (src/scripts/pack.js REVEAL_MS must match the landing time). */
 
 /* animatable angle for the holo frames */
 @property --holo-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
@@ -131,7 +131,7 @@
     linear-gradient(170deg, #fffbe8, var(--paper)) padding-box,
     conic-gradient(from var(--holo-angle), var(--pink), var(--lime), var(--blue), var(--pink)) border-box;
 }
-.card-front::after { /* sweeping shine + glare that follows the pointer (vars set by js/pack.js) */
+.card-front::after { /* sweeping shine + glare that follows the pointer (vars set by src/scripts/pack.js) */
   background:
     linear-gradient(115deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%),
     radial-gradient(circle at var(--glare-x, -100%) var(--glare-y, -100%), rgba(255,255,255,.6), transparent 45%);
@@ -184,7 +184,7 @@ button.cta { cursor: pointer; }
 }
 .pack-screen .cta:hover { background: transparent; transform: translateY(-3px); }
 
-/* --- 4-point stars, placed by js/pack.js via --x / --y / --r --- */
+/* --- 4-point stars, placed by src/scripts/pack.js via --x / --y / --r --- */
 .sparkles i {
   background: var(--c, var(--lime));
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);

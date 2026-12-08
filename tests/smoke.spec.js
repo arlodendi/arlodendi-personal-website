@@ -1,0 +1,39 @@
+// The page loads, and the gift opens, reveals a card, closes, and reopens sealed (the old Safari bug).
+import { test, expect } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  // Outside services are stubbed so the test never depends on them or their rate limits.
+  await page.route('https://dummyjson.com/**', (route) =>
+    route.fulfill({ json: { quote: 'Test quote.', author: 'Tester' } }));
+  await page.route('https://api.github.com/**', (route) =>
+    route.fulfill({ json: { sha: 'abcdef1234567', commit: { committer: { date: '2026-01-02T03:04:05Z' } } } }));
+});
+
+test('home page loads and the gift reopens sealed', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+
+  await page.goto('/');
+  await expect(page).toHaveTitle('Arlo Dendi');
+  await expect(page.locator('#loader')).toHaveClass(/done/, { timeout: 10_000 });
+  await expect(page.locator('#build')).toHaveText('BUILD abcdef1');
+  await expect(page.locator('#clock-time')).toHaveText(/^\d\d:\d\d:\d\d$/);
+
+  const card = page.locator('#card');
+  for (let round = 1; round <= 2; round++) {
+    await page.locator('#gift-open').click();
+    await expect(page.locator('#pack-screen')).toHaveClass(/is-open/);
+    await expect(card).not.toHaveClass(/landed/); // sealed, card not out yet
+    await expect(card).toHaveCSS('opacity', '0');
+    await expect(page.locator('#pack-screen')).toHaveCSS('opacity', '1'); // fade-in done; a person can't tap sooner
+
+    await page.locator('#pack').click({ force: true }); // the pack bobs, so it is never "stable"
+    await expect(card).toHaveClass(/landed/, { timeout: 5_000 });
+    await expect(card.locator('[data-roll="quote"]')).toHaveText('"Test quote." — Tester');
+
+    await page.locator('#pack-done').click();
+    await expect(page.locator('#pack-screen')).not.toHaveClass(/is-open/);
+  }
+
+  expect(errors).toEqual([]);
+});
