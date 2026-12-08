@@ -5,8 +5,15 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: clamp(72px, 12vw, 160px);
-  padding: clamp(48px, 10vw, 120px) 0;
+}
+
+/* Every section fills at least one screen, content centred; longer ones (Experience) just grow */
+.about > * {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 64px 0;
 }
 
 /* Hero: first name in the accent on its own line, then the rest; headline, then location as a label */
@@ -30,6 +37,7 @@
 
 /* Bio beside the count-up numbers on wide screens, stacked on narrow ones */
 .about-intro {
+  align-content: center; /* a grid, so centre it in its screen this way */
   align-items: start;
   display: grid;
   gap: 56px;
