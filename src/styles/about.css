@@ -186,7 +186,6 @@ html:has(.about) {
 
 /* Shared list reset */
 .about-cards,
-.about-numbered,
 .about-stories,
 .about-ending ul {
   list-style: none;
@@ -298,34 +297,32 @@ html:has(.about) {
   position: relative;
 }
 
-/* Experience: numbered rows */
-.about-numbered li {
-  align-items: baseline;
-  border-top: 1px solid var(--hairline);
-  column-gap: 24px;
-  display: grid;
-  grid-template-columns: 3ch 1fr auto;
-  padding: 28px 0;
+/* Experience: React Bits FlowingMenu. It sizes its text from the row height, so give it rows. */
+.about-jobs {
+  height: calc(var(--rows) * clamp(64px, 9vw, 120px));
 }
-.about-numbered li:last-child {
-  border-bottom: 1px solid var(--hairline);
-}
-.about-index {
-  color: var(--sky);
-  font-size: 12px;
-}
-.about-numbered strong {
-  font-size: clamp(1.5rem, 3.5vw, 3rem);
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-.about-numbered p {
-  color: var(--ash-mist);
-  margin: 0;
-}
-.about-numbered small {
-  grid-column: 2;
-  margin-top: 8px;
+/* Phones: company on its own line, years and role in a small line under it */
+@media (max-width: 650px) {
+  .about-jobs {
+    height: calc(var(--rows) * 84px);
+  }
+  .about-jobs .flowing-menu__link {
+    align-content: center;
+    grid-template-areas: 'label label' 'index end';
+    grid-template-columns: 1fr auto;
+    row-gap: 6px;
+  }
+  .about-jobs .flowing-menu__label {
+    font-size: min(32cqh, 5.6cqw); /* the longest name still fits the width */
+    grid-area: label;
+    justify-self: start;
+  }
+  .about-jobs .flowing-menu__index {
+    grid-area: index;
+  }
+  .about-jobs .flowing-menu__end {
+    grid-area: end;
+  }
 }
 
 /* Training and certifications: date first, like article lists */
@@ -451,15 +448,5 @@ html:has(.about) {
       opacity: 0;
       transform: translateY(32px);
     }
-  }
-}
-
-@media (max-width: 650px) {
-  .about-numbered li {
-    grid-template-columns: 3ch 1fr;
-  }
-  .about-numbered p {
-    grid-column: 2;
-    margin-top: 8px;
   }
 }
