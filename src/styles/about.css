@@ -172,6 +172,7 @@ html:has(.about) {
   letter-spacing: -0.03em;
   line-height: 1.02;
   margin: 0 0 clamp(40px, 5vw, 72px);
+  text-align: center;
   text-wrap: balance;
 }
 .about-label {
