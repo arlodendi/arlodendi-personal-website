@@ -2,7 +2,15 @@
 .about {
   --sky: #38a3f0; /* accent: labels, numbers, highlights */
   --card-radius: 20px;
-  --sky-gradient: linear-gradient(90deg, var(--sky), #a8dcff); /* name and bio statement */
+  /* silver chrome, to match the ARLO lettering: bio statement and count-up numbers */
+  --chrome: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #d4d8de 38%,
+    #6e7681 52%,
+    #eef1f4 66%,
+    #9aa2ac 100%
+  );
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -37,12 +45,13 @@ html:has(.about) {
   margin: clamp(20px, 3vw, 32px) 0 8px;
   text-align: center;
 }
-/* Particles behind the hero, bleeding to the screen edges */
-.about-hero {
+/* Particles behind the hero and the bio, bleeding to the screen edges */
+.about-hero,
+.about-intro {
   isolation: isolate;
   position: relative;
 }
-.about-hero .about-hero-particles {
+.about .about-particles {
   /* two classes, so this beats the component's own .particles-container rules */
   inset: 0 calc(-1 * var(--page-pad-x));
   position: absolute;
@@ -109,11 +118,12 @@ html:has(.about) {
 .about-bio p {
   margin: 0 0 0.6em;
 }
-/* First paragraph is the statement, in a blue gradient; the rest reads like the hero headline */
+/* First paragraph is the statement, in chrome; the rest reads like the hero headline, justified */
 .about-bio p:first-child {
   -webkit-background-clip: text;
   background-clip: text;
-  background-image: var(--sky-gradient);
+  background-image: var(--chrome);
+  background-size: 100% 1.1em; /* one chrome band per line, matching line-height */
   color: transparent;
   font-size: clamp(1.75rem, 3.4vw, 3rem);
   line-height: 1.1;
@@ -123,6 +133,7 @@ html:has(.about) {
   font-size: clamp(0.875rem, 1.1vw, 1rem);
   letter-spacing: 0;
   line-height: 1.5;
+  text-align: justify;
 }
 .about-counters {
   display: grid;
@@ -131,11 +142,9 @@ html:has(.about) {
   margin: 0;
 }
 .about-counters div {
-  border-top: 1px solid var(--hairline);
   display: flex;
   flex-direction: column-reverse; /* number above its label, label read first */
   gap: 8px;
-  padding-top: 20px;
 }
 .about-counters dt {
   color: var(--ash-mist);
@@ -143,7 +152,10 @@ html:has(.about) {
   text-transform: uppercase;
 }
 .about-counters dd {
-  color: var(--sky);
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-image: var(--chrome);
+  color: transparent;
   font-size: clamp(2.5rem, 5vw, 4.5rem);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.04em;
