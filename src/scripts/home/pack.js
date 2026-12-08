@@ -1,4 +1,5 @@
 // "Gift For You": the hero button opens a sealed card pack -> tap to tear -> card reveal -> flip for contacts -> "Tutup".
+import { Reveal } from 'skullet';
 // Every open starts from a fresh, sealed pack.
 {
   const overlay = document.getElementById('pack-screen');
@@ -29,6 +30,8 @@
     { name: 'Irredeemable Special', weight: 4 },
   ];
   const QUOTE_API = 'https://dummyjson.com/quotes/random'; // free, no key, allows any site to read it
+  const SAMPLE_QUOTE = '"Sample quote, about as long as the ones the service sends." — Author';
+  const quoteLine = (text) => Object.assign(document.createElement('i'), { textContent: text });
 
   let revealTimer;
 
@@ -89,14 +92,17 @@
     slot('stars').textContent = '★'.repeat(rarity.stars);
     slot('rarity').textContent = rarity.name;
 
-    const quote = slot('quote'); // stays hidden if the service is down or slow; the card works without it
+    // A skeleton until the quote arrives; hidden if the service is down. Made here, on the fresh card,
+    // because the pristine copy must stay plain markup.
+    const quoteSlot = slot('quote');
+    const quote = new Reveal(quoteSlot, { label: 'Loading quote' });
+    quote.load(quoteLine(SAMPLE_QUOTE)); // the sample only sizes the skeleton; it is never shown
     fetch(QUOTE_API)
       .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
-      .then(({ quote: text, author }) => {
-        quote.textContent = `"${text}" — ${author}`;
-        quote.hidden = false;
-      })
-      .catch(() => {});
+      .then(({ quote: text, author }) => quote.show(quoteLine(`"${text}" — ${author}`)))
+      .catch(() => {
+        quoteSlot.hidden = true;
+      });
   }
 
   function bindCard() {

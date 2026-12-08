@@ -322,6 +322,8 @@
   color: var(--pink);
 }
 .card-foot {
+  --skullet-base: rgb(0 0 0 / 0.1); /* quote skeleton on the light card */
+  --skullet-highlight: rgb(0 0 0 / 0.04);
   border-top: 1px solid rgba(21, 21, 21, 0.2);
   display: flex;
   flex-direction: column;
