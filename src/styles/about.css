@@ -28,7 +28,11 @@ html:has(.about) {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  font-size: clamp(2.5rem, 6vw, 6rem); /* the lettering is sized in em from this */
+  font-size: clamp(
+    4rem,
+    12vw,
+    9rem
+  ); /* the lettering is sized in em from this, capped at the column width */
   margin: 0;
 }
 .about-hero p {

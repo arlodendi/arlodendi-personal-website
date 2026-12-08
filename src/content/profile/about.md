@@ -1,7 +1,7 @@
 ---
 # From linkedin.com/in/arlodendi (8 Dec 2026), edited with Arlo. The text below the frontmatter is the bio.
 name: Arlo Mario Dendi
-headline: Staff of Green and Digital Transformation
+headline: Green and Digital Transformation Agent
 location: IKN Nusantara, Indonesia
 photo: ./photo.webp
 experience:
