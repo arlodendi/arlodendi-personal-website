@@ -13,7 +13,6 @@ import GradientText from '../components/about/GradientText';
 import { CountUp } from '../components/about/CountUp';
 import BorderGlow from '../components/about/BorderGlow';
 import ChromaGrid from '../components/about/ChromaGrid';
-import Aurora from '../components/about/Aurora';
 import { ExperienceMenu } from '../components/about/ExperienceMenu';
 import { ChromaticLink } from '../components/about/ChromaticLink';
 import { PortfolioSpiral } from '../components/about/PortfolioSpiral';
@@ -209,33 +208,25 @@ const counters = [
           <GradientText slot="title" client:visible colors={gradient}>
             Building My Capacity
           </GradientText>
-          <div class="about-caps-stage">
-            <Aurora
-              client:visible
-              className="about-caps-aurora"
-              colorStops={['#38a3f0', '#a8dcff', '#9aa2ac']}
-              height={1}
-            />
-            <ul class="about-caps">
-              {capacity.map(({ kind, when, title, by }) => (
-                <li>
-                  <BorderGlow
-                    client:visible
-                    className={`about-cap about-cap--${kind.toLowerCase()}`}
-                    backgroundColor="rgba(0, 0, 0, 0.55)"
-                    borderRadius={20}
-                    glowRadius={20}
-                    {...glow[kind]}
-                  >
-                    <span class="about-chip">{kind}</span>
-                    <strong class="about-cap-box">{title}</strong>
-                    {by && <p>{by}</p>}
-                    <small>{when}</small>
-                  </BorderGlow>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul class="about-caps">
+            {capacity.map(({ kind, when, title, by }) => (
+              <li>
+                <BorderGlow
+                  client:visible
+                  className={`about-cap about-cap--${kind.toLowerCase()}`}
+                  backgroundColor="#000000"
+                  borderRadius={20}
+                  glowRadius={20}
+                  {...glow[kind]}
+                >
+                  <span class="about-chip">{kind}</span>
+                  <strong class="about-cap-box">{title}</strong>
+                  {by && <p>{by}</p>}
+                  <small>{when}</small>
+                </BorderGlow>
+              </li>
+            ))}
+          </ul>
           <div class="about-caps-nav">
             <button type="button" data-step="-1" aria-label="Scroll left">
               ←

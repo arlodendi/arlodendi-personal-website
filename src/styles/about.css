@@ -292,18 +292,6 @@ html:has(.about) {
 }
 
 /* Training and certifications: BorderGlow cards, the border colour says which is which */
-/* One React Bits Aurora behind the whole strip (one WebGL context, not one per card); the cards'
-   see-through backgrounds let it glow inside each of them. */
-.about-caps-stage {
-  isolation: isolate;
-  position: relative;
-}
-.about-caps-stage .about-caps-aurora {
-  border-radius: var(--card-radius);
-  inset: 0;
-  position: absolute;
-  z-index: -1;
-}
 /* 2 rows of 4 (8 cards) in view; the rest scroll sideways and snap. Phones: one card and a peek. */
 .about-caps {
   --cap-gap: 20px;
