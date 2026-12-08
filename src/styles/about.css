@@ -113,10 +113,10 @@
   gap: 12px;
 }
 .about-logo {
-  height: 80px;
+  height: 48px;
   object-fit: contain;
   object-position: left center;
-  width: 80px;
+  width: 48px;
 }
 .about-cards strong {
   font-size: 1.5rem;

@@ -82,7 +82,7 @@ const counters = [
           <ul class="about-cards">
             {education.map(({ school, logo, programme, start, end }) => (
               <li>
-                {logo && <Image class="about-logo" src={logo} alt="" height={160} />}
+                {logo && <Image class="about-logo" src={logo} alt="" height={96} />}
                 <strong>{school}</strong>
                 {programme && <p>{programme}</p>}
                 <small>{period(start, end)}</small>
