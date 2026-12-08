@@ -81,6 +81,7 @@ skills:
   - Digital Audio Workstations
   - User Experience (UX)
   - Figma
+statement: Six years involved in the digital and creative technology.
 closing: Dont just staring, press the button!
 links:
   - label: LinkedIn
@@ -92,7 +93,5 @@ links:
   - label: WhatsApp
     url: https://wa.me/arlodendi
 ---
-
-Six years involved in the digital and creative technology.
 
 Rooted in Creative Multimedia Tech, I learned how to blend design, code, and human behavior. Since then, I’ve evolved from crafting interactive experience to innovative digital ecosystem bridging creative solution and smart technology to make real world impact.

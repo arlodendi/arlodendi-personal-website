@@ -47,6 +47,7 @@ const profile = defineCollection({
       certifications: z
         .array(z.object({ name: z.string(), issuer: z.string(), year: z.string().optional() }))
         .default([]),
+      statement: z.string().optional(), // big line above the bio paragraph
       closing: z.string().optional(), // big line above the contact buttons
       links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
     }),
