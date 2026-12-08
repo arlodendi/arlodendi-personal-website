@@ -324,6 +324,32 @@ html:has(.about) {
     opacity: 1;
     transform: none;
   }
+  /* Hero headline and portrait rise like ARLO's letters (1.75s, power4.out), just after them.
+     A keyframe plays on first paint (the hero is on screen before reveal.js runs); the transition covers returns. */
+  .about-hero > p,
+  .about-photo {
+    animation: hero-rise 1.75s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  }
+  .about-hero > .reveal:not(h1) {
+    transition-duration: 1.75s;
+    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .about-hero > p,
+  .about-hero > p.reveal {
+    animation-delay: 0.45s;
+    transition-delay: 0.45s;
+  }
+  .about-photo,
+  .about-photo.reveal {
+    animation-delay: 0.7s;
+    transition-delay: 0.7s;
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+  }
 }
 
 @media (max-width: 650px) {

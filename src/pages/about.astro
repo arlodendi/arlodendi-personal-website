@@ -44,7 +44,17 @@ const counters = [
           <RefractedText client:only="react" text={firstName.toUpperCase()} fontSize="1em" />
         </h1>
         <p>{headline}</p>
-        {photo && <Image class="about-photo" src={photo} alt={name} width={720} loading="eager" />}
+        {photo && (
+          <Image
+            class="about-photo"
+            src={photo}
+            alt={name}
+            widths={[720, photo.width]}
+            sizes="(min-width: 900px) 45vw, 100vw"
+            quality="max"
+            loading="eager"
+          />
+        )}
       </header>
 
       <section class="about-intro">
