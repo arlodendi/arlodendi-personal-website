@@ -24,7 +24,7 @@ Files are grouped by page area: `site/` holds what every page shares, `home/`, `
 | `src/layouts/Base.astro` | `<head>`: meta, social tags, fonts, base styles |
 | `src/components/site/` | `SiteNav` and `SiteFooter`, on every page |
 | `src/components/home/` | `Hero`, `Loader` and `GiftPack` |
-| `src/components/about/` | `AboutSection` and the `PortfolioCarousel` 3D ring |
+| `src/components/about/` | `AboutSection`, the `PortfolioCarousel` 3D ring, and `topographic-*` (ReactDrops Topographic Flow, the hero background; React island, About only, installed via `components.json`) |
 | `src/components/portfolio/` | `ProjectCard` |
 | `src/content/` | Page content as Markdown: `profile/about.md` and `portfolio/<project>/` |
 | `src/content.config.ts` | Schemas for the content files; a missing or mistyped field fails the build |
