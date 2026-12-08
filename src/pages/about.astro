@@ -14,7 +14,8 @@ import { CountUp } from '../components/about/CountUp';
 import BorderGlow from '../components/about/BorderGlow';
 import ChromaGrid from '../components/about/ChromaGrid';
 import { ExperienceMenu } from '../components/about/ExperienceMenu';
-import { ChromaticLink } from '../components/about/ChromaticLink';
+import { ChromaticButton } from '../components/about/chromatic-button';
+import GiftPack from '../components/home/GiftPack.astro';
 import { PortfolioSpiral } from '../components/about/PortfolioSpiral';
 import '../styles/about.css';
 
@@ -30,7 +31,6 @@ const {
   certifications,
   statement,
   closing,
-  links,
 } = profile.data;
 const { Content: Bio } = await render(profile);
 // React Bits GradientText colours, for the bio statement and the count-up numbers
@@ -238,33 +238,22 @@ const counters = [
         </AboutSection>
       )}
 
-      {links.length > 0 && (
-        <section class="about-ending">
-          {closing && (
-            <p class="about-ending-line">
-              <GradientText client:visible colors={gradient}>
-                {closing}
-              </GradientText>
-            </p>
-          )}
-          <ul>
-            {links.map(({ label, url }) => (
-              <li>
-                <ChromaticLink
-                  client:visible
-                  href={url}
-                  target={url.startsWith('http') ? '_blank' : undefined}
-                  rel="noopener"
-                >
-                  {label}
-                </ChromaticLink>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <section class="about-ending">
+        {closing && (
+          <p class="about-ending-line">
+            <GradientText client:visible colors={gradient}>
+              {closing}
+            </GradientText>
+          </p>
+        )}
+        {/* opens the home page's card pack (src/scripts/home/pack.js listens for #gift-open) */}
+        <ChromaticButton client:visible id="gift-open">
+          Reveal It Now!
+        </ChromaticButton>
+      </section>
     </main>
     <SiteFooter />
+    <GiftPack />
   </div>
 </Base>
 

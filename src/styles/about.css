@@ -185,8 +185,7 @@ html:has(.about) {
 }
 
 /* Shared list reset */
-.about-caps,
-.about-ending ul {
+.about-caps {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -444,8 +443,8 @@ html:has(.about) {
   z-index: 1;
 }
 
-/* Ending: the closing line as a big centred GradientText title, contact buttons under it, the
-   same sky glow as Education behind */
+/* Ending: the closing line as a big centred GradientText title, the Reveal button under it (opens
+   the card pack), the same sky glow as Education behind */
 .about-ending {
   background: radial-gradient(ellipse 60% 45% at 50% 80%, rgb(56 163 240 / 0.16), transparent 75%);
   text-align: center;
@@ -457,15 +456,11 @@ html:has(.about) {
   margin: 0 auto 48px;
   text-wrap: balance;
 }
-.about-ending ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: center;
-}
 .about-ending .chromatic-button {
   font: inherit; /* the site's typeface, not the component's Inter */
-  text-decoration: none;
+  font-size: 1.125rem;
+  margin-inline: auto;
+  width: fit-content; /* a block in this section; sized to its label, not the page */
 }
 
 /* Section content fades and rises in, item by item (src/scripts/about/reveal.js adds .reveal and --delay) */

@@ -42,7 +42,7 @@ test('home page loads and the gift reopens sealed', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('About is linked from the top bar and footer, and loads without the home page parts', async ({
+test('About is linked from the top bar and footer, and its Reveal button opens the card pack', async ({
   page,
 }) => {
   const errors = [];
@@ -56,7 +56,13 @@ test('About is linked from the top bar and footer, and loads without the home pa
   await expect(page.locator('.about-hero h1')).toBeVisible();
   await expect(page.locator('.about-portfolio')).toHaveCount(0); // draft projects never reach the live site
   await expect(page.locator('nav [aria-current="page"]')).toHaveText('About');
-  await expect(page.locator('#loader, #pack-screen, .portrait-field')).toHaveCount(0);
+  await expect(page.locator('#loader, .portrait-field')).toHaveCount(0);
+
+  // the Ending's "Reveal It Now!" opens the home page's card pack
+  await page.locator('#gift-open').click();
+  await expect(page.locator('#pack-screen')).toHaveClass(/is-open/);
+  await page.locator('#pack-close').click();
+  await expect(page.locator('#pack-screen')).not.toHaveClass(/is-open/);
 
   expect(errors).toEqual([]);
 });

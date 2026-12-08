@@ -11,7 +11,6 @@ import { Reveal } from 'skullet';
   const PRISTINE_PACK = pack.cloneNode(true);
   const PRISTINE_CARD = card.cloneNode(true);
   const sparkles = document.getElementById('sparkles');
-  const giftButton = document.getElementById('gift-open');
   const doneButton = document.getElementById('pack-done');
   const site = document.querySelector('main');
 
@@ -121,7 +120,7 @@ import { Reveal } from 'skullet';
     overlay.inert = true;
     site.inert = false;
     document.removeEventListener('keydown', onKeydown);
-    giftButton.focus({ preventScroll: true });
+    document.getElementById('gift-open')?.focus({ preventScroll: true });
   }
 
   function openPack() {
@@ -160,7 +159,10 @@ import { Reveal } from 'skullet';
     );
   }
 
-  giftButton.addEventListener('click', openGift);
+  // Caught on the document: on About the #gift-open button is a React island that may hydrate later.
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('#gift-open')) openGift();
+  });
   // A tap anywhere on the overlay opens the pack (the #pack button's own click bubbles here too).
   overlay.addEventListener('click', (event) => {
     if (overlay.classList.contains('opened') || event.target.closest('#pack-close')) return;
