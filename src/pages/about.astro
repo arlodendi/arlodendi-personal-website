@@ -10,7 +10,8 @@ import '../styles/about.css';
 
 const profile = await getEntry('profile', 'about');
 if (!profile) throw new Error('Missing src/content/profile/about.md');
-const { name, headline, location, experience, education, training, skills, links } = profile.data;
+const { name, headline, location, experience, education, training, certifications, skills, links } =
+  profile.data;
 const { Content: Bio } = await render(profile);
 const period = (start?: string, end?: string) =>
   start === end ? start : [start, end].filter(Boolean).join(' – '); // "2021", not "2021 – 2021"
@@ -75,6 +76,19 @@ const period = (start?: string, end?: string) =>
                 <strong>{org}</strong>
                 {programme && <> · {programme}</>}
                 <small>{period(start, end)}</small>
+              </li>
+            ))}
+          </ul>
+        </AboutSection>
+      )}
+
+      {certifications.length > 0 && (
+        <AboutSection heading="Certifications">
+          <ul class="about-list">
+            {certifications.map(({ name, issuer, year }) => (
+              <li>
+                <strong>{name}</strong> · {issuer}
+                <small>{year}</small>
               </li>
             ))}
           </ul>

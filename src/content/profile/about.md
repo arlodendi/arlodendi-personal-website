@@ -46,6 +46,19 @@ training:
     programme: Quality Assurance (Digital Talent Scholarship, FGA Batch 4)
     start: '2022'
     end: '2022'
+certifications:
+  - name: Google UX Design Certificate
+    issuer: Coursera
+    year: '2023'
+  - name: FGA DTS Quality Assurance
+    issuer: Kementerian Komunikasi dan Informatika Republik Indonesia
+    year: '2022'
+  - name: Pemrograman Berorientasi Objek - Object Oriented Programming
+    issuer: Badan Nasional Sertifikasi Profesi (BNSP)
+    year: '2022'
+  - name: Pembuatan Game Menggunakan Pemrograman Swift
+    issuer: Politeknik Elektronika Negeri Surabaya
+    year: '2020'
 skills:
   - C#
   - JavaScript
@@ -67,3 +80,7 @@ links:
   - label: WhatsApp
     url: https://wa.me/arlodendi
 ---
+
+Staff at the Directorate of Digital Ecosystem Development, Deputy for Green and Digital Transformation, Nusantara Capital Authority (OIKN).
+
+Graduated in Game Technology from Politeknik Elektronika Negeri Surabaya (PENS), with a strong interest in digital ecosystems, smart city development, and technology-driven solutions.

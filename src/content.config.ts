@@ -41,6 +41,9 @@ const profile = defineCollection({
         }),
       )
       .default([]),
+    certifications: z
+      .array(z.object({ name: z.string(), issuer: z.string(), year: z.string().optional() }))
+      .default([]),
     links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
   }),
 });
