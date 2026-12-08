@@ -31,6 +31,16 @@ const profile = defineCollection({
         }),
       )
       .default([]),
+    training: z
+      .array(
+        z.object({
+          org: z.string(),
+          programme: z.string().optional(),
+          start: z.string().optional(),
+          end: z.string().optional(),
+        }),
+      )
+      .default([]),
     links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
   }),
 });
