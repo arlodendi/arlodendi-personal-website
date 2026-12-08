@@ -106,11 +106,11 @@ const counters = [
       </section>
 
       {education.length > 0 && (
-        <AboutSection heading="Education">
+        <AboutSection heading="Education" class="about-education">
           <ul class="about-cards">
             {education.map(({ school, logo, programme, start, end }) => (
               <li>
-                {logo && <Image class="about-logo" src={logo} alt="" height={96} />}
+                {logo && <Image class="about-logo" src={logo} alt="" height={128} />}
                 <strong>{school}</strong>
                 {programme && <p>{programme}</p>}
                 <small>{period(start, end)}</small>
@@ -195,4 +195,5 @@ const counters = [
 
 <script>
   import '../scripts/about/reveal.js';
+  import '../scripts/about/spotlight.js';
 </script>
