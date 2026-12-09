@@ -1,11 +1,11 @@
 'use client';
 // reacthive/card-pack from 21st.dev. Edited for arlodendi.id: its Tailwind classes are plain CSS (cp-* in
 // src/styles/gift-pack.css); the pack's words come in as props; onDealt replaces the "Open Another Pack" button;
-// each card's face is the caller's own (the gift's card front), in place of the pack's cream face and foil.
+// the cards stay face down (the gift turns its card over up close), so they have no face and no turn here.
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-export type PackCard = { name: string; face: ReactNode; rare?: boolean };
+export type PackCard = { name: string };
 export type Pack = {
   name: string;
   note: string;
@@ -64,11 +64,27 @@ const RAG_LINE = RAG.map((p) => `${p.x.toFixed(2)},${(p.y * 100).toFixed(2)}`).j
 const SILVER =
   'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 18%, rgba(255,255,255,0) 31%, rgba(0,0,0,0.06) 47%, rgba(255,255,255,0.35) 63%, rgba(255,255,255,0) 78%, rgba(0,0,0,0.05) 92%), linear-gradient(180deg, #f1f2f4, #cfd3d9 40%, #eceef1 58%, #b4bac2)';
 
+/** The back: a white-bordered card with the pack's colour inside, scattered with small stars. */
+export function PackBack({ color }: { color: string }) {
+  return (
+    <div className="cp-back-fill" style={{ background: color }}>
+      <div className="cp-back-dots" />
+      <svg viewBox="0 0 100 100" className="cp-back-star">
+        <path
+          d="M50 4 C56 34 66 44 96 50 C66 56 56 66 50 96 C44 66 34 56 4 50 C34 44 44 34 50 4 Z"
+          fill="none"
+          stroke="#fff"
+          strokeWidth="3"
+        />
+      </svg>
+    </div>
+  );
+}
+
 /**
  * A foil pack of cards to open. Tear it along the top, dragging the strip off with your finger, or just click it,
  * and light leaks through the slit; the strip flies, confetti bursts, the cards rise out and the pack drops
- * away. The cards deal into a hand face down, turn over one by one, and the rare one comes last, in holo foil,
- * with its own burst. Every card tilts and shimmers under the pointer.
+ * away. The cards deal into a hand face down. Every card tilts under the pointer.
  */
 export function CardPack({ packs, onDealt, className = '' }: Props) {
   const stage = useRef<HTMLDivElement>(null);
@@ -405,31 +421,6 @@ export function CardPack({ packs, onDealt, className = '' }: Props) {
       }),
     );
     await new Promise((r) => setTimeout(r, d(620)));
-    // Then turned over in a wave, left to right, at one steady pace. The rare card is last in the wave and
-    // doesn't wait: it lifts a little as it turns and bursts as it lands.
-    await Promise.all(
-      cardEls.current.slice(0, n).map((c, i) => {
-        const inner = c!.firstElementChild as HTMLElement;
-        const rare = pack.cards[i].rare;
-        const delay = d(i * 120);
-        if (rare)
-          setTimeout(
-            () => {
-              const cb = c!.getBoundingClientRect();
-              burst(cb.left - sb.left + cb.width / 2, cb.top - sb.top + cb.height * 0.4, 90, 2.2);
-            },
-            delay + d(460),
-          );
-        return inner.animate(
-          [
-            { transform: 'rotateY(180deg)' },
-            { transform: rare ? 'rotateY(0deg) scale(1.08)' : 'rotateY(0deg)', offset: 0.75 },
-            { transform: 'rotateY(0deg)' },
-          ],
-          { duration: d(720), delay, easing: SCENE, fill: 'forwards' },
-        ).finished;
-      }),
-    );
     await dealt;
     setSaid(`You got ${pack.cards.map((c) => c.name).join(', ')}.`);
     setPhase('dealt');
@@ -594,20 +585,8 @@ export function CardPack({ packs, onDealt, className = '' }: Props) {
           data-sealed={phase === 'sealed' ? '' : undefined}
         >
           <div className="cp-card-inner">
-            <div className="cp-face">{c.face}</div>
-            {/* The back: a white-bordered card with the pack's colour inside, scattered with small stars. */}
             <div aria-hidden="true" className="cp-back">
-              <div className="cp-back-fill" style={{ background: pack.color }}>
-                <div className="cp-back-dots" />
-                <svg viewBox="0 0 100 100" className="cp-back-star">
-                  <path
-                    d="M50 4 C56 34 66 44 96 50 C66 56 56 66 50 96 C44 66 34 56 4 50 C34 44 44 34 50 4 Z"
-                    fill="none"
-                    stroke="#fff"
-                    strokeWidth="3"
-                  />
-                </svg>
-              </div>
+              <PackBack color={pack.color} />
             </div>
           </div>
         </div>

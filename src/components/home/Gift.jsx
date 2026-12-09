@@ -1,12 +1,13 @@
 // Gift: any #gift-open button (home hero, About ending) opens a sealed card pack, rolled fresh on every open.
-// Pack, tear, deal and turn: the 21st.dev card pack (./card-pack.tsx). Then the card up close: FlipCard, with a
-// HoloCard portrait on the front and the contact links on the back.
+// The pack tears and deals the card face down (the 21st.dev card pack, ./card-pack.tsx); the card comes up close
+// still face down, then turns over in FlipCard to its front (HoloCard portrait) with a shine behind it. After
+// that it flips between the front and the contact links.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Skeleton } from 'skullet/react';
 import 'skullet/styles.css';
 import FlipCard from '../about/FlipCard.jsx';
 import HoloCard from '../about/HoloCard.jsx';
-import { CardPack } from './card-pack.tsx';
+import { CardPack, PackBack } from './card-pack.tsx';
 import '../../styles/gift-pack.css';
 
 // Gacha rarity, 1 to 6 stars; weight = relative odds, so the top tiers are rare pulls.
@@ -18,7 +19,7 @@ const RARITIES = [
   { label: 'Ultra Rare', weight: 8 },
   { label: 'Irredeemable Special', weight: 4 },
 ];
-const RARE_FROM = 5; // 5 and 6 stars turn over with a lift and their own confetti
+const RARE_FROM = 5; // 5 and 6 stars get the rainbow shine behind the card
 const STATS = ['Aura', 'Rizz', 'Whimsy', 'Delulu'];
 const PORTRAIT = { src: '/assets/img/card.webp', alt: 'Ilustrasi Arlo Dendi di pantai saat senja' };
 // the old pack's pink-to-blue foil (DESIGN.md, "Intro pack")
@@ -26,6 +27,7 @@ const PACK_COLOR = 'linear-gradient(160deg, #ff5b88, #b57bff 45%, #93d6ff)';
 const QUOTE_API = 'https://dummyjson.com/quotes/random'; // free, no key, allows any site to read it
 const SAMPLE_QUOTE = '"Sample quote, about as long as the ones the service sends." — Author'; // sizes the skeleton only
 const GROW_MS = 850; // the pack's card coming from far away up to the viewer
+const TURN_MS = 600; // the reveal flip, until the front is fully round (FlipCard's spring)
 
 const randomInt = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
 
@@ -60,7 +62,6 @@ function useQuote(cardId) {
   return quote;
 }
 
-// The card's front, the same in the pack and up close, so the pack's card can grow into the close-up.
 function CardFront({ card, quote, width }) {
   return (
     <div className="card-face card-front">
@@ -102,22 +103,24 @@ function CardFront({ card, quote, width }) {
 // Keeps a link's press and Enter to the link: FlipCard would take them as a flip.
 const keepToLink = (event) => event.stopPropagation();
 
+// Where an open stands: 'pack' (sealed, tearing, dealing), 'coming' (face down, coming up close), 'turning'
+// (turning over to the front, the shine lighting up) and 'shown' (the viewer can flip it and close).
 export default function Gift({ links }) {
   const [card, setCard] = useState(null); // null: closed
-  const [landed, setLanded] = useState(false);
+  const [stage, setStage] = useState('pack');
   const [flipped, setFlipped] = useState(false);
   const quote = useQuote(card?.id);
   const screen = useRef(null);
   const packCard = useRef(null); // where the pack's card was when the close-up took over
   const open = card !== null;
+  const shown = stage === 'shown';
 
   // Caught on the document: on About the #gift-open button is a React island that may hydrate later.
   useEffect(() => {
     const onClick = (event) => {
       if (!event.target.closest('#gift-open')) return;
       setCard(rollCard());
-      setLanded(false);
-      setFlipped(false);
+      setStage('pack');
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
@@ -136,25 +139,31 @@ export default function Gift({ links }) {
     };
   }, [open]);
 
-  // The card has turned over in the pack: it comes straight up close, with no pause in between.
+  // The card is out of the pack, face down: it comes up close as it is.
   function dealt() {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     packCard.current = reduced
       ? null
       : screen.current.querySelector('.cp-card-inner')?.getBoundingClientRect();
-    setLanded(true);
+    setFlipped(true);
+    setStage('coming');
   }
 
   // The close-up starts where the pack's card is, at its size, and comes toward the viewer (FLIP), before it is
-  // painted: tipped back a little while far away, settling flat as it arrives.
+  // painted: tipped back a little while far away, settling flat as it arrives. Then it turns over.
   useLayoutEffect(() => {
     const from = packCard.current;
-    const card = document.getElementById('card');
-    if (!landed || !from || !card) return;
-    const to = card.getBoundingClientRect();
+    const el = document.getElementById('card');
+    if (stage !== 'coming') return;
+    if (!from || !el) {
+      setStage('turning');
+      return;
+    }
+    const to = el.getBoundingClientRect();
     const dx = from.left + from.width / 2 - (to.left + to.width / 2);
     const dy = from.top + from.height / 2 - (to.top + to.height / 2);
-    card.animate(
+    let live = true;
+    el.animate(
       [
         {
           transform: `translate(${dx}px, ${dy}px) scale(${from.width / to.width}) perspective(1200px) rotateX(14deg)`,
@@ -162,12 +171,26 @@ export default function Gift({ links }) {
         { transform: 'translate(0, 0) scale(1) perspective(1200px) rotateX(0deg)' },
       ],
       { duration: GROW_MS, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
-    );
-  }, [landed]);
+    )
+      .finished.then(() => live && setStage('turning'))
+      .catch(() => {}); // cancelled: the gift was closed on the way
+    return () => {
+      live = false;
+    };
+  }, [stage]);
+
+  // The reveal: the card turns to its front; once round, its back becomes the contacts.
+  useEffect(() => {
+    if (stage !== 'turning') return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setFlipped(false);
+    const timer = setTimeout(() => setStage('shown'), reduced ? 0 : TURN_MS);
+    return () => clearTimeout(timer);
+  }, [stage]);
 
   useEffect(() => {
-    if (landed) document.getElementById('pack-done')?.focus({ preventScroll: true });
-  }, [landed]);
+    if (shown) document.getElementById('pack-done')?.focus({ preventScroll: true });
+  }, [shown]);
 
   function close() {
     setCard(null);
@@ -175,14 +198,13 @@ export default function Gift({ links }) {
   }
 
   const width = Math.min(300, Math.round(window.innerWidth * 0.72));
-  const height = Math.round((width * 88) / 63);
   const packWidth = Math.min(184, Math.round(window.innerWidth * 0.4)); // the pack's own card size, min(11.5rem, 40vw)
 
   return (
     <div
       ref={screen}
       className={`pack-screen${open ? ' is-open' : ''}`}
-      data-landed={landed ? '' : undefined}
+      data-landed={stage === 'pack' ? undefined : ''}
       id="pack-screen"
       role="dialog"
       aria-modal="true"
@@ -205,76 +227,73 @@ export default function Gift({ links }) {
               hint: 'tap to open',
               label: 'Buka pack kartu',
               color: PACK_COLOR,
-              cards: [
-                {
-                  name: card.name,
-                  rare: card.stars >= RARE_FROM,
-                  face: (
-                    <div
-                      className="cp-face-scale"
-                      aria-hidden="true"
-                      style={{
-                        '--front-w': `${width}px`,
-                        '--front-h': `${height}px`,
-                        '--front-scale': packWidth / width,
-                      }}
-                    >
-                      <CardFront card={card} quote={quote} width={width} />
-                    </div>
-                  ),
-                },
-              ],
+              cards: [{ name: card.name }],
             },
           ]}
           onDealt={dealt}
         />
       ) : null}
-      {open && landed ? (
+      {open && stage !== 'pack' ? (
         <>
           <div className="card" id="card" key={card.id}>
+            <div
+              className="card-shine"
+              aria-hidden="true"
+              data-on={stage === 'coming' ? undefined : ''}
+              data-rare={card.stars >= RARE_FROM ? '' : undefined}
+            />
             <FlipCard
               flipped={flipped}
               onFlipChange={setFlipped}
+              disabled={!shown}
               width={width}
-              height={height}
+              height={Math.round((width * 88) / 63)}
               radius={14}
               background="transparent"
               ariaLabel="Tap to flip"
               front={<CardFront card={card} quote={quote} width={width} />}
               back={
-                <div className="card-face card-back">
-                  <span className="brand-mark">✦</span>
-                  <p>Let's connect?</p>
-                  {links.map(({ label, url }) => (
-                    <a
-                      className="cta"
-                      href={url}
-                      key={label}
-                      onPointerDown={keepToLink}
-                      onKeyDown={keepToLink}
-                    >
-                      <span>{label}</span>
-                      <b>↗</b>
-                    </a>
-                  ))}
-                </div>
+                shown ? (
+                  <div className="card-face card-back">
+                    <span className="brand-mark">✦</span>
+                    <p>Let's connect?</p>
+                    {links.map(({ label, url }) => (
+                      <a
+                        className="cta"
+                        href={url}
+                        key={label}
+                        onPointerDown={keepToLink}
+                        onKeyDown={keepToLink}
+                      >
+                        <span>{label}</span>
+                        <b>↗</b>
+                      </a>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="cp-back">
+                    <PackBack color={PACK_COLOR} />
+                  </div>
+                )
               }
             />
           </div>
-          <div className="pack-actions">
-            <button
-              className="pack-flip"
-              id="pack-flip"
-              type="button"
-              onClick={() => setFlipped(!flipped)}
-            >
-              Tap to flip ↻
-            </button>
-            <button className="cta" id="pack-done" type="button" onClick={close}>
-              <span>Close</span>
-              <b>✕</b>
-            </button>
-          </div>
+          {shown ? (
+            <div className="pack-actions">
+              <button
+                className="pack-flip"
+                id="pack-flip"
+                type="button"
+                onClick={() => setFlipped(!flipped)}
+              >
+                Tap to flip ↻
+              </button>
+              <button className="cta" id="pack-done" type="button" onClick={close}>
+                <span>Close</span>
+                <b>✕</b>
+              </button>
+            </div>
+          ) : null}
         </>
       ) : null}
     </div>
