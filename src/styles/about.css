@@ -177,18 +177,17 @@ body:has(.pack-screen.is-open) .about-stage-bg {
   margin: 0;
 }
 .about-counters div {
+  align-items: center; /* each number centred in its cell: no empty strip after the right-hand column */
   display: flex;
   flex-direction: column-reverse; /* number above its label, label read first */
   gap: 8px;
+  text-align: center;
 }
 /* Narrow screens: the bio centred under the centred hero */
 @media (max-width: 899px) {
   .about-intro,
   .about-bio p:not(.about-statement) {
     text-align: center;
-  }
-  .about-counters div {
-    align-items: center;
   }
 }
 .about-counters dt {
