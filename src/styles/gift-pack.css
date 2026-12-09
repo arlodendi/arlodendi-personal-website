@@ -1,4 +1,4 @@
-/* Card-pack gift overlay (src/components/home/Gift.jsx), opened by any #gift-open button. Exists only when JS is on
+/* Card-pack gift overlay (src/components/home/Gift.jsx), opened by the #gift-open button. Exists only when JS is on
    (html.js). The pack itself is @react-cards-opening's; this styles the overlay and the card up close. */
 
 /* animatable angle for the holo frames */
@@ -504,17 +504,18 @@ button.cta {
   top: 0;
 }
 .cp-pack-title {
-  align-items: baseline;
+  align-items: center;
   color: white;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column; /* "Good Luck!" sits under the name, not squeezed beside it */
+  gap: 6px;
   left: 10%;
   position: absolute;
   right: 10%;
   top: 9%;
 }
 .cp-pack-name {
-  font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;

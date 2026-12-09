@@ -1,7 +1,8 @@
 ---
-// The home screen: ASCII portrait, typed greeting, gift button, clock and version.
+// The home screen: ASCII portrait, typed greeting, the button to About, clock and version.
 import SiteNav from '../site/SiteNav.astro';
 import SiteFooter from '../site/SiteFooter.astro';
+import SpecularButton from '../about/SpecularButton.jsx';
 import 'skullet/styles.css';
 import '../../styles/home.css';
 ---
@@ -19,10 +20,16 @@ import '../../styles/home.css';
     </h1>
     <p class="intro">More is coming!</p>
     <div class="cta-actions">
-      <button class="cta gift" id="gift-open" type="button">
-        <span>Claim your gift!</span>
-        <b>✦</b>
-      </button>
+      <SpecularButton
+        client:load
+        href="/about"
+        className="about-link"
+        lineColor="#cfe8ff"
+        baseColor="#1f8bff"
+        textColor="#ffffff"
+      >
+        Who is this Guy?
+      </SpecularButton>
       <noscript>
         <a class="cta" href="https://instagram.com/arlodendi">
           <span>Instagram</span>

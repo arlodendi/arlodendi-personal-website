@@ -1,4 +1,4 @@
-// Home loads and the gift reopens sealed (the old Safari bug); About is linked and loads; Portfolio stays hidden.
+// Home loads and its button goes to About; About's card pack reopens sealed (the old Safari bug); Portfolio stays hidden.
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
@@ -13,15 +13,34 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-test('home page loads and the gift reopens sealed', async ({ page }) => {
+test('home page loads and "Who is this Guy?" goes to About', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
 
   await page.goto('/');
   await expect(page).toHaveTitle('Arlo Dendi');
+  await expect(page.locator('#loader .ld-wave')).toHaveCount(1);
   await expect(page.locator('#loader')).toHaveClass(/done/, { timeout: 10_000 });
   await expect(page.locator('#build')).toHaveText('BUILD abcdef1');
   await expect(page.locator('#clock-time')).toHaveText(/^\d\d:\d\d:\d\d$/);
+  await expect(page.locator('nav, footer').getByRole('link', { name: 'About' })).toHaveCount(0);
+
+  await page.getByRole('link', { name: 'Who is this Guy?' }).click();
+  await expect(page).toHaveURL(/\/about\/?$/);
+  await expect(page.locator('.about-hero h1')).toBeVisible();
+  await expect(page.locator('.about-portfolio')).toHaveCount(1); // the published projects
+  await expect(page.locator('#loader, .portrait-field')).toHaveCount(0);
+
+  expect(errors).toEqual([]);
+});
+
+test("About's Reveal button opens the card pack, which reopens sealed", async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+
+  await page.goto('/about');
+  // Sections stay hidden until they scroll into view (AnimatedContent), so scroll there first, as a visitor would.
+  await page.locator('.about-ending').scrollIntoViewIfNeeded();
 
   const card = page.locator('#card');
   for (let round = 1; round <= 2; round++) {
@@ -39,36 +58,9 @@ test('home page loads and the gift reopens sealed', async ({ page }) => {
       /linkedin\.com/,
     );
 
-    await page.locator('#pack-done').click();
+    await page.locator(round === 1 ? '#pack-done' : '#pack-close').click();
     await expect(page.locator('#pack-screen')).not.toHaveClass(/is-open/);
   }
-
-  expect(errors).toEqual([]);
-});
-
-test('About is linked from the top bar and footer, and its Reveal button opens the card pack', async ({
-  page,
-}) => {
-  const errors = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-
-  for (const area of ['nav', 'footer']) {
-    await page.goto('/');
-    await page.locator(area).getByRole('link', { name: 'About' }).click();
-    await expect(page).toHaveURL(/\/about\/?$/);
-  }
-  await expect(page.locator('.about-hero h1')).toBeVisible();
-  await expect(page.locator('.about-portfolio')).toHaveCount(0); // draft projects never reach the live site
-  await expect(page.locator('nav [aria-current="page"]')).toHaveText('About');
-  await expect(page.locator('#loader, .portrait-field')).toHaveCount(0);
-
-  // the Ending's "Reveal It Now!" opens the home page's card pack. Sections stay hidden until they
-  // scroll into view (AnimatedContent), so scroll there first, as a visitor would.
-  await page.locator('.about-ending').scrollIntoViewIfNeeded();
-  await page.locator('#gift-open').click();
-  await expect(page.locator('#pack-screen')).toHaveClass(/is-open/);
-  await page.locator('#pack-close').click();
-  await expect(page.locator('#pack-screen')).not.toHaveClass(/is-open/);
 
   expect(errors).toEqual([]);
 });

@@ -8,7 +8,13 @@ import SiteNav from '../components/site/SiteNav.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import AboutSection from '../components/about/AboutSection.astro';
 import { RefractedText } from '../components/about/refracted-text';
+import { HeadlineGlass } from '../components/about/HeadlineGlass';
 import Particles from '../components/about/Particles';
+import Prism from '../components/about/Prism';
+import LightRays from '../components/about/LightRays';
+import GridScan from '../components/about/GridScan';
+import Aurora from '../components/about/Aurora';
+import DotField from '../components/about/DotField';
 import GradientText from '../components/about/GradientText';
 import { CountUp } from '../components/about/CountUp';
 import BorderGlow from '../components/about/BorderGlow';
@@ -126,7 +132,9 @@ const counters = [
         <h1>
           <RefractedText client:only="react" text={firstName.toUpperCase()} fontSize="1em" />
         </h1>
-        <p>{headline}</p>
+        <div class="about-headline">
+          <HeadlineGlass client:only="react" text={headline} />
+        </div>
         {photo && (
           <Image
             class="about-photo"
@@ -169,84 +177,119 @@ const counters = [
       </section>
 
       {education.length > 0 && (
-        <AboutSection heading="Education" class="about-education">
-          <GradientText slot="title" client:visible colors={gradient}>
-            My foundations, forged in this place
-          </GradientText>
-          <BorderGlow
-            client:visible
-            backgroundColor="#000000"
-            borderRadius={20}
-            glowRadius={20}
-            glowColor="205 86 58"
-            colors={['#38a3f0', '#a8dcff', '#ffffff']}
-          >
-            <ChromaGrid
+        <div class="about-stage">
+          {/* React Bits LightRays from above, behind the whole section */}
+          <div class="about-stage-bg" aria-hidden="true">
+            <LightRays client:visible raysColor="#a8dcff" rayLength={6} fadeDistance={2.5} />
+          </div>
+          <AboutSection heading="Education" class="about-education">
+            <GradientText slot="title" client:visible colors={gradient}>
+              My foundations, forged in this place
+            </GradientText>
+            <BorderGlow
               client:visible
-              items={schools}
-              columns={4}
-              minCardWidth={140}
-              aspectRatio="3 / 2"
-              cardRadius={14}
-            />
-          </BorderGlow>
-        </AboutSection>
+              backgroundColor="#000000"
+              borderRadius={20}
+              glowRadius={20}
+              glowColor="205 86 58"
+              colors={['#38a3f0', '#a8dcff', '#ffffff']}
+            >
+              <ChromaGrid
+                client:visible
+                items={schools}
+                columns={4}
+                minCardWidth={140}
+                aspectRatio="3 / 2"
+                cardRadius={14}
+              />
+            </BorderGlow>
+          </AboutSection>
+        </div>
       )}
 
       {experience.length > 0 && (
-        <AboutSection heading="Experience" class="about-experience">
-          <GradientText slot="title" client:visible colors={gradient}>
-            Turning ideas into applied solutions in these places
-          </GradientText>
-          <ExperienceMenu client:visible jobs={jobs} />
-        </AboutSection>
+        <div class="about-stage">
+          {/* React Bits DotField behind the whole section, in the site's blues, at half strength */}
+          <div class="about-stage-bg about-dots" aria-hidden="true">
+            <DotField
+              client:visible
+              gradientFrom="#38a3f0"
+              gradientTo="#a8dcff"
+              dotRadius={2}
+              cursorRadius={60}
+              glowRadius={60}
+            />
+          </div>
+          <AboutSection heading="Experience" class="about-experience">
+            <GradientText slot="title" client:visible colors={gradient}>
+              Turning ideas into applied solutions in these places
+            </GradientText>
+            <ExperienceMenu client:visible jobs={jobs} />
+          </AboutSection>
+        </div>
       )}
 
       {projects.length > 0 && (
-        <AboutSection heading="Portfolio" class="about-portfolio">
-          <GradientText slot="title" client:visible colors={gradient}>
-            Another Side Of My Ego is Being Creative
-          </GradientText>
-          <PortfolioSpiral client:visible projects={spiral} />
-        </AboutSection>
+        <div class="about-stage">
+          {/* React Bits Prism behind the whole section, edge to edge */}
+          <div class="about-stage-bg" aria-hidden="true">
+            <Prism client:visible />
+          </div>
+          <AboutSection heading="Portfolio" class="about-portfolio">
+            <GradientText slot="title" client:visible colors={gradient}>
+              Another Side Of My Ego is Being Creative
+            </GradientText>
+            <PortfolioSpiral client:visible projects={spiral} />
+          </AboutSection>
+        </div>
       )}
 
       {capacity.length > 0 && (
-        <AboutSection heading="Training and certifications" class="about-capacity">
-          <GradientText slot="title" client:visible colors={gradient}>
-            Building My Capacity
-          </GradientText>
-          <ul class="about-caps">
-            {capacity.map(({ kind, when, title, by }) => (
-              <li>
-                <BorderGlow
-                  client:visible
-                  className={`about-cap about-cap--${kind.toLowerCase()}`}
-                  backgroundColor="#000000"
-                  borderRadius={20}
-                  glowRadius={20}
-                  {...glow[kind]}
-                >
-                  <span class="about-chip">{kind}</span>
-                  <strong class="about-cap-box">{title}</strong>
-                  {by && <p>{by}</p>}
-                  <small>{when}</small>
-                </BorderGlow>
-              </li>
-            ))}
-          </ul>
-          <div class="about-caps-nav">
-            <button type="button" data-step="-1" aria-label="Scroll left">
-              ←
-            </button>
-            <button type="button" data-step="1" aria-label="Scroll right">
-              →
-            </button>
+        <div class="about-stage">
+          {/* React Bits Aurora behind the whole section, in the site's blues */}
+          <div class="about-stage-bg about-aurora" aria-hidden="true">
+            <Aurora client:visible colorStops={['#1e3a8a', '#38a3f0', '#a8dcff']} />
           </div>
-        </AboutSection>
+          <AboutSection heading="Training and certifications" class="about-capacity">
+            <GradientText slot="title" client:visible colors={gradient}>
+              Building My Capacity
+            </GradientText>
+            <ul class="about-caps">
+              {capacity.map(({ kind, when, title, by }) => (
+                <li>
+                  <BorderGlow
+                    client:visible
+                    className={`about-cap about-cap--${kind.toLowerCase()}`}
+                    backgroundColor="#000000"
+                    borderRadius={20}
+                    glowRadius={20}
+                    {...glow[kind]}
+                  >
+                    <span class="about-chip">{kind}</span>
+                    <strong class="about-cap-box">{title}</strong>
+                    {by && <p>{by}</p>}
+                    <small>{when}</small>
+                  </BorderGlow>
+                </li>
+              ))}
+            </ul>
+            <div class="about-caps-nav">
+              <button type="button" data-step="-1" aria-label="Scroll left">
+                ←
+              </button>
+              <button type="button" data-step="1" aria-label="Scroll right">
+                →
+              </button>
+            </div>
+          </AboutSection>
+        </div>
       )}
 
       <section class="about-ending">
+        {/* React Bits GridScan behind the easter egg (webcam off: no camera, no face-tracking download) */}
+        <div class="about-stage-bg" aria-hidden="true">
+          <GridScan client:visible />
+        </div>
         <AnimatedContent client:visible {...rise}>
           {closing && (
             <p class="about-ending-line">
@@ -255,7 +298,7 @@ const counters = [
               </GradientText>
             </p>
           )}
-          {/* opens the home page's card pack (src/components/home/Gift.jsx listens for #gift-open) */}
+          {/* opens the card pack (src/components/home/Gift.jsx listens for #gift-open) */}
           <ChromaticButton client:visible id="gift-open">
             Reveal It Now!
           </ChromaticButton>

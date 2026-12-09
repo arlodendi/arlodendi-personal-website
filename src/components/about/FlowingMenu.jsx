@@ -635,8 +635,11 @@ function FlowingMenu({
                   {content}
                 </button>
               ) : (
-                // Edited for arlodendi.id: a row that does nothing isn't a button (no empty tab stops)
-                <div className={LINK}>{content}</div>
+                // Edited for arlodendi.id: a row that does nothing isn't a button (no empty tab stops), but a
+                // tap still shows its band on touch screens, where there is no hover
+                <div className={LINK} onPointerDown={handlers.onPointerDown}>
+                  {content}
+                </div>
               )}
               <div
                 className={BAND}

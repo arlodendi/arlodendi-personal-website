@@ -34,10 +34,47 @@
   font-size: clamp(4rem, 12vw, 9rem);
   margin: 0;
 }
-.about-hero p {
+.about-hero .about-headline {
+  align-self: stretch;
   font-size: clamp(1rem, 1.6vw, 1.25rem);
-  margin: clamp(20px, 3vw, 32px) 0 8px;
+  margin: 0 0 8px; /* the glass box has its own room above the text */
   text-align: center;
+}
+/* the headline in liquid glass (HeadlineGlass): the probe only lends its font to the drawing */
+.headline-glass .liquid-glass-logo {
+  height: 6rem; /* just enough for the glass drop, so the text sits close under ARLO */
+  min-height: 0;
+}
+.headline-glass-probe {
+  position: absolute;
+  visibility: hidden;
+}
+/* A section's full-width background (Education LightRays, Experience DotField, Portfolio Prism,
+   Capacity Aurora, Ending GridScan) */
+.about-stage,
+.about-ending {
+  isolation: isolate;
+  position: relative;
+}
+.about-stage-bg {
+  /* spills past the section and fades out top and bottom, so neighbouring backgrounds overlap and melt */
+  inset: -160px calc(-1 * var(--page-pad-x));
+  mask-image: linear-gradient(transparent, #000 240px, #000 calc(100% - 240px), transparent);
+  position: absolute;
+  z-index: -1;
+}
+.about-dots {
+  opacity: 0.5;
+}
+/* the aurora hangs from its top edge: start it at the section's own top (not in the faded spill) and fade it in */
+.about-aurora .aurora-container {
+  height: auto;
+  inset: 160px 0 0;
+  mask-image: linear-gradient(transparent, #000 60px);
+  position: absolute;
+}
+.about-aurora {
+  mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 240px), transparent);
 }
 /* Particles behind the hero and the bio, bleeding to the screen edges */
 .about-hero,
@@ -66,6 +103,11 @@
   order: -1;
   width: auto;
 }
+@media (max-width: 899px) {
+  .about-photo {
+    translate: 12% 0; /* the face sits left of the picture's centre; this puts it mid-screen */
+  }
+}
 @media (min-width: 900px) {
   .about-hero {
     display: grid;
@@ -79,7 +121,7 @@
   .about-hero h1 {
     grid-row: 2;
   }
-  .about-hero p {
+  .about-hero .about-headline {
     grid-row: 3;
   }
   .about-photo {
@@ -209,6 +251,12 @@
   object-fit: contain; /* logos whole, never cropped */
   padding: 14%;
 }
+/* phones and small tablets: always 2 by 2, never 3 and a lonely 1 */
+@media (max-width: 760px) {
+  .about-education .chroma-grid-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .about-education .chroma-title,
 .about-education .chroma-subtitle {
   white-space: normal; /* long school and programme names wrap instead of being cut */
@@ -336,6 +384,11 @@
   display: grid;
   scroll-snap-align: start;
 }
+@media (max-width: 900px) {
+  .about-caps li {
+    scroll-snap-align: center; /* one card at a time, in the middle of the screen */
+  }
+}
 .about-capacity .about-cap {
   --cap-tint: rgb(255 255 255 / 0.45);
   border-color: var(--cap-tint);
@@ -461,11 +514,11 @@
 /* Sections rise in with React Bits AnimatedContent (about.astro, AboutSection). The hero is on screen
    at load, so its headline and portrait rise like ARLO's letters (1.75s, power4.out), just after them. */
 @media (prefers-reduced-motion: no-preference) {
-  .about-hero > p,
+  .about-hero > .about-headline,
   .about-photo {
     animation: hero-rise 1.75s cubic-bezier(0.23, 1, 0.32, 1) backwards;
   }
-  .about-hero > p {
+  .about-hero > .about-headline {
     animation-delay: 0.45s;
   }
   .about-photo {
