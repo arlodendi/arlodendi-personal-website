@@ -17,7 +17,9 @@
 }
 
 /* Every section fills at least one screen, content centred; longer ones (Experience) just grow */
-.about > * {
+/* :where keeps this as weak as a single class, so the Hero and Bio grids below still win */
+.about > :where(:not(.about-span)),
+.about-span > :where(:not(.about-span-bg)) {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -60,6 +62,7 @@
   inset: -160px calc(-1 * var(--page-pad-x));
   mask-image: linear-gradient(transparent, #000 240px, #000 calc(100% - 240px), transparent);
   position: absolute;
+  pointer-events: none; /* it reaches 160px into the section above; taps go through to it (the effects listen on window) */
   z-index: -1;
 }
 /* the card pack covers the whole screen: hidden, the backgrounds stop drawing (they pause off screen) and the
@@ -67,18 +70,22 @@
 body:has(.pack-screen.is-open) .about-stage-bg {
   display: none;
 }
-/* Particles behind the hero and the bio, bleeding to the screen edges */
-.about-hero,
-.about-intro {
+/* Particles behind Hero through Building My Capacity, bleeding to the screen edges */
+.about-span {
   isolation: isolate;
   position: relative;
 }
+.about-span-bg {
+  height: 100svh;
+  margin: 0 calc(-1 * var(--page-pad-x)) -100svh; /* takes no room: the first section starts at the top */
+  position: sticky;
+  top: 0;
+  z-index: -1;
+}
 .about .about-particles {
   /* two classes, so this beats the component's own .particles-container rules */
-  inset: 0 calc(-1 * var(--page-pad-x));
+  inset: 0;
   position: absolute;
-  width: auto;
-  z-index: -1;
 }
 /* Portrait beside the name on wide screens, above it on phones */
 .about-photo {
@@ -94,12 +101,22 @@ body:has(.pack-screen.is-open) .about-stage-bg {
   order: -1;
   width: auto;
 }
-@media (max-width: 899px) {
+.page:has(.about-hero) {
+  overflow-x: clip; /* the photo's faded edge runs off the screen; cut it, so the page never scrolls sideways */
+}
+/* Phones and upright tablets (iPad Pro too): photo on top, centred. Wide landscape screens: beside ARLO. */
+@media (max-width: 899px), (orientation: portrait) {
   .about-photo {
     translate: 12% 0; /* the face sits left of the picture's centre; this puts it mid-screen */
   }
 }
-@media (min-width: 900px) {
+/* upright tablets: the bigger photo needs less of a shift */
+@media (min-width: 600px) and (orientation: portrait) {
+  .about-photo {
+    translate: 6% 0;
+  }
+}
+@media (min-width: 900px) and (orientation: landscape) {
   .about-hero {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -108,6 +125,7 @@ body:has(.pack-screen.is-open) .about-stage-bg {
   }
   .about-hero > :not(.about-photo) {
     grid-column: 1;
+    translate: 4vw 0; /* ARLO and the headline follow the photo off the middle */
   }
   .about-hero h1 {
     grid-row: 2;
@@ -122,6 +140,7 @@ body:has(.pack-screen.is-open) .about-stage-bg {
     margin-bottom: 0;
     max-height: 80svh;
     max-width: 45vw;
+    translate: 15% 0; /* off the middle, its faded right edge running off the screen */
   }
 }
 
@@ -134,7 +153,8 @@ body:has(.pack-screen.is-open) .about-stage-bg {
 }
 @media (min-width: 900px) {
   .about-intro {
-    grid-template-columns: 1.4fr 1fr;
+    align-items: center; /* text and numbers centred against each other */
+    grid-template-columns: 3fr 2fr; /* 60% text, 40% numbers */
   }
 }
 .about-bio {
@@ -163,10 +183,26 @@ body:has(.pack-screen.is-open) .about-stage-bg {
   grid-template-columns: repeat(2, 1fr); /* 2 × 2 on every width */
   margin: 0;
 }
+@media (min-width: 900px) {
+  .about-counters {
+    /* columns hug their numbers and spread to the edges, so the right margin matches the bio's left one */
+    grid-template-columns: repeat(2, auto);
+    justify-content: space-between;
+  }
+}
 .about-counters div {
+  align-items: center; /* each number centred in its cell: no empty strip after the right-hand column */
   display: flex;
   flex-direction: column-reverse; /* number above its label, label read first */
   gap: 8px;
+  text-align: center;
+}
+/* Narrow screens: the bio centred under the centred hero */
+@media (max-width: 899px) {
+  .about-intro,
+  .about-bio p:not(.about-statement) {
+    text-align: center;
+  }
 }
 .about-counters dt {
   -webkit-background-clip: text;
@@ -443,12 +479,20 @@ body:has(.pack-screen.is-open) .about-stage-bg {
   border-radius: var(--card-radius);
   box-shadow: 0 0 60px rgb(56 163 240 / 0.25);
   color: #fff;
-  max-width: min(560px, calc(100vw - 32px));
+  width: min(560px, calc(100vw - 32px)); /* fixed, so the loading skeleton is already full size */
   padding: 24px;
 }
 .about-project::backdrop {
   backdrop-filter: blur(6px);
   background: rgb(0 0 0 / 0.7);
+}
+.about-project-cover {
+  position: relative;
+}
+.about-project-skeleton {
+  border-radius: calc(var(--card-radius) - 8px);
+  inset: 0;
+  position: absolute;
 }
 .about-project img {
   aspect-ratio: 1;

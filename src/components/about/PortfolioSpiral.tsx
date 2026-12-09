@@ -1,6 +1,9 @@
 // Portfolio: React Bits InfiniteSpiral of project covers. A click opens a pop-up with the
-// bigger cover, the name and, when the project has one, its link.
+// bigger cover, the name and, when the project has one, its link. A Skullet skeleton holds the
+// cover's place until it has loaded.
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { SkeletonBox } from 'skullet/react';
+import 'skullet/styles.css';
 import InfiniteSpiral from './InfiniteSpiral';
 import { ChromaticLink } from './ChromaticLink';
 
@@ -9,6 +12,7 @@ type Project = { title: string; thumb: string; image: string; link?: string };
 export function PortfolioSpiral({ projects }: { projects: Project[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState<Project>();
+  const [loaded, setLoaded] = useState<string>(); // the cover that has finished loading
   const items = useMemo(
     () => projects.map(({ title, thumb }) => ({ src: thumb, alt: title })),
     [projects],
@@ -49,7 +53,12 @@ export function PortfolioSpiral({ projects }: { projects: Project[] }) {
             >
               ×
             </button>
-            <img src={open.image} alt="" />
+            <div className="about-project-cover">
+              {loaded !== open.image && (
+                <SkeletonBox className="about-project-skeleton" width="100%" height="100%" />
+              )}
+              <img src={open.image} alt="" onLoad={() => setLoaded(open.image)} />
+            </div>
             <h3>{open.title}</h3>
             {open.link && (
               <ChromaticLink href={open.link} target="_blank" rel="noopener">

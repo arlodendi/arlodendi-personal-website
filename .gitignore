@@ -6,3 +6,6 @@ dist/
 .astro/
 test-results/
 playwright-report/
+
+# macOS folder settings
+.DS_Store
