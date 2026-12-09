@@ -25,14 +25,16 @@
   opacity: 1;
 }
 
-/* loading screen (src/scripts/home/loader.js): a wave over "ARLO/DENDI" filling a text bar, then fades */
+/* loading screen (src/scripts/home/loader.js): a wave beside "ARLO/DENDI" filling a text bar, then fades */
 .loader {
   display: none;
 }
 .js .loader {
-  align-content: center; /* the wave and the bar together in the middle */
+  align-content: center; /* the wave and the bar side by side in the middle */
   align-items: center;
-  gap: 24px;
+  gap: 16px;
+  grid-auto-flow: column;
+  justify-content: center;
   background: var(--obsidian);
   color: var(--paper);
   display: grid;
