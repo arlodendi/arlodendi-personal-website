@@ -104,12 +104,13 @@ body:has(.pack-screen.is-open) .about-stage-bg {
 .page:has(.about-hero) {
   overflow-x: clip; /* the photo's faded edge runs off the screen; cut it, so the page never scrolls sideways */
 }
-@media (max-width: 899px) {
+/* Phones and upright tablets (iPad Pro too): photo on top, centred. Wide landscape screens: beside ARLO. */
+@media (max-width: 899px), (orientation: portrait) {
   .about-photo {
     translate: 12% 0; /* the face sits left of the picture's centre; this puts it mid-screen */
   }
 }
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .about-hero {
     display: grid;
     grid-template-columns: 1fr auto;
