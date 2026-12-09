@@ -366,55 +366,15 @@ button.cta {
   overflow: hidden;
   position: absolute;
 }
-.cp-face-body {
-  color: #151515;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 6%;
+.cp-face {
+  box-shadow: none; /* the gift's card front brings its own */
 }
-.cp-face-head {
-  align-items: baseline;
-  display: flex;
-  font-size: clamp(11px, 1vw, 13px);
-  font-weight: 600;
-  justify-content: space-between;
-}
-.cp-face-no {
-  font-variant-numeric: tabular-nums;
-  opacity: 0.7;
-}
-.cp-face-body img {
-  border-radius: 4% / 3%;
-  flex: 1;
-  margin-top: 5%;
-  min-height: 0;
-  object-fit: cover;
-  width: 100%;
-}
-.cp-face-tier {
-  font-size: clamp(10px, 0.9vw, 12px);
-  font-weight: 500;
-  margin-top: 5%;
-  opacity: 0.7;
-}
-.cp-foil,
-.cp-glare {
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
-}
-.cp-foil {
-  mix-blend-mode: color-dodge;
-  transition: opacity 0.5s;
-}
-.cp-glare {
-  background: radial-gradient(
-    60% 45% at var(--cx, 30%) var(--cy, 25%),
-    rgba(255, 255, 255, 0.8),
-    transparent 70%
-  );
-  mix-blend-mode: soft-light;
+/* the gift's card front, drawn at the close-up's size and scaled down to the pack's card */
+.cp-face-scale {
+  height: var(--front-h);
+  transform: scale(var(--front-scale));
+  transform-origin: top left;
+  width: var(--front-w);
 }
 .cp-back {
   background: #f7f5f1;

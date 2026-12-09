@@ -18,7 +18,7 @@ const RARITIES = [
   { label: 'Ultra Rare', weight: 8 },
   { label: 'Irredeemable Special', weight: 4 },
 ];
-const RARE_FROM = 5; // 5 and 6 stars turn over in the pack's holo foil, with their own confetti
+const RARE_FROM = 5; // 5 and 6 stars turn over with a lift and their own confetti
 const STATS = ['Aura', 'Rizz', 'Whimsy', 'Delulu'];
 const PORTRAIT = { src: '/assets/img/card.webp', alt: 'Ilustrasi Arlo Dendi di pantai saat senja' };
 // the old pack's pink-to-blue foil (DESIGN.md, "Intro pack")
@@ -59,6 +59,45 @@ function useQuote(cardId) {
     };
   }, [cardId]);
   return quote;
+}
+
+// The card's front, the same in the pack and up close, so the pack's card can grow into the close-up.
+function CardFront({ card, quote, width }) {
+  return (
+    <div className="card-face card-front">
+      <div className="card-head">
+        <b>{card.name}</b>
+        <span className="card-type">🌍 Earth-{card.earth}</span>
+      </div>
+      <HoloCard
+        image={PORTRAIT.src}
+        alt={PORTRAIT.alt}
+        width={width}
+        radius={8}
+        tiltMax={0}
+        hoverScale={1}
+        shadow={false}
+        className="card-art"
+      />
+      <div className="card-stats">
+        {STATS.map((name, i) => (
+          <span key={name}>
+            {name} <b>{card.stats[i]}</b>
+          </span>
+        ))}
+      </div>
+      <div className="card-foot">
+        <span>
+          <span aria-hidden="true">{'★'.repeat(card.stars)}</span> {card.rarityLabel}
+        </span>
+        {quote === false ? null : (
+          <Skeleton data={quote} sample={SAMPLE_QUOTE} label="Loading quote">
+            {(text) => <i>{text}</i>}
+          </Skeleton>
+        )}
+      </div>
+    </div>
+  );
 }
 
 // Keeps a link's press and Enter to the link: FlipCard would take them as a flip.
@@ -143,6 +182,8 @@ export default function Gift({ links }) {
   }
 
   const width = Math.min(300, Math.round(window.innerWidth * 0.72));
+  const height = Math.round((width * 88) / 63);
+  const packWidth = Math.min(184, Math.round(window.innerWidth * 0.4)); // the pack's own card size, min(11.5rem, 40vw)
 
   return (
     <div
@@ -154,6 +195,7 @@ export default function Gift({ links }) {
       aria-modal="true"
       aria-label="Claim your gift!"
       inert={!open}
+      style={{ '--card': `${packWidth}px` }}
     >
       <button className="pack-skip" id="pack-close" type="button" onClick={close}>
         Close ✕
@@ -172,11 +214,21 @@ export default function Gift({ links }) {
               color: PACK_COLOR,
               cards: [
                 {
-                  ...PORTRAIT,
                   name: card.name,
-                  no: '★'.repeat(card.stars),
-                  tier: card.rarityLabel,
                   rare: card.stars >= RARE_FROM,
+                  face: (
+                    <div
+                      className="cp-face-scale"
+                      aria-hidden="true"
+                      style={{
+                        '--front-w': `${width}px`,
+                        '--front-h': `${height}px`,
+                        '--front-scale': packWidth / width,
+                      }}
+                    >
+                      <CardFront card={card} quote={quote} width={width} />
+                    </div>
+                  ),
                 },
               ],
             },
@@ -191,45 +243,11 @@ export default function Gift({ links }) {
               flipped={flipped}
               onFlipChange={setFlipped}
               width={width}
-              height={Math.round((width * 88) / 63)}
+              height={height}
               radius={14}
               background="transparent"
               ariaLabel="Tap to flip"
-              front={
-                <div className="card-face card-front">
-                  <div className="card-head">
-                    <b>{card.name}</b>
-                    <span className="card-type">🌍 Earth-{card.earth}</span>
-                  </div>
-                  <HoloCard
-                    image={PORTRAIT.src}
-                    alt={PORTRAIT.alt}
-                    width={width}
-                    radius={8}
-                    tiltMax={0}
-                    hoverScale={1}
-                    shadow={false}
-                    className="card-art"
-                  />
-                  <div className="card-stats">
-                    {STATS.map((name, i) => (
-                      <span key={name}>
-                        {name} <b>{card.stats[i]}</b>
-                      </span>
-                    ))}
-                  </div>
-                  <div className="card-foot">
-                    <span>
-                      <span aria-hidden="true">{'★'.repeat(card.stars)}</span> {card.rarityLabel}
-                    </span>
-                    {quote === false ? null : (
-                      <Skeleton data={quote} sample={SAMPLE_QUOTE} label="Loading quote">
-                        {(text) => <i>{text}</i>}
-                      </Skeleton>
-                    )}
-                  </div>
-                </div>
-              }
+              front={<CardFront card={card} quote={quote} width={width} />}
               back={
                 <div className="card-face card-back">
                   <span className="brand-mark">✦</span>

@@ -1,18 +1,11 @@
 'use client';
 // reacthive/card-pack from 21st.dev. Edited for arlodendi.id: its Tailwind classes are plain CSS (cp-* in
-// src/styles/gift-pack.css); the pack's words come in as props; onDealt replaces the "Open Another Pack" button.
+// src/styles/gift-pack.css); the pack's words come in as props; onDealt replaces the "Open Another Pack" button;
+// each card's face is the caller's own (the gift's card front), in place of the pack's cream face and foil.
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
-export type PackCard = {
-  src: string;
-  alt: string;
-  name: string;
-  no: string;
-  tier: string;
-  rare?: boolean;
-  tone?: string;
-};
+export type PackCard = { name: string; face: ReactNode; rare?: boolean };
 export type Pack = {
   name: string;
   note: string;
@@ -599,42 +592,9 @@ export function CardPack({ packs, onDealt, className = '' }: Props) {
           }}
           className="cp-card"
           data-sealed={phase === 'sealed' ? '' : undefined}
-          onPointerMove={(e) => {
-            const b = e.currentTarget.getBoundingClientRect();
-            e.currentTarget.style.setProperty(
-              '--cx',
-              `${(((e.clientX - b.left) / b.width) * 100).toFixed(1)}%`,
-            );
-            e.currentTarget.style.setProperty(
-              '--cy',
-              `${(((e.clientY - b.top) / b.height) * 100).toFixed(1)}%`,
-            );
-          }}
         >
           <div className="cp-card-inner">
-            <div className="cp-face" style={{ background: c.tone ?? '#f4f1ec' }}>
-              <div className="cp-face-body">
-                <div className="cp-face-head">
-                  <span>{c.name}</span>
-                  <span className="cp-face-no">{c.no}</span>
-                </div>
-                <img src={c.src} alt={c.alt} draggable={false} />
-                <div className="cp-face-tier">{c.tier}</div>
-              </div>
-              {/* The foil: faint on every card, full rainbow on the rare one, sliding with the pointer. */}
-              <div
-                aria-hidden="true"
-                className="cp-foil"
-                style={{
-                  opacity: c.rare ? 0.85 : 0.25,
-                  backgroundImage:
-                    'linear-gradient(115deg, transparent 15%, #ff4fd0 28%, #ffcf4a 38%, #3dffa0 48%, #3dc8ff 58%, #a070ff 70%, transparent 85%)',
-                  backgroundSize: '260% 260%',
-                  backgroundPosition: 'calc(100% - var(--cx, 30%)) calc(100% - var(--cy, 30%))',
-                }}
-              />
-              <div aria-hidden="true" className="cp-glare" />
-            </div>
+            <div className="cp-face">{c.face}</div>
             {/* The back: a white-bordered card with the pack's colour inside, scattered with small stars. */}
             <div aria-hidden="true" className="cp-back">
               <div className="cp-back-fill" style={{ background: pack.color }}>
