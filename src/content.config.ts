@@ -58,8 +58,8 @@ const portfolio = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      summary: z.string(),
-      date: z.coerce.date(),
+      summary: z.string().optional(),
+      date: z.coerce.date(), // newest first; same date keeps the folders' order (01-, 02-…)
       cover: image(),
       tags: z.array(z.string()).default([]),
       link: z.string().url().optional(), // shown in the About pop-up

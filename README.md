@@ -42,7 +42,7 @@ Files are grouped by page area: `site/` holds what every page shares, `home/`, `
 ## Content
 
 - **About**: edit `src/content/profile/about.md`. The frontmatter holds the name, headline, location, experience, education, training, certifications, skills and links (both not shown for now; the card pack carries the contacts), the closing line; the text below it is the bio. A section with nothing in it is left off the page. Its look is described in `ABOUT-DESIGN.md`.
-- **Portfolio** (hidden): add a folder `src/content/portfolio/<project>/` with an `index.md` and its cover image (see `example/`). Entries with `draft: true` are never shown on the live site; in `npm run dev` they fill the About page's portfolio spiral so it can be previewed. Published entries appear in that spiral automatically. An optional `link` (a full URL) adds a link to the project's pop-up.
+- **Portfolio**: add a folder `src/content/portfolio/<nn-project>/` with an `index.md` (title, date, `cover: ./cover.webp`, `draft: false`) and its cover image (see `01-bara/`). It appears in the About page's portfolio spiral, newest date first; on the same date, the folder number sets the order. `draft: true` keeps an entry to `npm run dev`. An optional `link` (a full URL) adds a link to the project's pop-up.
 - **Publishing the portfolio**: rename `src/pages/_portfolio` to `src/pages/portfolio` (Astro skips folders starting with `_`), add a Portfolio link in `src/components/site/SiteNav.astro`, and remove the "Portfolio is not published" test.
 
 ## Run locally

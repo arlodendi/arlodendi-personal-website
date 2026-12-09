@@ -28,7 +28,7 @@ test('home page loads and "Who is this Guy?" goes to About', async ({ page }) =>
   await page.getByRole('link', { name: 'Who is this Guy?' }).click();
   await expect(page).toHaveURL(/\/about\/?$/);
   await expect(page.locator('.about-hero h1')).toBeVisible();
-  await expect(page.locator('.about-portfolio')).toHaveCount(0); // draft projects never reach the live site
+  await expect(page.locator('.about-portfolio')).toHaveCount(1); // the published projects
   await expect(page.locator('#loader, .portrait-field')).toHaveCount(0);
 
   expect(errors).toEqual([]);
