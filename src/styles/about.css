@@ -185,9 +185,9 @@ body:has(.pack-screen.is-open) .about-stage-bg {
 }
 @media (min-width: 900px) {
   .about-counters {
-    /* columns hug their numbers and spread to the edges, so the right margin matches the bio's left one */
+    /* columns hug their numbers and sit together at the right edge, so the right margin matches the bio's left one */
     grid-template-columns: repeat(2, auto);
-    justify-content: space-between;
+    justify-content: end;
   }
 }
 .about-counters div {
