@@ -154,7 +154,8 @@ body:has(.pack-screen.is-open) .about-stage-bg {
 @media (min-width: 900px) {
   .about-intro {
     align-items: center; /* text and numbers centred against each other */
-    grid-template-columns: 3fr 2fr; /* 60% text, 40% numbers */
+    column-gap: clamp(48px, 6vw, 96px); /* the same gap as between the counter columns */
+    grid-template-columns: 1fr auto; /* the numbers take what they need; the bio fills the rest */
   }
 }
 .about-bio {
