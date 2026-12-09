@@ -1,5 +1,7 @@
 ---
 // Loading bar on every visit; only shown when JS runs (html.js). Loads the ASCII portrait when done.
+// The wave is loading-dev's, pure CSS: rendered here with no client JavaScript.
+import { Wave } from 'loading-dev';
 ---
 
 <div
@@ -11,6 +13,7 @@
   aria-valuemax="100"
   aria-valuenow="0"
 >
+  <Wave className="loader-wave" size={40} color="currentColor" />
   <span class="loader-bar">[ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ] 0%</span>
 </div>
 

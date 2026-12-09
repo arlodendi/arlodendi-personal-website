@@ -1,4 +1,4 @@
-// Gift: any #gift-open button (home hero, About ending) opens a sealed card pack, rolled fresh on every open.
+// Gift: the #gift-open button (the About page's "Reveal It Now!") opens a sealed card pack, rolled fresh on every open.
 // The pack tears and deals the card face down (the 21st.dev card pack, ./card-pack.tsx); the card comes up close
 // still face down, then turns over in FlipCard to its front (HoloCard portrait) with a shine behind it. After
 // that it flips between the front and the contact links.

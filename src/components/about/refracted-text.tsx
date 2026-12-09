@@ -311,6 +311,9 @@ export function RefractedText({
     let pointerClientY = 0;
     let pointerDirty = false;
     const movePointer = (event: PointerEvent) => {
+      // Edited for arlodendi.id: a finger never "leaves" the text (the press or scroll ends without a
+      // pointerleave), so on touch the highlight stuck on. Touch doesn't light the text at all.
+      if (event.pointerType === 'touch') return;
       pointerClientX = event.clientX;
       pointerClientY = event.clientY;
       pointerDirty = true;

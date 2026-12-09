@@ -2,15 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
 import Loader from '../components/home/Loader.astro';
-import GiftPack from '../components/home/GiftPack.astro';
 ---
 
 <Base
   title="Arlo Dendi"
   description="Arlo Dendi's personal website. More is coming! Meanwhile, claim your gift."
 >
-  <link slot="head" rel="preload" href="/assets/img/card.webp" as="image" />
   <Hero />
   <Loader />
-  <GiftPack />
 </Base>

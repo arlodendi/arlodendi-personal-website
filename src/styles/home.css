@@ -1,4 +1,4 @@
-/* Home page only: hero frame, ASCII portrait, loader, greeting, gift button and corner notes. */
+/* Home page only: hero frame, ASCII portrait, loader, greeting, the button to About and corner notes. */
 .hero {
   display: flex;
   flex-direction: column;
@@ -25,12 +25,14 @@
   opacity: 1;
 }
 
-/* loading screen (src/scripts/home/loader.js): "ARLO/DENDI" fills a text bar, then fades */
+/* loading screen (src/scripts/home/loader.js): a wave over "ARLO/DENDI" filling a text bar, then fades */
 .loader {
   display: none;
 }
 .js .loader {
+  align-content: center; /* the wave and the bar together in the middle */
   align-items: center;
+  gap: 24px;
   background: var(--obsidian);
   color: var(--paper);
   display: grid;
@@ -113,14 +115,9 @@ h1 {
   gap: 14px;
 }
 
-/* "Claim your gift!": the one red call to action */
-.cta.gift {
-  background: #e5322d;
-  border-color: #e5322d;
-}
-.cta.gift:hover {
-  background: #ff4a3d;
-  border-color: #ff4a3d;
+/* "Who is this Guy?": React Bits SpecularButton, as a link to About */
+.about-link {
+  text-decoration: none;
 }
 
 .side-note {
