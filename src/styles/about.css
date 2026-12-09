@@ -130,7 +130,7 @@ body:has(.pack-screen.is-open) .about-stage-bg {
     margin-bottom: 0;
     max-height: 80svh;
     max-width: 45vw;
-    translate: 20% 0; /* off the middle, its faded right edge running off the screen */
+    translate: 15% 0; /* off the middle, its faded right edge running off the screen */
   }
   .page:has(.about-hero) {
     overflow-x: clip; /* what runs off the screen is cut, so the page never scrolls sideways */
