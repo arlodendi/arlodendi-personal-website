@@ -49,7 +49,8 @@
   position: absolute;
   visibility: hidden;
 }
-/* A section's full-width background (Education LightRays, Portfolio Prism, Ending GridScan) */
+/* A section's full-width background (Education LightRays, Experience DotField, Portfolio Prism,
+   Capacity Aurora, Ending GridScan) */
 .about-stage,
 .about-ending {
   isolation: isolate;
