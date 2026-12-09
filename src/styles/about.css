@@ -146,8 +146,8 @@ body:has(.pack-screen.is-open) .about-stage-bg {
 }
 @media (min-width: 900px) {
   .about-intro {
-    align-items: center; /* text and numbers balanced: equal halves, centred against each other */
-    grid-template-columns: 1fr 1fr;
+    align-items: center; /* text and numbers centred against each other */
+    grid-template-columns: 3fr 2fr; /* 60% text, 40% numbers */
   }
 }
 .about-bio {
@@ -175,6 +175,13 @@ body:has(.pack-screen.is-open) .about-stage-bg {
   gap: 32px;
   grid-template-columns: repeat(2, 1fr); /* 2 × 2 on every width */
   margin: 0;
+}
+@media (min-width: 900px) {
+  .about-counters {
+    /* columns hug their numbers and spread to the edges, so the right margin matches the bio's left one */
+    grid-template-columns: repeat(2, auto);
+    justify-content: space-between;
+  }
 }
 .about-counters div {
   align-items: center; /* each number centred in its cell: no empty strip after the right-hand column */
