@@ -27,13 +27,17 @@ test('home page loads and the gift reopens sealed', async ({ page }) => {
   for (let round = 1; round <= 2; round++) {
     await page.locator('#gift-open').click();
     await expect(page.locator('#pack-screen')).toHaveClass(/is-open/);
-    await expect(card).not.toHaveClass(/landed/); // sealed, card not out yet
-    await expect(card).toHaveCSS('opacity', '0');
+    await expect(card).toBeHidden(); // sealed, card not out yet
     await expect(page.locator('#pack-screen')).toHaveCSS('opacity', '1'); // fade-in done; a person can't tap sooner
 
-    await page.locator('#pack').click({ force: true }); // the pack bobs, so it is never "stable"
-    await expect(card).toHaveClass(/landed/, { timeout: 5_000 });
-    await expect(card.locator('[data-roll="quote"]')).toHaveText('"Test quote." — Tester');
+    await page.getByRole('button', { name: 'Buka pack kartu' }).click({ force: true }); // the pack floats
+    await expect(card).toBeVisible({ timeout: 8_000 }); // tear, deal and turn play out first
+    await expect(card.locator('.card-foot i')).toHaveText('"Test quote." — Tester');
+    await page.locator('#pack-flip').click(); // the back's links are hidden until the card is turned
+    await expect(card.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute(
+      'href',
+      /linkedin\.com/,
+    );
 
     await page.locator('#pack-done').click();
     await expect(page.locator('#pack-screen')).not.toHaveClass(/is-open/);

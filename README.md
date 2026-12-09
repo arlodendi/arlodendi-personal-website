@@ -14,7 +14,7 @@ This repository holds the teaser page shown while the full site is being built.
 
 ## Stack
 
-[Astro](https://astro.build) building a static site in `dist/`, no server. Every page is plain HTML, CSS and vanilla JavaScript. Loading states use [Skullet](https://www.npmjs.com/package/skullet) (pre-1.0, pinned; upgrade on purpose).
+[Astro](https://astro.build) building a static site in `dist/`, no server. Every page is HTML and CSS with vanilla JavaScript, plus React islands for the About sections and the card pack. Loading states use [Skullet](https://www.npmjs.com/package/skullet) (pre-1.0, pinned; upgrade on purpose).
 
 Files are grouped by page area: `site/` holds what every page shares, `home/`, `about/` and `portfolio/` what only that page uses.
 
@@ -23,14 +23,14 @@ Files are grouped by page area: `site/` holds what every page shares, `home/`, `
 | `src/pages/` | `index.astro` (home), `about.astro`; `_portfolio/` is hidden (see below) |
 | `src/layouts/Base.astro` | `<head>`: meta, social tags, fonts, base styles |
 | `src/components/site/` | `SiteNav` and `SiteFooter`, on every page |
-| `src/components/home/` | `Hero`, `Loader` and `GiftPack` |
-| `src/components/about/` | `AboutSection`, `PortfolioSpiral` (React Bits InfiniteSpiral with a project pop-up; edited so cards can open it), `refracted-*` (ReactDrops Refracted Text, the hero name), `Particles` (React Bits, the hero and bio background), `AnimatedContent` (React Bits, sections rising in on scroll), `GradualBlur` (React Bits, the window's top and bottom edges), `ChromaGrid` (React Bits, the Education logo cards), `BorderGlow` (React Bits, the Education frame and the Building My Capacity cards), `FlowingMenu` (React Bits, the Experience rows via `ExperienceMenu`, with a Skullet skeleton as the company-logo placeholder in the hover band; edited so rows without a link are not buttons), `GradientText` (React Bits, the bio statement and, via `CountUp`, the count-up numbers) and `chromatic-*` + `ChromaticLink` (ReactDrops Chromatic Button: the Ending's "Reveal It Now!", which opens the home page's card pack, and as a link in the portfolio pop-up; `chromatic-surface.tsx` edited to light up on link hover); React islands, About only, installed via `components.json` |
+| `src/components/home/` | `Hero`, `Loader` and `GiftPack` (wraps `Gift.jsx`, a React island on both pages: the pack and its opening are `card-pack.tsx`, reacthive/card-pack from 21st.dev with its Tailwind classes rewritten as plain CSS in `gift-pack.css`, the card up close is React Bits `FlipCard` with a `HoloCard` portrait) |
+| `src/components/about/` | `AboutSection`, `PortfolioSpiral` (React Bits InfiniteSpiral with a project pop-up; edited so cards can open it), `refracted-*` (ReactDrops Refracted Text, the hero name), `Particles` (React Bits, the hero and bio background), `AnimatedContent` (React Bits, sections rising in on scroll), `GradualBlur` (React Bits, the window's top and bottom edges), `ChromaGrid` (React Bits, the Education logo cards), `BorderGlow` (React Bits, the Education frame and the Building My Capacity cards), `FlowingMenu` (React Bits, the Experience rows via `ExperienceMenu`, with a Skullet skeleton as the company-logo placeholder in the hover band; edited so rows without a link are not buttons), `GradientText` (React Bits, the bio statement and, via `CountUp`, the count-up numbers) and `chromatic-*` + `ChromaticLink` (ReactDrops Chromatic Button: the Ending's "Reveal It Now!", which opens the home page's card pack, and as a link in the portfolio pop-up; `chromatic-surface.tsx` edited to light up on link hover); React islands, installed via `components.json`. `FlipCard` and `HoloCard` (React Bits) are used by the card pack |
 | `src/components/portfolio/` | `ProjectCard` |
 | `src/content/` | Page content as Markdown: `profile/about.md` and `portfolio/<project>/` |
 | `src/content.config.ts` | Schemas for the content files; a missing or mistyped field fails the build |
 | `src/styles/base.css` | Colours, fonts, nav, footer and buttons shared by every page |
 | `src/styles/home.css`, `gift-pack.css`, `about.css`, `portfolio.css` | One stylesheet per page area |
-| `src/scripts/home/` | Loading bar, typed greeting, ASCII portrait, card pack, clock and version |
+| `src/scripts/home/` | Loading bar, typed greeting, ASCII portrait, clock and version |
 | `src/scripts/about/` | The Building My Capacity scroll buttons |
 | `src/vendor/asciify-engine-4.34.1/` | Vendored ASCII rendering engine (see its `LICENSE`) |
 | `public/assets/fonts/` | Obel Mono, self-hosted (SIL Open Font License, see `OFL.txt`) |
