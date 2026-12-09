@@ -26,7 +26,7 @@ experience:
     start: '2021'
     end: '2023'
   - role: Sound Engineer
-    org: miraimimpi
+    org: Miraimimpi
     start: '2021'
     end: '2021'
   - role: Audio Engineer
