@@ -510,6 +510,16 @@ function FlowingMenu({
     return () => cancelAnimationFrame(loop.raf);
   }, []);
 
+  // Edited for arlodendi.id: on touch screens a tap anywhere outside the list closes the open band
+  useEffect(() => {
+    const onDown = (event) => {
+      if (event.pointerType !== 'touch' || band.current.index < 0) return;
+      if (!listRef.current?.contains(event.target)) releaseRef.current('bottom');
+    };
+    document.addEventListener('pointerdown', onDown);
+    return () => document.removeEventListener('pointerdown', onDown);
+  }, []);
+
   const onPointerMove = (event) => {
     if (event.pointerType === 'touch') return;
     stopIntro();
@@ -544,7 +554,9 @@ function FlowingMenu({
     onPointerDown: (event) => {
       if (event.pointerType !== 'touch') return;
       stopIntro();
-      goTo(index, halfOf(event.clientY, index));
+      // Edited for arlodendi.id: a second tap on the open row closes its band (touch has no hover to leave)
+      if (band.current.index === index) release(halfOf(event.clientY, index));
+      else goTo(index, halfOf(event.clientY, index));
     },
     onFocus: (event) => {
       if (!event.currentTarget.matches(':focus-visible')) return;
