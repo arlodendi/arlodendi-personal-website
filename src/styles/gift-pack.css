@@ -290,7 +290,6 @@ button.cta {
 .pack-screen #card,
 .pack-screen .pack-actions {
   position: relative;
-  transform-origin: top left; /* the grow-in from the pack's card is measured from the top-left corner */
   z-index: 35;
 }
 .pack-screen[data-landed] .cp-card {

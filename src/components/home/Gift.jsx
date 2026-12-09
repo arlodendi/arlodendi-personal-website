@@ -25,8 +25,7 @@ const PORTRAIT = { src: '/assets/img/card.webp', alt: 'Ilustrasi Arlo Dendi di p
 const PACK_COLOR = 'linear-gradient(160deg, #ff5b88, #b57bff 45%, #93d6ff)';
 const QUOTE_API = 'https://dummyjson.com/quotes/random'; // free, no key, allows any site to read it
 const SAMPLE_QUOTE = '"Sample quote, about as long as the ones the service sends." — Author'; // sizes the skeleton only
-const SHOW_MS = 900; // the turned card is shown in the pack for a moment before it comes up close
-const GROW_MS = 650; // the pack's card growing into the close-up
+const GROW_MS = 850; // the pack's card coming from far away up to the viewer
 
 const randomInt = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
 
@@ -105,7 +104,6 @@ const keepToLink = (event) => event.stopPropagation();
 
 export default function Gift({ links }) {
   const [card, setCard] = useState(null); // null: closed
-  const [dealt, setDealt] = useState(false);
   const [landed, setLanded] = useState(false);
   const [flipped, setFlipped] = useState(false);
   const quote = useQuote(card?.id);
@@ -118,7 +116,6 @@ export default function Gift({ links }) {
     const onClick = (event) => {
       if (!event.target.closest('#gift-open')) return;
       setCard(rollCard());
-      setDealt(false);
       setLanded(false);
       setFlipped(false);
     };
@@ -139,35 +136,32 @@ export default function Gift({ links }) {
     };
   }, [open]);
 
-  useEffect(() => {
-    if (!dealt) return;
+  // The card has turned over in the pack: it comes straight up close, with no pause in between.
+  function dealt() {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const timer = setTimeout(
-      () => {
-        packCard.current = reduced
-          ? null
-          : screen.current.querySelector('.cp-card-inner')?.getBoundingClientRect();
-        setLanded(true);
-      },
-      reduced ? 0 : SHOW_MS,
-    );
-    return () => clearTimeout(timer);
-  }, [dealt]);
+    packCard.current = reduced
+      ? null
+      : screen.current.querySelector('.cp-card-inner')?.getBoundingClientRect();
+    setLanded(true);
+  }
 
-  // The close-up starts where the pack's card is, at its size, and grows into place (FLIP), before it is painted.
+  // The close-up starts where the pack's card is, at its size, and comes toward the viewer (FLIP), before it is
+  // painted: tipped back a little while far away, settling flat as it arrives.
   useLayoutEffect(() => {
     const from = packCard.current;
     const card = document.getElementById('card');
     if (!landed || !from || !card) return;
     const to = card.getBoundingClientRect();
+    const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+    const dy = from.top + from.height / 2 - (to.top + to.height / 2);
     card.animate(
       [
         {
-          transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})`,
+          transform: `translate(${dx}px, ${dy}px) scale(${from.width / to.width}) perspective(1200px) rotateX(14deg)`,
         },
-        { transform: 'none' },
+        { transform: 'translate(0, 0) scale(1) perspective(1200px) rotateX(0deg)' },
       ],
-      { duration: GROW_MS, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+      { duration: GROW_MS, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
     );
   }, [landed]);
 
@@ -177,7 +171,6 @@ export default function Gift({ links }) {
 
   function close() {
     setCard(null);
-    setDealt(false);
     document.getElementById('gift-open')?.focus({ preventScroll: true });
   }
 
@@ -233,7 +226,7 @@ export default function Gift({ links }) {
               ],
             },
           ]}
-          onDealt={() => setDealt(true)}
+          onDealt={dealt}
         />
       ) : null}
       {open && landed ? (
