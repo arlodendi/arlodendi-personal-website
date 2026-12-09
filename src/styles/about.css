@@ -57,9 +57,24 @@
   position: relative;
 }
 .about-stage-bg {
-  inset: 0 calc(-1 * var(--page-pad-x));
+  /* spills past the section and fades out top and bottom, so neighbouring backgrounds overlap and melt */
+  inset: -160px calc(-1 * var(--page-pad-x));
+  mask-image: linear-gradient(transparent, #000 240px, #000 calc(100% - 240px), transparent);
   position: absolute;
   z-index: -1;
+}
+.about-dots {
+  opacity: 0.5;
+}
+/* the aurora hangs from its top edge: start it at the section's own top (not in the faded spill) and fade it in */
+.about-aurora .aurora-container {
+  height: auto;
+  inset: 160px 0 0;
+  mask-image: linear-gradient(transparent, #000 60px);
+  position: absolute;
+}
+.about-aurora {
+  mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 240px), transparent);
 }
 /* Particles behind the hero and the bio, bleeding to the screen edges */
 .about-hero,

@@ -209,9 +209,16 @@ const counters = [
 
       {experience.length > 0 && (
         <div class="about-stage">
-          {/* React Bits DotField behind the whole section, in the site's blues */}
-          <div class="about-stage-bg" aria-hidden="true">
-            <DotField client:visible gradientFrom="#38a3f0" gradientTo="#a8dcff" />
+          {/* React Bits DotField behind the whole section, in the site's blues, at half strength */}
+          <div class="about-stage-bg about-dots" aria-hidden="true">
+            <DotField
+              client:visible
+              gradientFrom="#38a3f0"
+              gradientTo="#a8dcff"
+              dotRadius={2}
+              cursorRadius={60}
+              glowRadius={60}
+            />
           </div>
           <AboutSection heading="Experience" class="about-experience">
             <GradientText slot="title" client:visible colors={gradient}>
@@ -240,7 +247,7 @@ const counters = [
       {capacity.length > 0 && (
         <div class="about-stage">
           {/* React Bits Aurora behind the whole section, in the site's blues */}
-          <div class="about-stage-bg" aria-hidden="true">
+          <div class="about-stage-bg about-aurora" aria-hidden="true">
             <Aurora client:visible colorStops={['#1e3a8a', '#38a3f0', '#a8dcff']} />
           </div>
           <AboutSection heading="Training and certifications" class="about-capacity">
