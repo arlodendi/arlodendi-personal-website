@@ -18,7 +18,7 @@ test('home page loads and "Who is this Guy?" goes to About', async ({ page }) =>
   page.on('pageerror', (error) => errors.push(error.message));
 
   await page.goto('/');
-  await expect(page).toHaveTitle('Arlo Dendi');
+  await expect(page).toHaveTitle('ARLO/DENDI');
   await expect(page.locator('#loader .ld-wave')).toHaveCount(1);
   await expect(page.locator('#loader')).toHaveClass(/done/, { timeout: 10_000 });
   await expect(page.locator('#build')).toHaveText('BUILD abcdef1');
