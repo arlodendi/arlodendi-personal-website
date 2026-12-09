@@ -74,6 +74,9 @@ function CardFront({ card, quote, width }) {
         alt={PORTRAIT.alt}
         width={width}
         radius={8}
+        preset="swirl"
+        intensity={0.45}
+        edgeSparkle={0.6}
         tiltMax={0}
         hoverScale={1}
         shadow={false}
