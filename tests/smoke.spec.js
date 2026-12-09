@@ -34,35 +34,41 @@ test('home page loads and "Who is this Guy?" goes to About', async ({ page }) =>
   expect(errors).toEqual([]);
 });
 
-test("About's Reveal button opens the card pack, which reopens sealed", async ({ page }) => {
-  const errors = [];
-  page.on('pageerror', (error) => errors.push(error.message));
+test.describe(() => {
+  // GitHub's runner has no graphics card, so About's WebGL animations crawl there and the pack never
+  // finishes in time. With reduced motion (which the site supports) this checks the flow, not the frame rate.
+  test.use({ reducedMotion: 'reduce' });
 
-  await page.goto('/about');
-  // Sections stay hidden until they scroll into view (AnimatedContent), so scroll there first, as a visitor would.
-  await page.locator('.about-ending').scrollIntoViewIfNeeded();
+  test("About's Reveal button opens the card pack, which reopens sealed", async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
 
-  const card = page.locator('#card');
-  for (let round = 1; round <= 2; round++) {
-    await page.locator('#gift-open').click();
-    await expect(page.locator('#pack-screen')).toHaveClass(/is-open/);
-    await expect(card).toBeHidden(); // sealed, card not out yet
-    await expect(page.locator('#pack-screen')).toHaveCSS('opacity', '1'); // fade-in done; a person can't tap sooner
+    await page.goto('/about');
+    // Sections stay hidden until they scroll into view (AnimatedContent), so scroll there first, as a visitor would.
+    await page.locator('.about-ending').scrollIntoViewIfNeeded();
 
-    await page.getByRole('button', { name: 'Buka pack kartu' }).click({ force: true }); // the pack floats
-    await expect(card).toBeVisible({ timeout: 8_000 }); // tear, deal and turn play out first
-    await expect(card.locator('.card-foot i')).toHaveText('"Test quote." — Tester');
-    await page.locator('#pack-flip').click(); // the back's links are hidden until the card is turned
-    await expect(card.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute(
-      'href',
-      /linkedin\.com/,
-    );
+    const card = page.locator('#card');
+    for (let round = 1; round <= 2; round++) {
+      await page.locator('#gift-open').click();
+      await expect(page.locator('#pack-screen')).toHaveClass(/is-open/);
+      await expect(card).toBeHidden(); // sealed, card not out yet
+      await expect(page.locator('#pack-screen')).toHaveCSS('opacity', '1'); // fade-in done; a person can't tap sooner
 
-    await page.locator(round === 1 ? '#pack-done' : '#pack-close').click();
-    await expect(page.locator('#pack-screen')).not.toHaveClass(/is-open/);
-  }
+      await page.getByRole('button', { name: 'Buka pack kartu' }).click({ force: true }); // the pack floats
+      await expect(card).toBeVisible({ timeout: 8_000 }); // tear, deal and turn play out first
+      await expect(card.locator('.card-foot i')).toHaveText('"Test quote." — Tester');
+      await page.locator('#pack-flip').click(); // the back's links are hidden until the card is turned
+      await expect(card.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute(
+        'href',
+        /linkedin\.com/,
+      );
 
-  expect(errors).toEqual([]);
+      await page.locator(round === 1 ? '#pack-done' : '#pack-close').click();
+      await expect(page.locator('#pack-screen')).not.toHaveClass(/is-open/);
+    }
+
+    expect(errors).toEqual([]);
+  });
 });
 
 test('Portfolio is not published', async ({ page }) => {
