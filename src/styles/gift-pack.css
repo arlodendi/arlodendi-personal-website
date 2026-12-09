@@ -504,7 +504,7 @@ button.cta {
   top: 0;
 }
 .cp-pack-title {
-  align-items: flex-start;
+  align-items: center;
   color: white;
   display: flex;
   flex-direction: column; /* "Good Luck!" sits under the name, not squeezed beside it */

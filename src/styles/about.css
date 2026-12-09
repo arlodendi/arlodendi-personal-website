@@ -34,10 +34,20 @@
   font-size: clamp(4rem, 12vw, 9rem);
   margin: 0;
 }
-.about-hero p {
+.about-hero .about-headline {
+  align-self: stretch;
   font-size: clamp(1rem, 1.6vw, 1.25rem);
   margin: clamp(20px, 3vw, 32px) 0 8px;
   text-align: center;
+}
+/* the headline in liquid glass (HeadlineGlass): the probe only lends its font to the drawing */
+.headline-glass .liquid-glass-logo {
+  height: clamp(7rem, 14vw, 10rem);
+  min-height: 0;
+}
+.headline-glass-probe {
+  position: absolute;
+  visibility: hidden;
 }
 /* Particles behind the hero and the bio, bleeding to the screen edges */
 .about-hero,
@@ -66,6 +76,11 @@
   order: -1;
   width: auto;
 }
+@media (max-width: 899px) {
+  .about-photo {
+    translate: 12% 0; /* the face sits left of the picture's centre; this puts it mid-screen */
+  }
+}
 @media (min-width: 900px) {
   .about-hero {
     display: grid;
@@ -79,7 +94,7 @@
   .about-hero h1 {
     grid-row: 2;
   }
-  .about-hero p {
+  .about-hero .about-headline {
     grid-row: 3;
   }
   .about-photo {
@@ -472,11 +487,11 @@
 /* Sections rise in with React Bits AnimatedContent (about.astro, AboutSection). The hero is on screen
    at load, so its headline and portrait rise like ARLO's letters (1.75s, power4.out), just after them. */
 @media (prefers-reduced-motion: no-preference) {
-  .about-hero > p,
+  .about-hero > .about-headline,
   .about-photo {
     animation: hero-rise 1.75s cubic-bezier(0.23, 1, 0.32, 1) backwards;
   }
-  .about-hero > p {
+  .about-hero > .about-headline {
     animation-delay: 0.45s;
   }
   .about-photo {

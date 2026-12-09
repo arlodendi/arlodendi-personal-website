@@ -8,6 +8,7 @@ import SiteNav from '../components/site/SiteNav.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import AboutSection from '../components/about/AboutSection.astro';
 import { RefractedText } from '../components/about/refracted-text';
+import { HeadlineGlass } from '../components/about/HeadlineGlass';
 import Particles from '../components/about/Particles';
 import GradientText from '../components/about/GradientText';
 import { CountUp } from '../components/about/CountUp';
@@ -126,7 +127,9 @@ const counters = [
         <h1>
           <RefractedText client:only="react" text={firstName.toUpperCase()} fontSize="1em" />
         </h1>
-        <p>{headline}</p>
+        <div class="about-headline">
+          <HeadlineGlass client:only="react" text={headline} />
+        </div>
         {photo && (
           <Image
             class="about-photo"
