@@ -562,6 +562,11 @@ body:has(.pack-screen.is-open) .about-stage-bg {
   margin-inline: auto;
   width: fit-content; /* a block in this section; sized to its label, not the page */
 }
+/* the label inverts the moving fill behind it, so its colour follows the fill and always stands apart from it */
+.about-ending .chromatic-button-content {
+  color: #fff;
+  mix-blend-mode: difference;
+}
 
 /* Sections rise in with React Bits AnimatedContent (about.astro, AboutSection). The hero is on screen
    at load, so its headline and portrait rise like ARLO's letters (1.75s, power4.out), just after them. */
