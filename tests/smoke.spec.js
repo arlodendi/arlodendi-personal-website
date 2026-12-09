@@ -27,7 +27,7 @@ test('home page loads and the gift reopens sealed', async ({ page }) => {
   for (let round = 1; round <= 2; round++) {
     await page.locator('#gift-open').click();
     await expect(page.locator('#pack-screen')).toHaveClass(/is-open/);
-    await expect(card).toHaveCount(0); // sealed, card not out yet
+    await expect(card).toBeHidden(); // sealed, card not out yet
     await expect(page.locator('#pack-screen')).toHaveCSS('opacity', '1'); // fade-in done; a person can't tap sooner
 
     await page.getByRole('button', { name: 'Buka pack kartu' }).click({ force: true }); // the pack floats

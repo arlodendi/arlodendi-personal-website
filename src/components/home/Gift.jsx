@@ -26,7 +26,7 @@ const PORTRAIT = { src: '/assets/img/card.webp', alt: 'Ilustrasi Arlo Dendi di p
 const PACK_COLOR = 'linear-gradient(160deg, #ff5b88, #b57bff 45%, #93d6ff)';
 const QUOTE_API = 'https://dummyjson.com/quotes/random'; // free, no key, allows any site to read it
 const SAMPLE_QUOTE = '"Sample quote, about as long as the ones the service sends." — Author'; // sizes the skeleton only
-const GROW_MS = 850; // the pack's card coming from far away up to the viewer
+const GROW_MS = 1100; // the pack's card coming from far away up to the viewer
 const TURN_MS = 600; // the reveal flip, until the front is fully round (FlipCard's spring)
 
 const randomInt = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
@@ -121,6 +121,7 @@ export default function Gift({ links }) {
       if (!event.target.closest('#gift-open')) return;
       setCard(rollCard());
       setStage('pack');
+      setFlipped(true); // the close-up starts face down, like the pack's card
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
@@ -145,7 +146,6 @@ export default function Gift({ links }) {
     packCard.current = reduced
       ? null
       : screen.current.querySelector('.cp-card-inner')?.getBoundingClientRect();
-    setFlipped(true);
     setStage('coming');
   }
 
@@ -170,7 +170,7 @@ export default function Gift({ links }) {
         },
         { transform: 'translate(0, 0) scale(1) perspective(1200px) rotateX(0deg)' },
       ],
-      { duration: GROW_MS, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+      { duration: GROW_MS, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' },
     )
       .finished.then(() => live && setStage('turning'))
       .catch(() => {}); // cancelled: the gift was closed on the way
@@ -233,13 +233,14 @@ export default function Gift({ links }) {
           onDealt={dealt}
         />
       ) : null}
-      {open && stage !== 'pack' ? (
+      {/* mounted with the pack, hidden until the card is dealt, so the grow doesn't start with a heavy first render */}
+      {open ? (
         <>
           <div className="card" id="card" key={card.id}>
             <div
               className="card-shine"
               aria-hidden="true"
-              data-on={stage === 'coming' ? undefined : ''}
+              data-on={shown ? '' : undefined}
               data-rare={card.stars >= RARE_FROM ? '' : undefined}
             />
             <FlipCard
@@ -278,22 +279,20 @@ export default function Gift({ links }) {
               }
             />
           </div>
-          {shown ? (
-            <div className="pack-actions">
-              <button
-                className="pack-flip"
-                id="pack-flip"
-                type="button"
-                onClick={() => setFlipped(!flipped)}
-              >
-                Tap to flip ↻
-              </button>
-              <button className="cta" id="pack-done" type="button" onClick={close}>
-                <span>Close</span>
-                <b>✕</b>
-              </button>
-            </div>
-          ) : null}
+          <div className="pack-actions" data-on={shown ? '' : undefined} inert={!shown}>
+            <button
+              className="pack-flip"
+              id="pack-flip"
+              type="button"
+              onClick={() => setFlipped(!flipped)}
+            >
+              Tap to flip ↻
+            </button>
+            <button className="cta" id="pack-done" type="button" onClick={close}>
+              <span>Close</span>
+              <b>✕</b>
+            </button>
+          </div>
         </>
       ) : null}
     </div>

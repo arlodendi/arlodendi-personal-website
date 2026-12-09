@@ -204,7 +204,14 @@
   align-items: center;
   display: flex;
   gap: 14px;
-  animation: fade-in 0.4s;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+}
+/* laid out from the start, so the card doesn't shift up when they appear after the reveal */
+.pack-actions:not([data-on]) {
+  opacity: 0;
+  visibility: hidden;
 }
 .pack-flip {
   background: none;
@@ -252,11 +259,6 @@ button.cta {
   transform: translateY(-3px);
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
 @keyframes holo-spin {
   to {
     --holo-angle: 360deg;
@@ -277,9 +279,11 @@ button.cta {
 
 @media (prefers-reduced-motion: reduce) {
   .card-shine,
-  .card-face,
-  .pack-actions {
+  .card-face {
     animation: none;
+  }
+  .pack-actions {
+    transition: none;
   }
   .js main,
   .js .pack-screen {
@@ -293,8 +297,12 @@ button.cta {
   position: relative;
   z-index: 35;
 }
-.pack-screen[data-landed] .cp-card {
-  visibility: hidden;
+.pack-screen[data-landed] .cp-card,
+.pack-screen:not([data-landed]) #card {
+  visibility: hidden; /* the close-up is laid out (and its portrait loaded) while the pack opens */
+}
+.pack-screen .flip-card[data-disabled] {
+  opacity: 1; /* FlipCard dims a disabled card; this one is only disabled while it reveals itself */
 }
 /* up close, the pack's card back sits in FlipCard's back face, which turns it already */
 .pack-screen #card .cp-back {
