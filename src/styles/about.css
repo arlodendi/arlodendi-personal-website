@@ -115,6 +115,7 @@ body:has(.pack-screen.is-open) .about-stage-bg {
   }
   .about-hero > :not(.about-photo) {
     grid-column: 1;
+    translate: 4vw 0; /* ARLO and the headline follow the photo off the middle */
   }
   .about-hero h1 {
     grid-row: 2;
@@ -129,7 +130,10 @@ body:has(.pack-screen.is-open) .about-stage-bg {
     margin-bottom: 0;
     max-height: 80svh;
     max-width: 45vw;
-    translate: min(12%, var(--page-pad-x)) 0; /* off the middle into the right margin, never past the screen edge */
+    translate: 20% 0; /* off the middle, its faded right edge running off the screen */
+  }
+  .page:has(.about-hero) {
+    overflow-x: clip; /* what runs off the screen is cut, so the page never scrolls sideways */
   }
 }
 
