@@ -37,12 +37,12 @@
 .about-hero .about-headline {
   align-self: stretch;
   font-size: clamp(1rem, 1.6vw, 1.25rem);
-  margin: clamp(20px, 3vw, 32px) 0 8px;
+  margin: 0 0 8px; /* the glass box has its own room above the text */
   text-align: center;
 }
 /* the headline in liquid glass (HeadlineGlass): the probe only lends its font to the drawing */
 .headline-glass .liquid-glass-logo {
-  height: clamp(7rem, 14vw, 10rem);
+  height: 6rem; /* just enough for the glass drop, so the text sits close under ARLO */
   min-height: 0;
 }
 .headline-glass-probe {
