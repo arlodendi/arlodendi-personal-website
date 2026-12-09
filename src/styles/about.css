@@ -63,6 +63,11 @@
   position: absolute;
   z-index: -1;
 }
+/* the card pack covers the whole screen: hidden, the backgrounds stop drawing (they pause off screen) and the
+   pack's animation gets the machine to itself; on slow phones (and CI) it otherwise stalls */
+body:has(.pack-screen.is-open) .about-stage-bg {
+  display: none;
+}
 .about-dots {
   opacity: 0.5;
 }
