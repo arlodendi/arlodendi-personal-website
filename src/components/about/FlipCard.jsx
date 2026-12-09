@@ -80,6 +80,14 @@ export default function FlipCard({
   const facing = useTransform(turn, (t) => Math.abs(Math.cos((t * Math.PI) / 180)));
   const spread = useTransform(facing, (f) => 0.08 + 0.92 * f);
   const shade = useTransform(facing, (f) => 0.1 + 0.9 * f * f);
+  // Edited for arlodendi.id: phones let a face's own layers (WebGL, will-change) show through
+  // backface-visibility, so the face turned away is also hidden outright
+  const frontUp = useTransform(
+    axis === 'x' ? sumX : sumY,
+    (t) => Math.cos((t * Math.PI) / 180) >= 0,
+  );
+  const frontSide = useTransform(frontUp, (up) => (up ? 'inherit' : 'hidden'));
+  const backSide = useTransform(frontUp, (up) => (up ? 'hidden' : 'inherit'));
   const gxPct = useMotionTemplate`${gx}%`;
   const gyPct = useMotionTemplate`${gy}%`;
 
@@ -271,14 +279,24 @@ export default function FlipCard({
         />
       ) : null}
       <motion.div className="flip-card__rotor" style={reduce ? undefined : rotorStyle}>
-        <div className="flip-card__face flip-card__face--front" aria-hidden={shown} inert={shown}>
+        <motion.div
+          className="flip-card__face flip-card__face--front"
+          aria-hidden={shown}
+          inert={shown}
+          style={reduce ? undefined : { visibility: frontSide }}
+        >
           {front}
           {glare ? <span className="flip-card__glare" aria-hidden="true" /> : null}
-        </div>
-        <div className="flip-card__face flip-card__face--back" aria-hidden={!shown} inert={!shown}>
+        </motion.div>
+        <motion.div
+          className="flip-card__face flip-card__face--back"
+          aria-hidden={!shown}
+          inert={!shown}
+          style={reduce ? undefined : { visibility: backSide }}
+        >
           {back}
           {glare ? <span className="flip-card__glare" aria-hidden="true" /> : null}
-        </div>
+        </motion.div>
       </motion.div>
     </div>
   );
