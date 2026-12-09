@@ -1,35 +1,31 @@
 // Gift: any #gift-open button (home hero, About ending) opens a sealed card pack, rolled fresh on every open.
-// Pack, tear, deal and turn: @react-cards-opening. Then the card up close: FlipCard, with a HoloCard portrait on
-// the front and the contact links on the back.
-import { usePrefersReducedMotion } from '@react-cards-opening/core';
-import { CARD_PACK_LABELS, CardPack, customTheme } from '@react-cards-opening/ui';
-import '@react-cards-opening/ui/styles.css';
+// Pack, tear, deal and turn: the 21st.dev card pack (./card-pack.tsx). Then the card up close: FlipCard, with a
+// HoloCard portrait on the front and the contact links on the back.
 import { useEffect, useRef, useState } from 'react';
 import { Skeleton } from 'skullet/react';
 import 'skullet/styles.css';
 import FlipCard from '../about/FlipCard.jsx';
 import HoloCard from '../about/HoloCard.jsx';
+import { CardPack } from './card-pack.tsx';
 import '../../styles/gift-pack.css';
 
-// Gacha rarity, 1 to 6 stars; weight = relative odds. The ids are the library's own six tiers, so each keeps its
-// colour, and the effects follow the library's loudness: the top two get the full show.
+// Gacha rarity, 1 to 6 stars; weight = relative odds, so the top tiers are rare pulls.
 const RARITIES = [
-  { id: 'common', label: 'Entry Level', weight: 30, effect: 'quiet' },
-  { id: 'uncommon', label: 'Reguler', weight: 25, effect: 'quiet' },
-  { id: 'rare', label: 'Pro Max', weight: 20, effect: 'quiet' },
-  { id: 'epic', label: 'Super Unique', weight: 13, effect: 'loud' },
-  { id: 'legendary', label: 'Ultra Rare', weight: 8, effect: 'legendary' },
-  { id: 'mythic', label: 'Irredeemable Special', weight: 4, effect: 'mythic' },
+  { label: 'Entry Level', weight: 30 },
+  { label: 'Reguler', weight: 25 },
+  { label: 'Pro Max', weight: 20 },
+  { label: 'Super Unique', weight: 13 },
+  { label: 'Ultra Rare', weight: 8 },
+  { label: 'Irredeemable Special', weight: 4 },
 ];
+const RARE_FROM = 5; // 5 and 6 stars turn over in the pack's holo foil, with their own confetti
 const STATS = ['Aura', 'Rizz', 'Whimsy', 'Delulu'];
-const THEME = customTheme('#d6ff50'); // the intro lime (DESIGN.md, "Intro pack")
-const LABELS = {
-  tear: 'Buka pack kartu',
-  hint: (state) => (state.stage === 'sealed' ? 'tap to open' : CARD_PACK_LABELS.hint(state)),
-};
+const PORTRAIT = { src: '/assets/img/card.webp', alt: 'Ilustrasi Arlo Dendi di pantai saat senja' };
+// the old pack's pink-to-blue foil (DESIGN.md, "Intro pack")
+const PACK_COLOR = 'linear-gradient(160deg, #ff5b88, #b57bff 45%, #93d6ff)';
 const QUOTE_API = 'https://dummyjson.com/quotes/random'; // free, no key, allows any site to read it
 const SAMPLE_QUOTE = '"Sample quote, about as long as the ones the service sends." — Author'; // sizes the skeleton only
-const SHOW_MS = 1400; // the turn's rays and flash play on the table before the card comes up close
+const SHOW_MS = 900; // the turned card is shown in the pack for a moment before it comes up close
 
 const randomInt = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
 
@@ -39,7 +35,6 @@ function rollCard() {
   return {
     id: String(Date.now()),
     name: 'ARLO DENDI',
-    rarity: RARITIES[index].id,
     rarityLabel: RARITIES[index].label,
     stars: index + 1,
     earth: randomInt(100, 9999),
@@ -70,11 +65,10 @@ const keepToLink = (event) => event.stopPropagation();
 
 export default function Gift({ links }) {
   const [card, setCard] = useState(null); // null: closed
-  const [opened, setOpened] = useState([]);
+  const [dealt, setDealt] = useState(false);
   const [landed, setLanded] = useState(false);
   const [flipped, setFlipped] = useState(false);
   const quote = useQuote(card?.id);
-  const reduced = usePrefersReducedMotion();
   const screen = useRef(null);
   const open = card !== null;
 
@@ -83,7 +77,7 @@ export default function Gift({ links }) {
     const onClick = (event) => {
       if (!event.target.closest('#gift-open')) return;
       setCard(rollCard());
-      setOpened([]);
+      setDealt(false);
       setLanded(false);
       setFlipped(false);
     };
@@ -97,7 +91,7 @@ export default function Gift({ links }) {
     const onKeydown = (event) => event.key === 'Escape' && close();
     site.inert = true;
     document.addEventListener('keydown', onKeydown);
-    screen.current.querySelector('.rco-pack-sealed')?.focus({ preventScroll: true });
+    screen.current.querySelector('.cp-pack')?.focus({ preventScroll: true });
     return () => {
       site.inert = false;
       document.removeEventListener('keydown', onKeydown);
@@ -105,10 +99,11 @@ export default function Gift({ links }) {
   }, [open]);
 
   useEffect(() => {
-    if (opened.length === 0) return;
+    if (!dealt) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const timer = setTimeout(() => setLanded(true), reduced ? 0 : SHOW_MS);
     return () => clearTimeout(timer);
-  }, [opened, reduced]);
+  }, [dealt]);
 
   useEffect(() => {
     if (landed) document.getElementById('pack-done')?.focus({ preventScroll: true });
@@ -116,7 +111,7 @@ export default function Gift({ links }) {
 
   function close() {
     setCard(null);
-    setOpened([]);
+    setDealt(false);
     document.getElementById('gift-open')?.focus({ preventScroll: true });
   }
 
@@ -139,12 +134,25 @@ export default function Gift({ links }) {
       {open && !landed ? (
         <CardPack
           key={card.id}
-          cards={[card]}
-          opened={opened}
-          onOpen={(id) => setOpened([id])}
-          theme={THEME}
-          rarities={RARITIES}
-          labels={LABELS}
+          packs={[
+            {
+              name: 'AUTHENTIC CARD',
+              note: 'Good Luck!',
+              hint: 'tap to open',
+              label: 'Buka pack kartu',
+              color: PACK_COLOR,
+              cards: [
+                {
+                  ...PORTRAIT,
+                  name: card.name,
+                  no: '★'.repeat(card.stars),
+                  tier: card.rarityLabel,
+                  rare: card.stars >= RARE_FROM,
+                },
+              ],
+            },
+          ]}
+          onDealt={() => setDealt(true)}
         />
       ) : null}
       {open && landed ? (
@@ -165,8 +173,8 @@ export default function Gift({ links }) {
                     <span className="card-type">🌍 Earth-{card.earth}</span>
                   </div>
                   <HoloCard
-                    image="/assets/img/card.webp"
-                    alt="Ilustrasi Arlo Dendi di pantai saat senja"
+                    image={PORTRAIT.src}
+                    alt={PORTRAIT.alt}
                     width={width}
                     radius={8}
                     tiltMax={0}

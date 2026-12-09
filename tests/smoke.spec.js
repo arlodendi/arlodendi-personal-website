@@ -31,8 +31,7 @@ test('home page loads and the gift reopens sealed', async ({ page }) => {
     await expect(page.locator('#pack-screen')).toHaveCSS('opacity', '1'); // fade-in done; a person can't tap sooner
 
     await page.getByRole('button', { name: 'Buka pack kartu' }).click({ force: true }); // the pack floats
-    await page.getByRole('button', { name: 'Turn this card over' }).click({ force: true });
-    await expect(card).toBeVisible({ timeout: 5_000 });
+    await expect(card).toBeVisible({ timeout: 8_000 }); // tear, deal and turn play out first
     await expect(card.locator('.card-foot i')).toHaveText('"Test quote." — Tester');
     await page.locator('#pack-flip').click(); // the back's links are hidden until the card is turned
     await expect(card.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute(

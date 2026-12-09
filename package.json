@@ -14,8 +14,6 @@
     "@astrojs/react": "7.1.9",
     "@hugeicons/core-free-icons": "4.4.0",
     "@hugeicons/react": "1.1.10",
-    "@react-cards-opening/core": "1.4.1",
-    "@react-cards-opening/ui": "1.4.1",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "astro": "7.4.14",
