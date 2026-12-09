@@ -154,7 +154,10 @@ body:has(.pack-screen.is-open) .about-stage-bg {
 @media (min-width: 900px) {
   .about-intro {
     align-items: center; /* text and numbers centred against each other */
-    grid-template-columns: 3fr 2fr; /* 60% text, 40% numbers */
+    column-gap: clamp(48px, 6vw, 96px); /* the same gap as between the counter columns */
+    /* bio as wide as the statement's first line, numbers as wide as they need; what's left becomes equal side margins */
+    grid-template-columns: minmax(0, max-content) auto;
+    justify-content: center;
   }
 }
 .about-bio {
@@ -177,6 +180,19 @@ body:has(.pack-screen.is-open) .about-stage-bg {
   line-height: 1.5;
   text-align: justify;
 }
+@media (min-width: 900px) {
+  /* shortcut: 29 letters is the statement's first line ("Six years involved in digital"; the font is monospaced,
+     so this is its exact width). Change it when the statement changes. */
+  .about-statement {
+    /* a touch smaller on 900-1400px screens, where the first line would not fit beside the numbers */
+    font-size: min(3rem, 3.4vw, 3.84vw - 9px);
+    letter-spacing: -0.02em; /* in its own size, so the width below is exact */
+    max-width: calc(29ch - 29 * 0.02em);
+  }
+  .about-bio p:not(.about-statement) {
+    contain: inline-size; /* the paragraph wraps to the statement's width instead of setting it */
+  }
+}
 .about-counters {
   display: grid;
   gap: 32px;
@@ -185,9 +201,10 @@ body:has(.pack-screen.is-open) .about-stage-bg {
 }
 @media (min-width: 900px) {
   .about-counters {
-    /* columns hug their numbers and spread to the edges, so the right margin matches the bio's left one */
+    /* columns hug their numbers and sit together at the right edge, so the right margin matches the bio's left one */
+    column-gap: clamp(48px, 6vw, 96px);
     grid-template-columns: repeat(2, auto);
-    justify-content: space-between;
+    justify-content: end;
   }
 }
 .about-counters div {

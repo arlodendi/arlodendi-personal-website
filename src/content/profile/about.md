@@ -99,7 +99,7 @@ skills:
   - Digital Audio Workstations
   - User Experience (UX)
   - Figma
-statement: Six years involved in the digital and creative technology.
+statement: Six years involved in digital and creative technology.
 closing: Finally, you found the Easter Egg!
 links:
   - label: LinkedIn
