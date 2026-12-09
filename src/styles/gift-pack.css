@@ -432,9 +432,14 @@ button.cta {
   overflow: hidden;
   position: relative;
 }
+/* sized from the card's width (the pack's card back is the container), so the dots grow with the card up close:
+   the pack's 14px grid on its 162px-wide card back (184px card, less its border) */
+.cp-back {
+  container-type: inline-size;
+}
 .cp-back-dots {
-  background-image: radial-gradient(circle at center, #fff 1.4px, transparent 1.6px);
-  background-size: 14px 14px;
+  background-image: radial-gradient(circle closest-side, #fff 20%, transparent 23%);
+  background-size: 8.64cqw 8.64cqw;
   inset: 0;
   opacity: 0.3;
   position: absolute;
