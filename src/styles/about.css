@@ -17,8 +17,9 @@
 }
 
 /* Every section fills at least one screen, content centred; longer ones (Experience) just grow */
-.about > :not(.about-span),
-.about-span > :not(.about-span-bg) {
+/* :where keeps this as weak as a single class, so the Hero and Bio grids below still win */
+.about > :where(:not(.about-span)),
+.about-span > :where(:not(.about-span-bg)) {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -61,6 +62,7 @@
   inset: -160px calc(-1 * var(--page-pad-x));
   mask-image: linear-gradient(transparent, #000 240px, #000 calc(100% - 240px), transparent);
   position: absolute;
+  pointer-events: none; /* it reaches 160px into the section above; taps go through to it (the effects listen on window) */
   z-index: -1;
 }
 /* the card pack covers the whole screen: hidden, the backgrounds stop drawing (they pause off screen) and the
@@ -172,6 +174,16 @@ body:has(.pack-screen.is-open) .about-stage-bg {
   display: flex;
   flex-direction: column-reverse; /* number above its label, label read first */
   gap: 8px;
+}
+/* Narrow screens: the bio centred under the centred hero */
+@media (max-width: 899px) {
+  .about-intro,
+  .about-bio p:not(.about-statement) {
+    text-align: center;
+  }
+  .about-counters div {
+    align-items: center;
+  }
 }
 .about-counters dt {
   -webkit-background-clip: text;
@@ -448,12 +460,20 @@ body:has(.pack-screen.is-open) .about-stage-bg {
   border-radius: var(--card-radius);
   box-shadow: 0 0 60px rgb(56 163 240 / 0.25);
   color: #fff;
-  max-width: min(560px, calc(100vw - 32px));
+  width: min(560px, calc(100vw - 32px)); /* fixed, so the loading skeleton is already full size */
   padding: 24px;
 }
 .about-project::backdrop {
   backdrop-filter: blur(6px);
   background: rgb(0 0 0 / 0.7);
+}
+.about-project-cover {
+  position: relative;
+}
+.about-project-skeleton {
+  border-radius: calc(var(--card-radius) - 8px);
+  inset: 0;
+  position: absolute;
 }
 .about-project img {
   aspect-ratio: 1;
