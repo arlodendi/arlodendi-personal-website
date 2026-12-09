@@ -1,7 +1,7 @@
 // Gift: any #gift-open button (home hero, About ending) opens a sealed card pack, rolled fresh on every open.
 // Pack, tear, deal and turn: the 21st.dev card pack (./card-pack.tsx). Then the card up close: FlipCard, with a
 // HoloCard portrait on the front and the contact links on the back.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Skeleton } from 'skullet/react';
 import 'skullet/styles.css';
 import FlipCard from '../about/FlipCard.jsx';
@@ -26,6 +26,7 @@ const PACK_COLOR = 'linear-gradient(160deg, #ff5b88, #b57bff 45%, #93d6ff)';
 const QUOTE_API = 'https://dummyjson.com/quotes/random'; // free, no key, allows any site to read it
 const SAMPLE_QUOTE = '"Sample quote, about as long as the ones the service sends." — Author'; // sizes the skeleton only
 const SHOW_MS = 900; // the turned card is shown in the pack for a moment before it comes up close
+const GROW_MS = 650; // the pack's card growing into the close-up
 
 const randomInt = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
 
@@ -70,6 +71,7 @@ export default function Gift({ links }) {
   const [flipped, setFlipped] = useState(false);
   const quote = useQuote(card?.id);
   const screen = useRef(null);
+  const packCard = useRef(null); // where the pack's card was when the close-up took over
   const open = card !== null;
 
   // Caught on the document: on About the #gift-open button is a React island that may hydrate later.
@@ -101,9 +103,34 @@ export default function Gift({ links }) {
   useEffect(() => {
     if (!dealt) return;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const timer = setTimeout(() => setLanded(true), reduced ? 0 : SHOW_MS);
+    const timer = setTimeout(
+      () => {
+        packCard.current = reduced
+          ? null
+          : screen.current.querySelector('.cp-card-inner')?.getBoundingClientRect();
+        setLanded(true);
+      },
+      reduced ? 0 : SHOW_MS,
+    );
     return () => clearTimeout(timer);
   }, [dealt]);
+
+  // The close-up starts where the pack's card is, at its size, and grows into place (FLIP), before it is painted.
+  useLayoutEffect(() => {
+    const from = packCard.current;
+    const card = document.getElementById('card');
+    if (!landed || !from || !card) return;
+    const to = card.getBoundingClientRect();
+    card.animate(
+      [
+        {
+          transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})`,
+        },
+        { transform: 'none' },
+      ],
+      { duration: GROW_MS, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+    );
+  }, [landed]);
 
   useEffect(() => {
     if (landed) document.getElementById('pack-done')?.focus({ preventScroll: true });
@@ -121,6 +148,7 @@ export default function Gift({ links }) {
     <div
       ref={screen}
       className={`pack-screen${open ? ' is-open' : ''}`}
+      data-landed={landed ? '' : undefined}
       id="pack-screen"
       role="dialog"
       aria-modal="true"
@@ -130,8 +158,9 @@ export default function Gift({ links }) {
       <button className="pack-skip" id="pack-close" type="button" onClick={close}>
         Close ✕
       </button>
-      {/* keyed on the pull: every open mounts a fresh, sealed pack with no state from the last one */}
-      {open && !landed ? (
+      {/* keyed on the pull: every open mounts a fresh, sealed pack with no state from the last one. It stays under
+          the close-up so its rays and confetti play out instead of being cut off. */}
+      {open ? (
         <CardPack
           key={card.id}
           packs={[

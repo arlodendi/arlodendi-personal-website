@@ -286,6 +286,17 @@ button.cta {
   }
 }
 
+/* the close-up sits over the pack's stage, which stays for its confetti; the pack's own card gives way to it */
+.pack-screen #card,
+.pack-screen .pack-actions {
+  position: relative;
+  transform-origin: top left; /* the grow-in from the pack's card is measured from the top-left corner */
+  z-index: 35;
+}
+.pack-screen[data-landed] .cp-card {
+  visibility: hidden;
+}
+
 /* --- the pack: reacthive/card-pack (src/components/home/card-pack.tsx), its Tailwind classes as plain CSS --- */
 .cp-stage {
   inset: 0;
