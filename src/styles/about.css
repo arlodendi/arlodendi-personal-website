@@ -17,7 +17,8 @@
 }
 
 /* Every section fills at least one screen, content centred; longer ones (Experience) just grow */
-.about > * {
+.about > :not(.about-span),
+.about-span > :not(.about-span-bg) {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -67,18 +68,22 @@
 body:has(.pack-screen.is-open) .about-stage-bg {
   display: none;
 }
-/* Particles behind the hero and the bio, bleeding to the screen edges */
-.about-hero,
-.about-intro {
+/* Particles behind Hero through Building My Capacity, bleeding to the screen edges */
+.about-span {
   isolation: isolate;
   position: relative;
 }
+.about-span-bg {
+  height: 100svh;
+  margin: 0 calc(-1 * var(--page-pad-x)) -100svh; /* takes no room: the first section starts at the top */
+  position: sticky;
+  top: 0;
+  z-index: -1;
+}
 .about .about-particles {
   /* two classes, so this beats the component's own .particles-container rules */
-  inset: 0 calc(-1 * var(--page-pad-x));
+  inset: 0;
   position: absolute;
-  width: auto;
-  z-index: -1;
 }
 /* Portrait beside the name on wide screens, above it on phones */
 .about-photo {
