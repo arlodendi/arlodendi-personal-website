@@ -49,8 +49,7 @@
   position: absolute;
   visibility: hidden;
 }
-/* A section's full-width background (Education LightRays, Experience DotField, Portfolio Prism,
-   Capacity Aurora, Ending GridScan) */
+/* A section's full-width background (Portfolio Prism, Ending GridScan) */
 .about-stage,
 .about-ending {
   isolation: isolate;
@@ -63,18 +62,10 @@
   position: absolute;
   z-index: -1;
 }
-.about-dots {
-  opacity: 0.5;
-}
-/* the aurora hangs from its top edge: start it at the section's own top (not in the faded spill) and fade it in */
-.about-aurora .aurora-container {
-  height: auto;
-  inset: 160px 0 0;
-  mask-image: linear-gradient(transparent, #000 60px);
-  position: absolute;
-}
-.about-aurora {
-  mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 240px), transparent);
+/* the card pack covers the whole screen: hidden, the backgrounds stop drawing (they pause off screen) and the
+   pack's animation gets the machine to itself; on slow phones (and CI) it otherwise stalls */
+body:has(.pack-screen.is-open) .about-stage-bg {
+  display: none;
 }
 /* Particles behind the hero and the bio, bleeding to the screen edges */
 .about-hero,
