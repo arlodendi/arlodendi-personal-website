@@ -180,7 +180,7 @@ const counters = [
         <div class="about-stage">
           {/* React Bits LightRays from above, behind the whole section */}
           <div class="about-stage-bg" aria-hidden="true">
-            <LightRays client:visible raysColor="#a8dcff" />
+            <LightRays client:visible raysColor="#a8dcff" rayLength={6} fadeDistance={2.5} />
           </div>
           <AboutSection heading="Education" class="about-education">
             <GradientText slot="title" client:visible colors={gradient}>
