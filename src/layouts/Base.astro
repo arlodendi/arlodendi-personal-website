@@ -46,10 +46,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
       content="Arlo Dendi illustrated on a beach at sunset, beside the word Hello"
     />
     <link id="favicon" rel="icon" href="/assets/img/favicon-1.png" type="image/png" />
-    <!-- one of the four 42 marks at random on each page load -->
+    <!-- one of the two 42 marks at random on each page load -->
     <script is:inline>
       document.getElementById('favicon').href =
-        `/assets/img/favicon-${1 + Math.floor(Math.random() * 4)}.png`;
+        `/assets/img/favicon-${1 + Math.floor(Math.random() * 2)}.png`;
     </script>
     <title>{title}</title>
     <link
