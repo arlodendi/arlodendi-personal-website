@@ -101,9 +101,12 @@ body:has(.pack-screen.is-open) .about-stage-bg {
   order: -1;
   width: auto;
 }
+.page:has(.about-hero) {
+  overflow-x: clip; /* the photo's faded edge may run off the screen; cut it, so the page never scrolls sideways */
+}
 @media (max-width: 899px) {
   .about-photo {
-    translate: 12% 0; /* the face sits left of the picture's centre; this puts it mid-screen */
+    translate: 18% 0; /* the face sits left of the picture's centre; this puts it mid-screen */
   }
 }
 @media (min-width: 900px) {
@@ -131,9 +134,6 @@ body:has(.pack-screen.is-open) .about-stage-bg {
     max-height: 80svh;
     max-width: 45vw;
     translate: 15% 0; /* off the middle, its faded right edge running off the screen */
-  }
-  .page:has(.about-hero) {
-    overflow-x: clip; /* what runs off the screen is cut, so the page never scrolls sideways */
   }
 }
 
