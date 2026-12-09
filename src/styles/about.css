@@ -49,12 +49,13 @@
   position: absolute;
   visibility: hidden;
 }
-/* Portfolio: React Bits Prism behind the section, bleeding to the screen edges */
-.about-portfolio-stage {
+/* A section's full-width background (Education LightRays, Portfolio Prism, Ending GridScan) */
+.about-stage,
+.about-ending {
   isolation: isolate;
   position: relative;
 }
-.about-prism {
+.about-stage-bg {
   inset: 0 calc(-1 * var(--page-pad-x));
   position: absolute;
   z-index: -1;

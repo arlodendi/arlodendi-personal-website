@@ -11,6 +11,8 @@ import { RefractedText } from '../components/about/refracted-text';
 import { HeadlineGlass } from '../components/about/HeadlineGlass';
 import Particles from '../components/about/Particles';
 import Prism from '../components/about/Prism';
+import LightRays from '../components/about/LightRays';
+import GridScan from '../components/about/GridScan';
 import GradientText from '../components/about/GradientText';
 import { CountUp } from '../components/about/CountUp';
 import BorderGlow from '../components/about/BorderGlow';
@@ -173,28 +175,34 @@ const counters = [
       </section>
 
       {education.length > 0 && (
-        <AboutSection heading="Education" class="about-education">
-          <GradientText slot="title" client:visible colors={gradient}>
-            My foundations, forged in this place
-          </GradientText>
-          <BorderGlow
-            client:visible
-            backgroundColor="#000000"
-            borderRadius={20}
-            glowRadius={20}
-            glowColor="205 86 58"
-            colors={['#38a3f0', '#a8dcff', '#ffffff']}
-          >
-            <ChromaGrid
+        <div class="about-stage">
+          {/* React Bits LightRays from above, behind the whole section */}
+          <div class="about-stage-bg" aria-hidden="true">
+            <LightRays client:visible raysColor="#a8dcff" />
+          </div>
+          <AboutSection heading="Education" class="about-education">
+            <GradientText slot="title" client:visible colors={gradient}>
+              My foundations, forged in this place
+            </GradientText>
+            <BorderGlow
               client:visible
-              items={schools}
-              columns={4}
-              minCardWidth={140}
-              aspectRatio="3 / 2"
-              cardRadius={14}
-            />
-          </BorderGlow>
-        </AboutSection>
+              backgroundColor="#000000"
+              borderRadius={20}
+              glowRadius={20}
+              glowColor="205 86 58"
+              colors={['#38a3f0', '#a8dcff', '#ffffff']}
+            >
+              <ChromaGrid
+                client:visible
+                items={schools}
+                columns={4}
+                minCardWidth={140}
+                aspectRatio="3 / 2"
+                cardRadius={14}
+              />
+            </BorderGlow>
+          </AboutSection>
+        </div>
       )}
 
       {experience.length > 0 && (
@@ -207,9 +215,9 @@ const counters = [
       )}
 
       {projects.length > 0 && (
-        <div class="about-portfolio-stage">
+        <div class="about-stage">
           {/* React Bits Prism behind the whole section, edge to edge */}
-          <div class="about-prism" aria-hidden="true">
+          <div class="about-stage-bg" aria-hidden="true">
             <Prism client:visible />
           </div>
           <AboutSection heading="Portfolio" class="about-portfolio">
@@ -257,6 +265,10 @@ const counters = [
       )}
 
       <section class="about-ending">
+        {/* React Bits GridScan behind the easter egg (webcam off: no camera, no face-tracking download) */}
+        <div class="about-stage-bg" aria-hidden="true">
+          <GridScan client:visible />
+        </div>
         <AnimatedContent client:visible {...rise}>
           {closing && (
             <p class="about-ending-line">
