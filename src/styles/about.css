@@ -110,6 +110,12 @@ body:has(.pack-screen.is-open) .about-stage-bg {
     translate: 12% 0; /* the face sits left of the picture's centre; this puts it mid-screen */
   }
 }
+/* upright tablets: the bigger photo needs less of a shift */
+@media (min-width: 600px) and (orientation: portrait) {
+  .about-photo {
+    translate: 6% 0;
+  }
+}
 @media (min-width: 900px) and (orientation: landscape) {
   .about-hero {
     display: grid;
