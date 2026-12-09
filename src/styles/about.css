@@ -49,6 +49,16 @@
   position: absolute;
   visibility: hidden;
 }
+/* Portfolio: React Bits Prism behind the section, bleeding to the screen edges */
+.about-portfolio-stage {
+  isolation: isolate;
+  position: relative;
+}
+.about-prism {
+  inset: 0 calc(-1 * var(--page-pad-x));
+  position: absolute;
+  z-index: -1;
+}
 /* Particles behind the hero and the bio, bleeding to the screen edges */
 .about-hero,
 .about-intro {
