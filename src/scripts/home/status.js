@@ -2,7 +2,7 @@
 import 'skullet/element';
 {
   const REPO_COMMITS =
-    'https://api.github.com/repos/arlodendi/website-teaser-landing-page/commits/main';
+    'https://api.github.com/repos/arlodendi/arlodendi-personal-website/commits/main';
   const pad = (n) => String(n).padStart(2, '0');
 
   // Left: visitor's local time, ticking every second.
