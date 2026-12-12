@@ -112,4 +112,4 @@ links:
     url: https://wa.me/arlodendi
 ---
 
-Rooted in Creative Multimedia Tech, I learned how to blend design, code, and human behavior. Since then, I’ve evolved from crafting interactive experience to innovative digital ecosystem bridging creative solution and smart technology to make real world impact.
+Rooted in Creative Multimedia Tech, I learned how to blend design, code, and human behavior. Since then, I’ve evolved from crafting interactive experiences to innovative digital ecosystems, bridging creative solutions and smart technology to make a real-world impact.

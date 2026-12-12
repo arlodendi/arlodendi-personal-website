@@ -114,8 +114,8 @@ const jobs = experience.map(({ role, org, start, end }) => ({
 const firstYear = Math.min(...experience.map(({ start }) => Number(start)));
 const counters = [
   { value: new Date().getFullYear() - firstYear, suffix: '+', label: 'Years of experience' },
-  { value: new Set(experience.map(({ org }) => org)).size, label: 'Organisations' },
-  { value: training.length, label: 'Trainings' },
+  { value: new Set(experience.map(({ org }) => org)).size, label: 'Organizations' },
+  { value: training.length, label: 'Training' },
   { value: certifications.length, label: 'Certifications' },
 ];
 ---
@@ -179,7 +179,7 @@ const counters = [
         {education.length > 0 && (
           <AboutSection heading="Education" class="about-education">
             <GradientText slot="title" client:visible colors={gradient}>
-              My foundations, forged in this place
+              My foundations, forged in these places
             </GradientText>
             <BorderGlow
               client:visible
@@ -254,7 +254,7 @@ const counters = [
           </div>
           <AboutSection heading="Portfolio" class="about-portfolio">
             <GradientText slot="title" client:visible colors={gradient}>
-              Another Side Of My Ego is Being Creative
+              Another side of my ego is being creative
             </GradientText>
             <PortfolioSpiral client:visible projects={spiral} />
           </AboutSection>

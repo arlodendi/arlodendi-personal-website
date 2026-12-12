@@ -18,7 +18,7 @@
     'สวัสดี',
     'नमस्ते',
     'مرحبا',
-    'Salamat',
+    'Kumusta',
   ];
   const TYPE_MS = 110;
   const DELETE_MS = 55;

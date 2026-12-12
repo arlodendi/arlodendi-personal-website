@@ -117,7 +117,7 @@ h1 {
   gap: 14px;
 }
 
-/* "Who is this Guy?": React Bits SpecularButton, as a link to About */
+/* "Who is this guy?": React Bits SpecularButton, as a link to About */
 .about-link.specular-button {
   /* neon blue: a solid electric-blue fill that glows around its edges */
   background: #1f8bff;

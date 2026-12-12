@@ -29,7 +29,7 @@ if (canvas && isGlyphFieldSupported()) {
     blend: 'off', // dithering speckles the black ground with dashes
     hover: 'fluid', // ink-in-water swirl behind the cursor, on the portrait and the black ground alike
     highlight: '#00ffff', // the swirl lifts characters toward cyan
-    label: 'Potret Arlo Dendi dalam huruf ASCII',
+    label: 'Portrait of Arlo Dendi in ASCII characters',
     onError: () => canvas.remove(), // the page works without it
   });
   field.ready.then(() => canvas.classList.add('is-ready'));
