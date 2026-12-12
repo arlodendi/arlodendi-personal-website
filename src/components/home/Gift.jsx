@@ -13,7 +13,7 @@ import '../../styles/gift-pack.css';
 // Gacha rarity, 1 to 6 stars; weight = relative odds, so the top tiers are rare pulls.
 const RARITIES = [
   { label: 'Entry Level', weight: 30 },
-  { label: 'Reguler', weight: 25 },
+  { label: 'Regular', weight: 25 },
   { label: 'Pro Max', weight: 20 },
   { label: 'Super Unique', weight: 13 },
   { label: 'Ultra Rare', weight: 8 },
@@ -21,7 +21,10 @@ const RARITIES = [
 ];
 const RARE_FROM = 5; // 5 and 6 stars get the rainbow shine behind the card
 const STATS = ['Aura', 'Rizz', 'Whimsy', 'Delulu'];
-const PORTRAIT = { src: '/assets/img/card.webp', alt: 'Ilustrasi Arlo Dendi di pantai saat senja' };
+const PORTRAIT = {
+  src: '/assets/img/card.webp',
+  alt: 'Illustration of Arlo Dendi on a beach at sunset',
+};
 // the old pack's pink-to-blue foil (DESIGN.md, "Intro pack")
 const PACK_COLOR = 'linear-gradient(160deg, #ff5b88, #b57bff 45%, #93d6ff)';
 const QUOTE_API = 'https://dummyjson.com/quotes/random'; // free, no key, allows any site to read it
@@ -228,7 +231,7 @@ export default function Gift({ links }) {
               name: 'AUTHENTIC CARD',
               note: 'Good Luck!',
               hint: 'tap to open',
-              label: 'Buka pack kartu',
+              label: 'Open the card pack',
               color: PACK_COLOR,
               cards: [{ name: card.name }],
             },

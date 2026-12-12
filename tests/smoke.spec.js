@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-test('home page loads and "Who is this Guy?" goes to About', async ({ page }) => {
+test('home page loads and "Who is this guy?" goes to About', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
 
@@ -25,7 +25,7 @@ test('home page loads and "Who is this Guy?" goes to About', async ({ page }) =>
   await expect(page.locator('#clock-time')).toHaveText(/^\d\d:\d\d:\d\d$/);
   await expect(page.locator('nav, footer').getByRole('link', { name: 'About' })).toHaveCount(0);
 
-  await page.getByRole('link', { name: 'Who is this Guy?' }).click();
+  await page.getByRole('link', { name: 'Who is this guy?' }).click();
   await expect(page).toHaveURL(/\/about\/?$/);
   await expect(page.locator('.about-hero h1')).toBeVisible();
   await expect(page.locator('.about-portfolio')).toHaveCount(1); // the published projects
@@ -54,7 +54,7 @@ test.describe(() => {
       await expect(card).toBeHidden(); // sealed, card not out yet
       await expect(page.locator('#pack-screen')).toHaveCSS('opacity', '1'); // fade-in done; a person can't tap sooner
 
-      await page.getByRole('button', { name: 'Buka pack kartu' }).click({ force: true }); // the pack floats
+      await page.getByRole('button', { name: 'Open the card pack' }).click({ force: true }); // the pack floats
       await expect(card).toBeVisible({ timeout: 8_000 }); // tear, deal and turn play out first
       await expect(card.locator('.card-foot i')).toHaveText('"Test quote." — Tester');
       await page.locator('#pack-flip').click(); // the back's links are hidden until the card is turned
