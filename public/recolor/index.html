@@ -258,6 +258,14 @@
       const sc = Math.min(1, 640 / sw); // cap work at 640 px wide
       const W = (c.width = Math.round(sw * sc)),
         H = (c.height = Math.round(sh * sc));
+      // Show the picture as large as the window allows, keeping its shape (processing stays at 640 px).
+      const fit = () => {
+        const k = Math.min(innerWidth / W, innerHeight / H);
+        c.style.width = W * k + 'px';
+        c.style.height = H * k + 'px';
+      };
+      fit();
+      addEventListener('resize', fit);
 
       let bufA, bufM, bufT, bufL, bufTie, bufLt, bufB, bufO;
       const yHist = new Uint32Array(256);
