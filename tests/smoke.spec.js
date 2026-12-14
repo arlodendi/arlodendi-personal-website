@@ -80,7 +80,7 @@ test('Recolor page is served, unlisted, with its controls', async ({ page }) => 
   // Only the page itself: the camera and the model (from a CDN) are not part of the smoke test.
   const response = await page.goto('/recolor/');
   expect(response.status()).toBe(200);
-  await expect(page).toHaveTitle('Recolor');
+  await expect(page).toHaveTitle('ARLO/DENDI/RECOLOR');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   await expect(page.locator('#pick')).toBeVisible();
 });
