@@ -1,4 +1,4 @@
-// Home loads and its button goes to About; About's card pack reopens sealed (the old Safari bug); Portfolio stays hidden.
+// Home loads and its button goes to About; About's card pack reopens sealed (the old Safari bug); Portfolio stays hidden; Recolor is served.
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
@@ -74,4 +74,13 @@ test.describe(() => {
 test('Portfolio is not published', async ({ page }) => {
   const response = await page.goto('/portfolio');
   expect(response.status()).toBe(404);
+});
+
+test('Recolor page is served, unlisted, with its controls', async ({ page }) => {
+  // Only the page itself: the camera and the model (from a CDN) are not part of the smoke test.
+  const response = await page.goto('/recolor/');
+  expect(response.status()).toBe(200);
+  await expect(page).toHaveTitle('Recolor');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('#pick')).toBeVisible();
 });
