@@ -9,3 +9,7 @@ playwright-report/
 
 # macOS folder settings
 .DS_Store
+
+# Build notes and design stay local (own git in _notes/, never pushed)
+_notes/
+design/
