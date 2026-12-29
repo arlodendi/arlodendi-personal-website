@@ -19,6 +19,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#000000" />
+    <!-- Dark Reader (Brave iOS Night Mode) lightens the card's dark text but not its cream background -->
+    <meta name="darkreader-lock" />
 
     <!-- Open Graph: WhatsApp, Facebook, LinkedIn, Telegram, Discord -->
     <meta property="og:type" content="website" />
